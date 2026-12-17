@@ -9,10 +9,10 @@ Build: Astro 7.4.14 / Node 22 / PostgreSQL 16.16 / Hono API
 
 ```json
 {
-  "htmlPages": 94,
-  "indexable": 93,
-  "sitemapUrls": 93,
-  "searchRecords": 66,
+  "htmlPages": 97,
+  "indexable": 96,
+  "sitemapUrls": 96,
+  "searchRecords": 69,
   "forms": 3,
   "noindexCount": 1,
   "errors": []
@@ -21,13 +21,13 @@ Build: Astro 7.4.14 / Node 22 / PostgreSQL 16.16 / Hono API
 
 Checked:
 
-- 94 HTML pages built; 58 record pages with stable IDs; 8 knowledge articles + hub.
+- 97 HTML pages built; 61 record pages with stable IDs; 8 knowledge articles + hub.
 - 0 title > 60 characters; 0 description outside 140–155 characters; no duplicate titles/descriptions.
 - One H1 per page; canonical present on every indexable page.
 - JSON-LD parses on every page.
 - 0 broken internal links or missing referenced SVG assets.
-- 93 sitemap URLs match 93 indexable pages; `/admin/` is `noindex` and excluded.
-- Global search index contains 66 entries (58 records + 8 knowledge notes); searching `semaglutide` returns 6 records.
+- 96 sitemap URLs match 96 indexable pages; `/admin/` is `noindex` and excluded.
+- Global search index contains 69 entries (61 records + 8 knowledge notes); searching `semaglutide` returns 6 records.
 - Browser check: 0 horizontal page overflow at 1280px on `/`, `/tech/`, `/data/molecules/MOL-000005/`; 0 overflow at 390px on `/`, `/data/`, `/tech/`, `/data/molecules/MOL-000005/`, `/search/`, `/admin/`.
 - Search page at 390px returns 6 result rows for `semaglutide` with no overflow.
 - No CJK characters in the English public HTML build.
@@ -39,7 +39,7 @@ Checked:
 
 - 46 tables created.
 - Migration completed without errors on a fresh database.
-- `database/seed.sql` completed: 58 entities, 127 relationships, 6 molecule rows, 6 API product rows, 5 analytical methods, 3 suppliers, 3 quality records and 2 document metadata rows.
+- `database/seed.sql` completed: 61 entities, 131 relationships, 6 molecule rows, 6 API product rows, 5 analytical methods, 3 suppliers, 3 quality records, 2 document metadata rows, 3 publications and 4 clinical trials.
 
 ## API
 

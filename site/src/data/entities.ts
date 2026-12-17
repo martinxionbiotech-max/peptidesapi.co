@@ -1529,6 +1529,81 @@ export const ENTITIES: Entity[] = [
       { id: 'MET-000002', label: 'LC-MS (liquid chromatography–mass spectrometry)' },
     ],
   },
+  {
+    id: 'TRIAL-000003',
+    collection: 'trials',
+    portal: 'research',
+    name: 'SELECT — semaglutide and cardiovascular outcomes in overweight/obesity',
+    kicker: 'Phase 3 / completed',
+    summary:
+      'ClinicalTrials.gov record NCT03574597. The registry record describes a cardiovascular outcomes trial in overweight or obesity; it is not a product claim or an efficacy conclusion.',
+    identifiers: [
+      { label: 'Trial ID', value: 'TRIAL-000003' },
+      { label: 'Registry ID', value: 'NCT03574597' },
+    ],
+    fields: [
+      { label: 'Sponsor', value: 'Novo Nordisk A/S' },
+      { label: 'Phase', value: 'Phase 3' },
+      { label: 'Status', value: 'Completed (registry record)' },
+      { label: 'Indication / population', value: 'Overweight or obesity' },
+      { label: 'Source', value: 'ClinicalTrials.gov' },
+    ],
+    verification: 'partially_verified',
+    updated: '2026-12-17',
+    sources: [SOURCES.clinicaltrials],
+    related: [{ id: 'MOL-000005', label: 'Semaglutide' }],
+  },
+  {
+    id: 'TRIAL-000004',
+    collection: 'trials',
+    portal: 'research',
+    name: 'SUSTAIN-6 — semaglutide cardiovascular outcomes in type 2 diabetes',
+    kicker: 'Phase 3 / completed',
+    summary:
+      'ClinicalTrials.gov record NCT01720446. A long-term cardiovascular outcomes trial in type 2 diabetes; the platform records the registry entry, not a comparative treatment ranking.',
+    identifiers: [
+      { label: 'Trial ID', value: 'TRIAL-000004' },
+      { label: 'Registry ID', value: 'NCT01720446' },
+    ],
+    fields: [
+      { label: 'Sponsor', value: 'Novo Nordisk A/S' },
+      { label: 'Phase', value: 'Phase 3' },
+      { label: 'Status', value: 'Completed (registry record)' },
+      { label: 'Indication / population', value: 'Type 2 diabetes' },
+      { label: 'Source', value: 'ClinicalTrials.gov' },
+    ],
+    verification: 'partially_verified',
+    updated: '2026-12-17',
+    sources: [SOURCES.clinicaltrials],
+    related: [{ id: 'MOL-000005', label: 'Semaglutide' }],
+  },
+  {
+    id: 'PUB-000003',
+    collection: 'publications',
+    portal: 'research',
+    name: 'Once-weekly semaglutide in adults with overweight or obesity',
+    kicker: 'Publication / 2021',
+    summary:
+      'PubMed record PMID 33567185 for the STEP 1 trial publication. Metadata only; a publication is a source to read, not a general treatment recommendation.',
+    identifiers: [
+      { label: 'Publication ID', value: 'PUB-000003' },
+      { label: 'PMID', value: '33567185' },
+      { label: 'DOI', value: '10.1056/NEJMoa2032183' },
+    ],
+    fields: [
+      { label: 'Journal', value: 'The New England Journal of Medicine' },
+      { label: 'Publication date', value: '2021-03-18' },
+      { label: 'Publication type', value: 'Randomised controlled trial report' },
+      { label: 'Authors', value: 'Wilding JPH, Batterham RL, Calanna S, et al.' },
+    ],
+    verification: 'partially_verified',
+    updated: '2026-12-17',
+    sources: [SOURCES.pubmed],
+    related: [
+      { id: 'MOL-000005', label: 'Semaglutide' },
+      { id: 'TRIAL-000001', label: 'STEP 1 — semaglutide in overweight or obesity' },
+    ],
+  },
 ];
 
 export const ENTITY_BY_ID = new Map(ENTITIES.map((entity) => [entity.id, entity]));

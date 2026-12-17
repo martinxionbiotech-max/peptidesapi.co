@@ -17,7 +17,7 @@
 - [x] Four portal homepages and collection indexes.
 - [x] Entity detail pages with cross-database relationships.
 - [x] Global search index and search page.
-- [x] 58 sample records across DATA, RESEARCH, TECH and MARKET (including quality and document metadata, analytical methods and suppliers).
+- [x] 61 records across DATA, RESEARCH, TECH and MARKET (including quality/document metadata, analytical methods, suppliers and additional trial/publication records).
 - [x] Eight source-linked editorial knowledge notes with a `/knowledge/` hub.
 - [x] Original SVG diagrams and illustrations.
 - [x] PostgreSQL migration (46 tables) and deterministic sample seed.
