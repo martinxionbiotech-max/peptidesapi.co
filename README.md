@@ -11,15 +11,15 @@ Independent B2B peptide intelligence platform built as four connected databases 
 
 ## Current phase
 
-Phase 1 — Foundation. The repository now contains:
+Phase 1 foundation plus Phase 2 DATA, Phase 3 TECH and Phase 5 MARKET data slices. The repository now contains:
 
 - ten required architecture/design/operations documents in `docs/`;
 - an Astro 7 public front end in `site/` with root homepage, four portal homepages, collection indexes, record pages, global search, sources/about/contact and an internal admin page;
 - 58 sample records across all four databases, with cross-database links and explicit `sample` verification state;
 - eight source-linked editorial knowledge notes in `/knowledge/`;
 - original SVG diagrams and editorial illustrations in `site/public/assets/`;
-- a PostgreSQL migration with 46 tables and a deterministic sample seed;
-- a TypeScript Hono API with health, auth, public reads, admin record updates, revision logging and RFQ intake;
+- a PostgreSQL schema (46 tables) with migrations 0001–0004 and a deterministic sample seed;
+- a TypeScript Hono API with health, auth, public reads, admin record updates, metadata editing, source/relationship links, duplicate candidates, revision history and RFQ review;
 - build and verification scripts.
 
 Sample records are demonstration records. They must be replaced by reviewed, source-linked records before production publication.
@@ -43,6 +43,9 @@ The site is built as one Astro static project. Cloudflare Pages middleware in `s
 ```bash
 createdb peptidesapi
 psql peptidesapi -f database/migrations/0001_init.sql
+psql peptidesapi -f database/migrations/0002_quality_documents.sql
+psql peptidesapi -f database/migrations/0003_methods_suppliers.sql
+psql peptidesapi -f database/migrations/0004_duplicate_search.sql
 psql peptidesapi -f database/seed.sql
 ```
 
