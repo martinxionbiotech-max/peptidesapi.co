@@ -2,11 +2,11 @@
 
 ## Scope
 
-This round added 52 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
+This round added 61 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
 
 ## New molecule records
 
-Added 52 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
+Added 61 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
 
 - `MOL-000007` Octreotide — CAS 83150-76-9 — PubChem CID 448601
 - `MOL-000008` Goserelin — CAS 65807-02-5 — CID 5311128
@@ -66,9 +66,19 @@ They are marked `partially_verified`: identity identifiers are supported by the 
 - `MOL-000057` BPC-157 — CAS 137525-51-0 — CID 9941957
 - `MOL-000058` Epitalon — CAS 307297-39-8 — CID 219042
 
+- `MOL-000059` Insulin glargine — CAS 160337-95-1 — CID 118984454
+- `MOL-000060` Insulin lispro — CAS 133107-64-9 — CID 16132438
+- `MOL-000061` Insulin aspart — CAS 116094-23-6 — CID 16132418
+- `MOL-000062` Insulin detemir — CAS 169148-63-4 — CID 16137271
+- `MOL-000063` C-peptide — CAS 33017-11-7 — CID 16157840
+- `MOL-000064` Glucagon-like peptide-1 — CAS 89750-14-1 — CID 16133831
+- `MOL-000065` Adrenomedullin — CAS 148498-78-6 — CID 56841671
+- `MOL-000066` Apelin — CAS 372170-33-7 — CID 56841713
+- `MOL-000067` Kisspeptin — CAS 388138-21-4 — CID 71306396
+
 ## Target records
 
-Added 12 targets with UniProt links: GNRHR, SSTR2, AVPR2, CALCR, GCGR, GIPR, F2, BDKRB2, AGTR1, GHRHR, GHSR, MC4R, GLP2R, MC1R, CACNA1B, CRHR1, MC2R and KLKB1. They connect the new molecules to receptor/protease context; all are `partially_verified` identity records, not clinical claims.
+Added 20 targets with UniProt links: GNRHR, SSTR2, AVPR2, CALCR, GCGR, GIPR, F2, BDKRB2, AGTR1, GHRHR, GHSR, MC4R, GLP2R, MC1R, CACNA1B, CRHR1, MC2R, KLKB1, INSR and APLNR. They connect the new molecules to receptor/protease context; all are `partially_verified` identity records, not clinical claims.
 
 ## New Chinese-source article
 
