@@ -58,6 +58,7 @@ const showDiagram = entity.collection === 'processes' ? '/assets/diagrams/manufa
   path={path}
   portal={entity.portal as PortalKey}
   schema={schema}
+  noindex={entity.verification === 'sample'}
 >
   <section class="page-head">
     <div class="container">

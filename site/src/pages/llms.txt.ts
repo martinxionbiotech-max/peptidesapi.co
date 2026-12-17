@@ -29,7 +29,7 @@ export const GET: APIRoute = () => {
     ...ARTICLES.map((article) => `- ${article.title} (markdown): ${SITE.url}/knowledge/${article.slug}/index.md`),
     '',
     '## Record index',
-    ...ENTITIES.map((entity) => `- ${entity.id} — ${entity.name}: ${SITE.url}/${entity.portal}/${entity.collection}/${entity.id}/`),
+    ...ENTITIES.filter((entity) => entity.verification !== 'sample').map((entity) => `- ${entity.id} — ${entity.name}: ${SITE.url}/${entity.portal}/${entity.collection}/${entity.id}/`),
     '',
     '## Editorial policy',
     '- Every record carries a verification label; `sample` records are demonstration records and must not be treated as verified commercial or regulatory facts.',

@@ -26,7 +26,7 @@ export const GET: APIRoute = () => {
     '/conflict-of-interest/',
     ...PORTAL_ORDER.map((portal) => `/${portal}/`),
     ...PORTAL_ORDER.flatMap((portal) => COLLECTIONS_BY_PORTAL[portal].map((collection) => `/${portal}/${collection}/`)),
-    ...ENTITIES.map((entity) => recordPath(entity.portal, entity.collection, entity.id)),
+    ...ENTITIES.filter((entity) => entity.verification !== 'sample').map((entity) => recordPath(entity.portal, entity.collection, entity.id)),
     ...ARTICLES.map((article) => `/knowledge/${article.slug}/`),
   ];
   const unique = [...new Set(paths)];

@@ -12,6 +12,8 @@ function walk(dir) {
   }
 }
 walk(root);
+const searchIndex = JSON.parse(readFileSync(join(root, 'search-index.json'), 'utf8'));
+const sampleHrefs = new Set(searchIndex.filter((entry) => entry.verification === 'sample').map((entry) => entry.href));
 
 const errors = [];
 const titles = new Map();
@@ -45,7 +47,7 @@ for (const file of pages) {
   if (h1Count !== 1) errors.push(`${rel}: h1 count ${h1Count}`);
   if (!/<link rel="canonical" href="https:\/\/peptidesapi\.co\//.test(html) && rel !== '/admin/') errors.push(`${rel}: canonical missing or not absolute`);
   if (/name="robots" content="noindex/.test(html)) noindexCount += 1;
-  if (rel !== '/admin/' && /name="robots" content="noindex/.test(html)) errors.push(`${rel}: unexpected noindex`);
+  if (rel !== '/admin/' && /name="robots" content="noindex/.test(html) && !sampleHrefs.has(rel)) errors.push(`${rel}: unexpected noindex`);
   if (html.includes('<form')) forms += 1;
   for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(block[1]); } catch { errors.push(`${rel}: invalid JSON-LD`); }
@@ -61,7 +63,6 @@ const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
 const sitemapUrls = (sitemap.match(/<loc>/g) || []).length;
 const indexable = pages.length - noindexCount;
 if (sitemapUrls !== indexable) errors.push(`sitemap ${sitemapUrls}, indexable pages ${indexable}`);
-const searchIndex = JSON.parse(readFileSync(join(root, 'search-index.json'), 'utf8'));
 if (searchIndex.length < 1) errors.push('search index is empty');
 
 console.log(JSON.stringify({
