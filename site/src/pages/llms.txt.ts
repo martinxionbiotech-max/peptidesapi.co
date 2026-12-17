@@ -7,7 +7,7 @@ export const GET: APIRoute = () => {
   const lines: string[] = [
     '# peptidesapi.co',
     '',
-    '> Independent B2B peptide intelligence platform with four connected databases: DATA, RESEARCH, TECH and MARKET.',
+    '> B2B peptide intelligence platform operated by Sichuan Jisheng Biopharmaceutical Co., Ltd., with four connected databases: DATA, RESEARCH, TECH and MARKET.',
     '',
     '## Operator',
     `- ${SITE.legalName} (USCC ${SITE.uscc}), ${SITE.address}`,
@@ -28,11 +28,11 @@ export const GET: APIRoute = () => {
     '## Machine-readable notes',
     ...ARTICLES.map((article) => `- ${article.title} (markdown): ${SITE.url}/knowledge/${article.slug}/index.md`),
     '',
-    '## Sample records',
+    '## Record index',
     ...ENTITIES.map((entity) => `- ${entity.id} — ${entity.name}: ${SITE.url}/${entity.portal}/${entity.collection}/${entity.id}/`),
     '',
     '## Editorial policy',
-    '- Sample records are demonstration records and must not be treated as verified commercial or regulatory facts.',
+    '- Every record carries a verification label; `sample` records are demonstration records and must not be treated as verified commercial or regulatory facts.',
     `- Source policy: ${SITE.url}/sources/`,
   ];
   return new Response(lines.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

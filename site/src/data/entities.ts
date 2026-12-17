@@ -2575,21 +2575,6 @@ export const ENTITIES: Entity[] = [
     related: [{"id": "MOL-000046", "label": "MOL-000046"}],
   },
   {
-    id: "MOL-000050",
-    collection: 'molecules',
-    portal: 'data',
-    name: "Teriparatide",
-    kicker: "PTH analogue",
-    summary:
-      "Synthetic parathyroid hormone fragment used as a reference example for a bone-anabolic peptide record. A public identity record for Teriparatide; product grade, salt form, specification and regulatory status are not asserted here.",
-    identifiers: [{"label": "CAS", "value": "52232-67-4"}, {"label": "Molecular formula", "value": "C181H291N55O51S2"}, {"label": "Molecular weight", "value": "4118 g/mol"}, {"label": "PubChem CID", "value": "16133850"}, {"label": "InChIKey", "value": "OGBMKVWORPGQRR-UMXFMPSGSA-N"}],
-    fields: [{"label": "Peptide class", "value": "Synthetic parathyroid hormone fragment used as a reference example for a bone-anabolic peptide record."}, {"label": "Record scope", "value": "Identity fields verified against the PubChem record; sequence, salt and product specification are not asserted in this enrichment."}],
-    verification: 'partially_verified',
-    updated: '2026-12-17',
-    sources: [at(SOURCES.pubchem, 'https://pubchem.ncbi.nlm.nih.gov/compound/16133850')],
-    related: [{"id": "TGT-000003", "label": "PTH1R"}],
-  },
-  {
     id: "MOL-000051",
     collection: 'molecules',
     portal: 'data',

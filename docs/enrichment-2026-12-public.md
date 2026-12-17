@@ -2,11 +2,11 @@
 
 ## Scope
 
-This round added 107 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
+This round added 106 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
 
 ## New molecule records
 
-Added 107 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
+Added 106 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
 
 - `MOL-000007` Octreotide — CAS 83150-76-9 — PubChem CID 448601
 - `MOL-000008` Goserelin — CAS 65807-02-5 — CID 5311128
@@ -56,7 +56,6 @@ They are marked `partially_verified`: identity identifiers are supported by the 
 - `MOL-000048` Afamelanotide — CAS 75921-69-6 — CID 16197727
 - `MOL-000049` CJC-1295 — CAS 446262-90-4 — CID 91971820
 
-- `MOL-000050` Teriparatide — CAS 52232-67-4 — CID 16133850
 - `MOL-000051` Abaloparatide — CAS 247062-33-5 — CID 76943386
 - `MOL-000052` Histrelin — CAS 76712-82-8 — CID 25077993
 - `MOL-000053` Deslorelin — CAS 57773-65-6 — CID 25077495

@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-peptidesapi.co is an independent B2B peptide intelligence platform. It is organized as four user-facing database portals over one shared data model:
+peptidesapi.co is a B2B peptide intelligence platform operated by Sichuan Jisheng Biopharmaceutical Co., Ltd. It is organized as four user-facing database portals over one shared data model:
 
 | Portal | Host | Primary question |
 |---|---|---|
