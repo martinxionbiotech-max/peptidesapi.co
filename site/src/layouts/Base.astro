@@ -10,10 +10,11 @@ interface Props {
   portal?: PortalKey;
   schema?: Record<string, any>[];
   image?: string;
+  markdown?: string;
   noindex?: boolean;
 }
 
-const { title, description, path, portal, schema = [], image, noindex = false } = Astro.props;
+const { title, description, path, portal, schema = [], image, markdown, noindex = false } = Astro.props;
 const canonical = new URL(path, SITE.url).toString();
 const customImage = image ? new URL(image, SITE.url).toString() : null;
 const ogImage = customImage && !customImage.endsWith('.svg') ? customImage : new URL('/assets/brand/og-default.png', SITE.url).toString();
@@ -92,6 +93,7 @@ const portalData = portal ? PORTALS[portal] : null;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {markdown && <link rel="alternate" type="text/markdown" href={new URL(markdown, SITE.url).toString()} />}
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />

@@ -10,3 +10,6 @@
 
 /search-index.json
   Cache-Control: public, max-age=0, must-revalidate
+
+/knowledge/*/index.md
+  Content-Type: text/markdown; charset=utf-8

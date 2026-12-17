@@ -18,4 +18,5 @@
 - Added TECH analytical methods (5) and MARKET suppliers (3); migration 0003; duplicate search, revision, relationship and RFQ-review API endpoints; migration 0004.
 - Added real registry/publication records TRIAL-000003 (SELECT), TRIAL-000004 (SUSTAIN-6) and PUB-000003 (STEP 1 publication) from ClinicalTrials.gov and PubMed metadata.
 - Added three sample manufacturing sites linked to manufacturer records.
+- Added legal/trust suite, 404, OG/logo assets, automatic BreadcrumbList, FAQPage and stance sections, record-level source links, and 8 knowledge markdown sidecars; added API rate limiting and origin checks.
 - No DNS, deployments, credentials or production data were changed.

@@ -23,6 +23,39 @@ app.use('*', cors({
   credentials: true,
 }));
 
+// In-process limiter: adequate for a single local API instance; replace with a
+// shared store (Redis/Postgres) before running multiple API replicas.
+const rateBuckets = new Map<string, { count: number; resetAt: number }>();
+function checkRateLimit(key: string, limit: number, windowMs: number): { ok: boolean; retryAfter: number } {
+  const now = Date.now();
+  const bucket = rateBuckets.get(key);
+  if (!bucket || bucket.resetAt <= now) {
+    rateBuckets.set(key, { count: 1, resetAt: now + windowMs });
+    return { ok: true, retryAfter: 0 };
+  }
+  bucket.count += 1;
+  if (bucket.count <= limit) return { ok: true, retryAfter: 0 };
+  return { ok: false, retryAfter: Math.ceil((bucket.resetAt - now) / 1000) };
+}
+function clientIp(c: any): string {
+  return c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';
+}
+function rateLimited(c: any, retryAfter: number): Response {
+  c.header('Retry-After', String(retryAfter));
+  return c.json({ error: 'too many requests; try again later' }, 429);
+}
+
+// Cookie-authenticated mutations must come from an allowed browser origin.
+// A dedicated CSRF token remains on the production hardening list.
+app.use('/api/v1/*', async (c, next) => {
+  const mutating = ['POST', 'PATCH', 'PUT', 'DELETE'].includes(c.req.method);
+  if (mutating && getCookie(c, COOKIE_NAME)) {
+    const origin = c.req.header('origin');
+    if (origin && !allowedOrigins.includes(origin)) return c.json({ error: 'origin not allowed' }, 403);
+  }
+  return next();
+});
+
 type User = { id: string; email: string; display_name: string | null; roles: string[] };
 
 async function currentUser(c: any): Promise<User | null> {
@@ -59,6 +92,8 @@ app.get('/api/v1/health', async (c) => {
 });
 
 app.post('/api/v1/auth/login', async (c) => {
+  const limit = checkRateLimit(`login:${clientIp(c)}`, 10, 15 * 60 * 1000);
+  if (!limit.ok) return rateLimited(c, limit.retryAfter);
   const body = await c.req.json<{ email?: string; password?: string }>().catch(() => ({} as { email?: string; password?: string }));
   const email = String(body.email ?? '').trim().toLowerCase();
   const password = String(body.password ?? '');
@@ -478,6 +513,8 @@ app.patch('/api/v1/entities/:id', async (c) => {
 });
 
 app.post('/api/v1/rfqs', async (c) => {
+  const limit = checkRateLimit(`rfq:${clientIp(c)}`, 5, 60 * 60 * 1000);
+  if (!limit.ok) return rateLimited(c, limit.retryAfter);
   const body = await c.req.json<Record<string, any>>().catch(() => ({} as Record<string, any>));
   const email = String(body.contact_email ?? '').trim();
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return c.json({ error: 'valid contact_email required' }, 400);

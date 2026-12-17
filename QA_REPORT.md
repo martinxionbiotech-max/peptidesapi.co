@@ -58,6 +58,8 @@ Tested against local PostgreSQL with a temporary local role (not committed):
 - R2 abstraction smoke test (dummy credentials): `POST /api/v1/documents/DOC-000001/upload-url` returned a signed PUT URL and `GET .../access` returned a signed GET URL; both require R2 env variables in production.
 - Admin page now includes source-link, relationship, duplicate-check, new-source and document-upload controls; creating a document entity also creates its `documents` metadata row.
 - `POST /api/v1/sources` smoke test returned 201 and was visible in `GET /api/v1/sources`; test source removed afterward.
+- Login limiter smoke test: 10 attempts returned 401 and the 11th returned 429 with `Retry-After`; cross-origin cookie mutation returned 403.
+- Knowledge sidecars: 8 `index.md` files generated; 8 articles have `FAQPage` and `In our view` sections.
 - `npx tsc --noEmit` passes for the API.
 
 ## Known limitations / not yet production

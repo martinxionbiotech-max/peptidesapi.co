@@ -89,6 +89,8 @@
 | Organization logo | 缺失 | 109/109 含 `ImageObject` |
 | llms.txt 对 sitemap 覆盖 | 95/101 | 108/108（集合差为空） |
 | `In our view` 立场页 | 0 | 8 篇知识文章（编辑内容 8/8） |
+| `FAQPage` | 0 | 8 篇知识文章 |
+| markdown sidecar | 0 | 8 篇知识文章（`/knowledge/*/index.md`） |
 | 法律/隐私页 | 0/7 | 7/7（privacy、terms、cookies、accessibility、disclaimer、compliance、declarations） |
 | 404 页面 | 缺失 | 已生成 `404.html` |
 | 内链断链 | 0 | 0 |
@@ -101,8 +103,8 @@
 
 - 55 条 `sample` 记录与 35 条仅 `SRC-INTERNAL` 来源；这是真实数据替换问题，不能用改写标签解决。
 - 7 页法律 suite 已建立，但正式法定主体、地址、注册号和司法辖区仍需业主确认；当前页面明确说明未断言该信息。
-- `FAQPage` 已在 8 篇知识文章落地；markdown sidecar 仍为 0，属于下一轮 AIO 增强项。
+- `FAQPage` 与 markdown sidecar 已在 8 篇知识文章落地；其余 101 个 HTML 页面仍无 sidecar，属于下一轮 AIO 增强。
 - Market 门户仍是 sample companies/suppliers/sites，0 个外部来源链接。
-- API 的限速、CSRF token 与文档声明一致性仍需单独安全修复。
+- API 已加单实例内存限速与 Origin 校验；生产多实例需共享限速存储，专用 CSRF token 仍待补。
 
 基线报告用于对照，不应把 Round 1 之后的数字反填到前面的基线表格。
