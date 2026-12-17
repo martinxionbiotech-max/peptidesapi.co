@@ -52,9 +52,26 @@ const graph = [
     '@type': 'Organization',
     '@id': `${SITE.url}/#organization`,
     name: 'Peptides API Intelligence',
+    alternateName: SITE.legalName,
+    legalName: SITE.legalName,
     url: SITE.url,
     description: SITE.description,
     email: SITE.email,
+    sameAs: ['https://chinapeptidesapi.com/', SITE.verificationUrl],
+    foundingDate: String(SITE.founded),
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'Unified Social Credit Code',
+      value: SITE.uscc,
+    },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'No. 3 Jianye Avenue, High-tech Zone',
+      addressLocality: 'Leshan',
+      addressRegion: 'Sichuan',
+      postalCode: '614000',
+      addressCountry: 'CN',
+    },
     logo: {
       '@type': 'ImageObject',
       url: `${SITE.url}/assets/brand/logo.png`,
@@ -173,7 +190,8 @@ const portalData = portal ? PORTALS[portal] : null;
         <div class="footer-grid">
           <div>
             <p class="footer-brand">peptidesapi.co</p>
-            <p>An independent B2B intelligence platform for peptide molecules, research, manufacturing technology and the supplier ecosystem.</p>
+            <p class="small">Operated by {SITE.legalName} · USCC {SITE.uscc}</p>
+            <p>A B2B intelligence platform for peptide molecules, research, manufacturing technology and the supplier ecosystem, operated by Sichuan Jisheng Biopharmaceutical Co., Ltd.</p>
             <p class="mono">DATA · RESEARCH · TECH · MARKET</p>
           </div>
           <div>
@@ -204,7 +222,7 @@ const portalData = portal ? PORTALS[portal] : null;
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© 2026 peptidesapi.co — sample records marked for demonstration.</span>
+          <span>© 2026 peptidesapi.co · {SITE.legalName} · sample records marked for demonstration.</span>
           <span>{ENTITIES.length} records in the public index</span>
         </div>
       </div>

@@ -11,7 +11,7 @@ import { SITE } from '../data/site';
     <div class="container">
       <p class="eyebrow">About / platform design</p>
       <h1>A reference layer, not a supplier catalogue.</h1>
-      <p class="lede">peptidesapi.co is an independent B2B intelligence platform for the peptide industry. It organizes information into four connected databases and keeps identity, specification, evidence and commercial claims separate.</p>
+      <p class="lede">peptidesapi.co is a B2B intelligence platform for the peptide industry, operated by Sichuan Jisheng Biopharmaceutical Co., Ltd. It organizes information into four connected databases and keeps identity, specification, evidence and commercial claims separate.</p>
     </div>
   </section>
 
@@ -39,6 +39,11 @@ import { SITE } from '../data/site';
           <div class="side-block">
             <h2>Editorial workflow</h2>
             <p class="small">Draft → AI processed → pending review → verified → published. High-risk fields require human approval before publication.</p>
+          </div>
+          <div class="side-block">
+            <h2>Company</h2>
+            <p class="small"><strong>{SITE.legalName}</strong><br />USCC {SITE.uscc}<br />{SITE.address}<br />Founded {SITE.founded} · Leshan, Sichuan, China</p>
+            <p class="small"><a href={SITE.verificationUrl} rel="noopener noreferrer">Company verification record ↗</a></p>
           </div>
           <div class="side-block">
             <h2>Contact</h2>

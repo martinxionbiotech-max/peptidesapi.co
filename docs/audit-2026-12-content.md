@@ -97,6 +97,7 @@
 | 标题/描述越界、重复 | 0 | 0 |
 | 记录级来源深链 | 多数为门户首页 | 6 molecules、3 targets、4 trials、3 publications 使用记录级 URL |
 | `eu-GMP.ema.europa.eu` 死链接 | 存在 | 已换为 EudraGMDP 官方入口 |
+| Operator identity | 无 | Sichuan Jisheng Biopharmaceutical Co., Ltd. · USCC 91511100337840136D · Leshan address; Organization schema/address/legalName/sameAs |
 | 化学序列字段 | 存在简写/缺修饰 | Oxytocin / Semaglutide / Liraglutide / Eptifibatide 已补足或明确记法 |
 
 仍未关闭（预计下一轮或需业主输入）：

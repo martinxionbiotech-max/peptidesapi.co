@@ -2,9 +2,16 @@ export const SITE = {
   name: 'peptidesapi.co',
   title: 'Peptides API Intelligence',
   description:
-    'An independent B2B intelligence platform for peptide molecules, research, manufacturing technology and the global supplier ecosystem.',
+    'A B2B intelligence platform for peptide molecules, research, manufacturing technology and the global supplier ecosystem, operated by Sichuan Jisheng Biopharmaceutical Co., Ltd.',
   url: 'https://peptidesapi.co',
   email: 'hello@peptidesapi.co',
+  legalName: 'Sichuan Jisheng Biopharmaceutical Co., Ltd.',
+  legalNameZh: '四川吉晟生物医药有限公司',
+  uscc: '91511100337840136D',
+  address: 'No. 3 Jianye Avenue, High-tech Zone, Leshan, Sichuan 614000, China',
+  addressZh: '四川省乐山市高新区建业大道3号，邮编 614000',
+  founded: 2015,
+  verificationUrl: 'https://chinapeptidesapi.com/company-verification/',
   updated: '2026-12-15',
 };
 
