@@ -440,6 +440,90 @@ export const ARTICLES: Article[] = [
     faq: [{"question": "What four columns should be used to compare peptide quotations?", "answer": "Identity, evidence, process and accountability. The columns expose missing information rather than producing a single score."}, {"question": "What should make a buyer pause before choosing a supplier?", "answer": "No named manufacturer or site, a specification presented as a batch COA, a regulatory claim without scope or a capability claim not tied to a site."}],
     related: ['MOL-000005', 'API-000005', 'PROC-000001', 'MFR-000001'],
   },
+{
+  "id": "KN-000009",
+  "slug": "china-glp1-peptide-capacity-claims",
+  "title": "China GLP-1 peptide capacity claims: what public disclosures show",
+  "description": "A practical way to read Chinese capacity, batch-scale and certification statements about GLP-1 peptide APIs without turning company claims into verified supply facts.",
+  "portal": "market",
+  "date": "2026-12-17",
+  "readingTime": "6 min",
+  "summary": "Chinese public disclosures can reveal where peptide API capacity is being built, but capacity, batch size, DMF status and GMP scope are different claims. Treat them as leads for a site-level document request, not as a supplier qualification.",
+  "sections": [
+    {
+      "heading": "What is actually public",
+      "paragraphs": [
+        "Chinese listed-company disclosures, industry news and company websites often describe peptide API capacity in tonnes per year, batch size in kilograms and progress on regulatory filings. These statements are useful for mapping where investment is going. They are not a current inventory, a batch release or an audited utilisation figure.",
+        "The source type matters. A company announcement or website is a company claim; an industry article is a secondary summary; a government register or official filing is a primary record. The same sentence can move between these categories, so the page should show which one a number came from."
+      ]
+    },
+    {
+      "heading": "Separate capacity from capability",
+      "paragraphs": [
+        "A capacity number describes a planned or installed throughput. It does not establish which product, grade or site is qualified, whether the line is validated, or whether the output is committed to another customer. A batch-size number is not a yield or a release specification.",
+        "Regulatory status is a third layer. A DMF filing, a product approval and a GMP certificate are different objects with different scopes. A company-level statement should not be read as a product approval or as proof that every site and line is covered."
+      ]
+    },
+    {
+      "heading": "Questions that make a claim comparable",
+      "paragraphs": [
+        "Before comparing two suppliers, ask for the site, the product and the year of the figure. Ask whether the number is nameplate or validated capacity, whether it includes cosmetic or custom peptide lines, and whether the product is made in a dedicated or shared workshop.",
+        "Then ask for the current specification, a lot-specific COA, the quality agreement and the applicable regulatory reference. If a supplier cannot connect a capacity claim to a site and a product, treat the number as a market signal rather than a sourcing fact."
+      ]
+    },
+    {
+      "heading": "What this means for a buyer",
+      "paragraphs": [
+        "Capacity headlines are most useful for timing a request: they show where competitors are investing and which products are likely to have more than one qualified path over time. They are weakest as a substitute for a site audit, a batch record or a current quotation.",
+        "Keep a research note with the source date and the exact wording. When a claim changes, compare the old and new versions rather than merging them into one undated fact."
+      ]
+    },
+    {
+      "heading": "In our view",
+      "paragraphs": [
+        "In our view, a capacity headline should trigger a document request, not a supplier ranking. The useful question is not who claims the largest tonnage but who can connect a specific product, site, grade and current regulatory scope to a batch you can inspect. If that link is missing, keep the claim in the market-intelligence folder and out of the qualified-supplier folder."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Cninfo — company snapshot (Sichuan Hexie Shuangma)",
+      "url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=000935",
+      "note": "Chinese listed-company disclosure snapshot; company-reported context."
+    },
+    {
+      "label": "ByDrug — domestic peptide industry capacity overview",
+      "url": "https://bydrug.pharmcube.com/news/detail/92a0e5245a625e0366dc336b44872629",
+      "note": "Chinese industry news; secondary summary, not an audited capacity statement."
+    },
+    {
+      "label": "Phirda — GLP-1 capacity article",
+      "url": "https://www.phirda.com/artilce_41908.html?module=trackingCodeGenerator",
+      "note": "Chinese industry commentary; claims require original-source review."
+    },
+    {
+      "label": "Chengdu Shengnuo — company website",
+      "url": "https://www.snpharm.com/",
+      "note": "Company-controlled website; capability statements are company claims."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a Chinese capacity figure prove that a supplier can deliver a peptide API now?",
+      "answer": "No. Capacity is a throughput claim, not current inventory or a qualified product offer. Ask for the site, product, grade, current specification and batch documents."
+    },
+    {
+      "question": "Is a DMF filing the same as a product approval?",
+      "answer": "No. A DMF is a confidential filing that may be referenced in an application; it is not a marketing authorisation or a batch release."
+    }
+  ],
+  "related": [
+    "MOL-000005",
+    "MOL-000016",
+    "API-000005",
+    "MFR-000001"
+  ]
+},
 ];
 
 export function articleBySlug(slug: string): Article | undefined {

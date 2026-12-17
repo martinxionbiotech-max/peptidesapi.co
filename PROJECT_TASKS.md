@@ -17,8 +17,8 @@
 - [x] Four portal homepages and collection indexes.
 - [x] Entity detail pages with cross-database relationships.
 - [x] Global search index and search page.
-- [x] 64 records across DATA, RESEARCH, TECH and MARKET (including quality/document metadata, analytical methods, suppliers and additional trial/publication records).
-- [x] Eight source-linked editorial knowledge notes with a `/knowledge/` hub.
+- [x] 74 records across DATA, RESEARCH, TECH and MARKET (including quality/document metadata, analytical methods, suppliers and additional trial/publication records).
+- [x] Nine source-linked editorial knowledge notes with a `/knowledge/` hub.
 - [x] Original SVG diagrams and illustrations.
 - [x] PostgreSQL migration (46 tables) and deterministic sample seed.
 - [x] Hono API skeleton: health, login/logout/me, entity reads, admin patch, revisions, RFQs.
