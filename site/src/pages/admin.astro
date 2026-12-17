@@ -133,6 +133,27 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
           <button class="btn btn-outline" type="submit">Check</button>
           <div id="duplicate-results" class="small"></div>
         </form>
+        <form id="new-source-form" class="admin-form" style="margin-top:1.2rem">
+          <h2 style="font-size:1rem">Add an evidence source</h2>
+          <label>Name <input name="name" type="text" required /></label>
+          <label>Source type
+            <select name="source_type">
+              <option value="official_regulator">official_regulator</option>
+              <option value="official_company">official_company</option>
+              <option value="scientific_publication">scientific_publication</option>
+              <option value="patent_database">patent_database</option>
+              <option value="clinical_trial_registry">clinical_trial_registry</option>
+              <option value="manufacturer_document">manufacturer_document</option>
+              <option value="independent_industry">independent_industry</option>
+              <option value="secondary_reference">secondary_reference</option>
+              <option value="internal_editorial">internal_editorial</option>
+            </select>
+          </label>
+          <label>URL <input name="url" type="url" /></label>
+          <label>Notes <input name="notes" type="text" /></label>
+          <button class="btn btn-outline" type="submit">Add source</button>
+          <p class="small" id="new-source-status" role="status"></p>
+        </form>
         <form id="upload-form" class="admin-form" style="margin-top:1.2rem">
           <h2 style="font-size:1rem">Upload document file</h2>
           <p class="small">Selected record must be a DOC entity with document metadata. Uses a short-lived R2 signed PUT URL; the API never proxies the file.</p>
@@ -276,6 +297,18 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
       try {
         await api(`/entities/${select.value}/relationships`, { method: 'POST', body: JSON.stringify({ to_id: field(relationForm, 'to_id').value, relation: field(relationForm, 'relation').value, confidence: field(relationForm, 'confidence').value }) });
         statusEl.textContent = 'Relationship added; revision and audit entry recorded.';
+      } catch (error) { statusEl.textContent = error.message; }
+    });
+    const newSourceForm = document.getElementById('new-source-form');
+    newSourceForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const statusEl = document.getElementById('new-source-status');
+      statusEl.textContent = 'Adding…';
+      try {
+        await api('/sources', { method: 'POST', body: JSON.stringify({ name: field(newSourceForm, 'name').value, source_type: field(newSourceForm, 'source_type').value, url: field(newSourceForm, 'url').value, notes: field(newSourceForm, 'notes').value }) });
+        statusEl.textContent = 'Source added. Reloaded in the source selector.';
+        newSourceForm.reset();
+        await loadSources();
       } catch (error) { statusEl.textContent = error.message; }
     });
     const uploadForm = document.getElementById('upload-form');
