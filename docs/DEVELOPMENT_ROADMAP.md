@@ -36,7 +36,7 @@
 - [ ] SPPS/LPPS/hybrid/recombinant process records with CPP/CQA fields.
 - [ ] Raw material identity vs qualification records.
 - [ ] Equipment catalogue.
-- [ ] Purification/analytical method records.
+- [~] Purification/analytical method records (five sample method records added; validation pending).
 - [ ] Process flow SVG generation from structured process data.
 - [ ] Process-to-material/equipment relationship views.
 
@@ -50,16 +50,16 @@
 
 ## Phase 5 — MARKET
 
-- [ ] Manufacturer and supplier directory with verification state.
+- [~] Manufacturer and supplier directory with verification state (sample suppliers added; verification pending).
 - [ ] Public procurement signal records with source dates.
 - [ ] Market and regulatory intelligence notes.
-- [ ] RFQ qualification, spam protection, admin review and CRM status.
+- [~] RFQ qualification, spam protection, admin review and CRM status (API endpoints and admin queue present; routing/CRM still pending).
 - [ ] Approved-contact document access.
 
 ## Phase 6 — Intelligence and automation
 
 - [ ] Agent-assisted source discovery and structured extraction.
-- [ ] Duplicate detection with human merge approval.
+- [~] Duplicate detection with human merge approval (trigram candidate API added; merge workflow still pending).
 - [ ] Automated freshness checks and broken-source alerts.
 - [ ] SEO/content quality audit pipeline.
 - [ ] Cross-database recommendations.

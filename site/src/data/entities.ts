@@ -1355,6 +1355,180 @@ export const ENTITIES: Entity[] = [
     sources: [SOURCES.internal],
     related: [{ id: 'MOL-000005', label: 'Semaglutide — sample context' }],
   },
+
+  // ── TECH: analytical methods ─────────────────────────────────────────────
+  {
+    id: 'MET-000001',
+    collection: 'methods',
+    portal: 'tech',
+    name: 'Reversed-phase HPLC (RP-HPLC)',
+    kicker: 'Analytical method / chromatography',
+    summary:
+      'A separation method using a hydrophobic stationary phase and a polar mobile phase. In peptide work it is commonly used for purity, related substances and fraction evaluation.',
+    identifiers: [{ label: 'Method ID', value: 'MET-000001' }],
+    fields: [
+      { label: 'Analytical principle', value: 'Differential partitioning between a hydrophobic stationary phase and a polar mobile phase' },
+      { label: 'Typical application', value: 'Purity, related substances and preparative fraction assessment' },
+      { label: 'Limitations', value: 'Method-dependent; close impurities and sequence-specific behaviour require development' },
+      { label: 'Related quality attributes', value: 'Purity, related substances, retention time and peak profile' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-15',
+    sources: [SOURCES.emaPeptide, SOURCES.ichQ7],
+    related: [
+      { id: 'PROC-000003', label: 'Preparative reverse-phase HPLC purification' },
+      { id: 'MAT-000006', label: 'C18 silica' },
+      { id: 'QAL-000001', label: 'Related substances specification — sample' },
+    ],
+  },
+  {
+    id: 'MET-000002',
+    collection: 'methods',
+    portal: 'tech',
+    name: 'LC-MS (liquid chromatography–mass spectrometry)',
+    kicker: 'Analytical method / identity',
+    summary:
+      'A hyphenated technique that separates components by liquid chromatography and detects them by mass spectrometry. It supports identity and impurity characterisation when appropriately validated.',
+    identifiers: [{ label: 'Method ID', value: 'MET-000002' }],
+    fields: [
+      { label: 'Analytical principle', value: 'Chromatographic separation followed by mass-to-charge detection' },
+      { label: 'Typical application', value: 'Identity confirmation and impurity/related-substance characterisation' },
+      { label: 'Limitations', value: 'Ionisation, adducts and response factors require method-specific interpretation' },
+      { label: 'Equipment requirement', value: 'LC-MS system with suitable chromatographic and ionisation configuration' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-15',
+    sources: [SOURCES.emaPeptide],
+    related: [
+      { id: 'EQP-000004', label: 'LC-MS system' },
+      { id: 'PROC-000003', label: 'Preparative reverse-phase HPLC purification' },
+    ],
+  },
+  {
+    id: 'MET-000003',
+    collection: 'methods',
+    portal: 'tech',
+    name: 'UPLC (ultra-performance liquid chromatography)',
+    kicker: 'Analytical method / chromatography',
+    summary:
+      'A liquid-chromatography variant using small-particle columns and higher pressure to improve speed or resolution. It is a platform, not a guarantee of better separation for every peptide.',
+    identifiers: [{ label: 'Method ID', value: 'MET-000003' }],
+    fields: [
+      { label: 'Analytical principle', value: 'High-pressure separation on small-particle stationary phases' },
+      { label: 'Typical application', value: 'Faster screening, purity and related-substance analysis where the method is validated' },
+      { label: 'Limitations', value: 'Method transfer, column lifetime and detector suitability must be assessed' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-15',
+    sources: [SOURCES.ichQ7],
+    related: [{ id: 'QAL-000001', label: 'Related substances specification — sample' }],
+  },
+  {
+    id: 'MET-000004',
+    collection: 'methods',
+    portal: 'tech',
+    name: 'Amino acid analysis',
+    kicker: 'Analytical method / composition',
+    summary:
+      'Hydrolysis followed by separation and quantitation of amino acids. It can support composition checks but does not by itself establish sequence order or full identity.',
+    identifiers: [{ label: 'Method ID', value: 'MET-000004' }],
+    fields: [
+      { label: 'Analytical principle', value: 'Hydrolysis of the peptide followed by amino-acid separation and detection' },
+      { label: 'Typical application', value: 'Compositional check and support for identity/characterisation' },
+      { label: 'Limitations', value: 'Destruction of some residues, hydrolysis conditions and uncommon amino acids require evaluation' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-15',
+    sources: [SOURCES.emaPeptide],
+    related: [{ id: 'MOL-000001', label: 'Oxytocin' }],
+  },
+  {
+    id: 'MET-000005',
+    collection: 'methods',
+    portal: 'tech',
+    name: 'Residual solvent analysis (GC)',
+    kicker: 'Analytical method / residual solvents',
+    summary:
+      'Gas chromatography, often with headspace sampling, used to screen and quantify residual solvents. The solvent list and limits depend on the process and the applicable quality requirement.',
+    identifiers: [{ label: 'Method ID', value: 'MET-000005' }],
+    fields: [
+      { label: 'Analytical principle', value: 'Partitioning of volatile compounds between a gas phase and a stationary phase' },
+      { label: 'Typical application', value: 'Residual solvent screening and quantitation in a peptide API' },
+      { label: 'Limitations', value: 'Volatility, matrix effects and limits require method validation' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-15',
+    sources: [SOURCES.ichQ7],
+    related: [{ id: 'QAL-000003', label: 'Residual solvents specification — sample' }],
+  },
+
+  // ── MARKET: suppliers ───────────────────────────────────────────────────
+  {
+    id: 'SUP-000001',
+    collection: 'suppliers',
+    portal: 'market',
+    name: 'Sample distributor — Europe',
+    kicker: 'Distributor / sample record',
+    summary:
+      'A sample distributor profile. A distributor is a commercial role, not a manufacturing site; this record is not a supplier recommendation.',
+    identifiers: [{ label: 'Supplier ID', value: 'SUP-000001' }],
+    fields: [
+      { label: 'Supplier role', value: 'Distributor — sample' },
+      { label: 'Country', value: 'Europe — sample entry' },
+      { label: 'Verification status', value: 'Sample record; no company verification performed' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-15',
+    sources: [SOURCES.internal],
+    related: [
+      { id: 'MFR-000001', label: 'Sample API manufacturer — Europe' },
+      { id: 'API-000005', label: 'Semaglutide API — sample product record' },
+    ],
+  },
+  {
+    id: 'SUP-000002',
+    collection: 'suppliers',
+    portal: 'market',
+    name: 'Sample reagent supplier — Asia',
+    kicker: 'Reagent supplier / sample record',
+    summary:
+      'A sample reagent supplier profile. Reagent supply is separate from API manufacturing and does not imply GMP qualification of a material.',
+    identifiers: [{ label: 'Supplier ID', value: 'SUP-000002' }],
+    fields: [
+      { label: 'Supplier role', value: 'Reagent supplier — sample' },
+      { label: 'Country', value: 'Asia — sample entry' },
+      { label: 'Verification status', value: 'Sample record; no company verification performed' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-15',
+    sources: [SOURCES.internal],
+    related: [
+      { id: 'MAT-000001', label: 'Fmoc-protected amino acids' },
+      { id: 'MAT-000003', label: 'HATU' },
+    ],
+  },
+  {
+    id: 'SUP-000003',
+    collection: 'suppliers',
+    portal: 'market',
+    name: 'Sample analytical service provider — Global',
+    kicker: 'Analytical service / sample record',
+    summary:
+      'A sample analytical service provider profile. Analytical services support method development or testing but are not the API manufacturer of record.',
+    identifiers: [{ label: 'Supplier ID', value: 'SUP-000003' }],
+    fields: [
+      { label: 'Supplier role', value: 'Analytical service provider — sample' },
+      { label: 'Country', value: 'Global — sample entry' },
+      { label: 'Verification status', value: 'Sample record; no company verification performed' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-15',
+    sources: [SOURCES.internal],
+    related: [
+      { id: 'MET-000001', label: 'Reversed-phase HPLC (RP-HPLC)' },
+      { id: 'MET-000002', label: 'LC-MS (liquid chromatography–mass spectrometry)' },
+    ],
+  },
 ];
 
 export const ENTITY_BY_ID = new Map(ENTITIES.map((entity) => [entity.id, entity]));

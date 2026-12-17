@@ -15,7 +15,7 @@ Phase 1 — Foundation. The repository now contains:
 
 - ten required architecture/design/operations documents in `docs/`;
 - an Astro 7 public front end in `site/` with root homepage, four portal homepages, collection indexes, record pages, global search, sources/about/contact and an internal admin page;
-- 50 sample records across all four databases, with cross-database links and explicit `sample` verification state;
+- 58 sample records across all four databases, with cross-database links and explicit `sample` verification state;
 - eight source-linked editorial knowledge notes in `/knowledge/`;
 - original SVG diagrams and editorial illustrations in `site/public/assets/`;
 - a PostgreSQL migration with 46 tables and a deterministic sample seed;

@@ -79,7 +79,7 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
                 <option value="targets">targets</option><option value="publications">publications</option>
                 <option value="trials">trials</option><option value="patents">patents</option>
                 <option value="processes">processes</option><option value="materials">materials</option>
-                <option value="equipment">equipment</option><option value="manufacturers">manufacturers</option>
+                <option value="equipment">equipment</option><option value="methods">methods</option><option value="manufacturers">manufacturers</option><option value="suppliers">suppliers</option>
                 <option value="signals">signals</option>
               </select>
             </label>
@@ -89,6 +89,12 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
             <p class="small" id="create-status" role="status"></p>
           </form>
         </div>
+        <div id="revision-panel" style="margin-top:1.2rem"></div>
+      </div>
+      <div class="side-block" id="rfq-panel" hidden>
+        <h2>RFQ queue</h2>
+        <p class="small">Reviewer/admin view. Status changes are audit-logged; no supplier is assigned automatically.</p>
+        <div id="rfq-list" class="small"></div>
       </div>
     </div>
   </section>
@@ -132,6 +138,8 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
       const me = await api('/auth/me');
       document.getElementById('whoami').textContent = `${me.user.email} · ${me.user.roles.join(', ')}`;
       await loadEntities();
+      loadRevisions();
+      loadRfqs();
     }
     loginForm.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -148,7 +156,7 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
       editorPanel.hidden = true;
       loginPanel.hidden = false;
     });
-    select.addEventListener('change', showSelected);
+    select.addEventListener('change', () => { showSelected(); loadRevisions(); });
     editForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       status.textContent = 'Saving…';
@@ -177,6 +185,27 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
         statusEl.textContent = error.message;
       }
     });
+    async function loadRfqs() {
+      const panel = document.getElementById('rfq-panel');
+      const list = document.getElementById('rfq-list');
+      try {
+        const payload = await api('/rfqs');
+        panel.hidden = false;
+        if (!payload.items.length) { list.textContent = 'No RFQs yet.'; return; }
+        list.innerHTML = payload.items.map((r) => `<div style="padding:.55rem 0;border-bottom:1px solid var(--line)"><strong>${r.reference}</strong> · ${r.company_name || 'company not supplied'} · ${r.status}<br><span>${r.contact_email || ''}</span> <select data-rfq="${r.id}" style="margin-left:.5rem">${['new','review','qualified','routed','closed','rejected','spam'].map((x) => `<option ${x===r.status?'selected':''}>${x}</option>`).join('')}</select></div>`).join('');
+        list.querySelectorAll('select[data-rfq]').forEach((el) => el.addEventListener('change', async () => {
+          try { await api(`/rfqs/${el.dataset.rfq}`, { method: 'PATCH', body: JSON.stringify({ status: el.value }) }); el.parentElement.querySelector('span').textContent = 'Status updated.'; } catch (error) { alert(error.message); }
+        }));
+      } catch (error) { list.textContent = error.message; }
+    }
+    async function loadRevisions() {
+      const box = document.getElementById('revision-panel');
+      if (!select.value) return;
+      try {
+        const payload = await api(`/entities/${select.value}/revisions`);
+        box.innerHTML = `<h3 style="font-size:.95rem">Recent revisions</h3>` + (payload.items.length ? payload.items.slice(0, 5).map((r) => `<div class="small">#${r.revision_no} · ${r.change_type} · ${String(r.created_at).slice(0, 10)}</div>`).join('') : '<p class="small">No revisions yet.</p>');
+      } catch { box.innerHTML = ''; }
+    }
     api('/auth/me').then(enter).catch(() => {});
   })();
 </script>

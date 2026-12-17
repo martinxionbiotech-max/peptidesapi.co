@@ -24,8 +24,10 @@ export type CollectionKey =
   | 'processes'
   | 'materials'
   | 'equipment'
+  | 'methods'
   | 'manufacturers'
-  | 'signals';
+  | 'signals'
+  | 'suppliers';
 
 export interface PortalDefinition {
   key: PortalKey;
@@ -84,7 +86,7 @@ export const PORTALS: Record<PortalKey, PortalDefinition> = {
       'Manufacturing processes, raw materials, equipment and analytical technologies. Material identity is kept separate from process qualification; conceptual workflows are not manufacturing instructions.',
     metaDescription:
       'Peptide manufacturing processes, raw materials, equipment and analytical technologies, with material identity separated from qualification.',
-    collections: ['processes', 'materials', 'equipment'],
+    collections: ['processes', 'materials', 'equipment', 'methods'],
     illustration: '/assets/illustrations/tech/peptide-synthesis-vessel.svg',
   },
   market: {
@@ -99,7 +101,7 @@ export const PORTALS: Record<PortalKey, PortalDefinition> = {
       'Company and site records, capability categories and public procurement signals. Manufacturers, distributors, agents and service providers are distinct categories; public demand is labelled separately from inferred opportunity.',
     metaDescription:
       'Company, site and procurement signal records for the peptide industry; manufacturers, suppliers and inferred opportunities are distinguished.',
-    collections: ['manufacturers', 'signals'],
+    collections: ['manufacturers', 'suppliers', 'signals'],
     illustration: '/assets/illustrations/market/supply-network.svg',
   },
 };
@@ -201,12 +203,26 @@ export const COLLECTIONS: Record<
     prefix: 'EQP-',
     description: 'Synthesis, chromatography, drying and analytical equipment categories.',
   },
+  methods: {
+    portal: 'tech',
+    label: 'Analytical methods',
+    singular: 'Analytical method',
+    prefix: 'MET-',
+    description: 'Chromatography, mass spectrometry, amino-acid analysis and other analytical technologies.',
+  },
   manufacturers: {
     portal: 'market',
     label: 'Companies',
     singular: 'Company',
     prefix: 'MFR-',
     description: 'Manufacturers, CDMOs, suppliers, service providers and equipment organisations.',
+  },
+  suppliers: {
+    portal: 'market',
+    label: 'Suppliers',
+    singular: 'Supplier',
+    prefix: 'SUP-',
+    description: 'Distributors, agents, reagent suppliers and service providers, kept distinct from API manufacturers.',
   },
   signals: {
     portal: 'market',

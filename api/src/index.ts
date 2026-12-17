@@ -123,7 +123,9 @@ const collectionPortal: Record<string, { portal: string; entityType: string }> =
   processes: { portal: 'tech', entityType: 'process' },
   materials: { portal: 'tech', entityType: 'material' },
   equipment: { portal: 'tech', entityType: 'equipment' },
+  methods: { portal: 'tech', entityType: 'analytical_method' },
   manufacturers: { portal: 'market', entityType: 'manufacturer' },
+  suppliers: { portal: 'market', entityType: 'supplier' },
   signals: { portal: 'market', entityType: 'procurement_record' },
 };
 
@@ -193,6 +195,146 @@ app.get('/api/v1/entities', async (c) => {
     values,
   );
   return c.json({ count: rows.length, items: rows });
+});
+
+const allowedRelations = [
+  'has_api_product','has_modification','synthesised_by','uses_material','uses_equipment',
+  'produced_at','manufactured_by','studied_in','targets','claimed_in','regulated_by',
+  'mentions','related_molecule','has_site','has_signal','has_quality_record','has_document',
+  'uses_method','has_supplier',
+];
+
+app.get('/api/v1/entities/:id/revisions', async (c) => {
+  const user = await requireUser(c, ['viewer', 'editor', 'reviewer', 'admin']);
+  if (user instanceof Response) return user;
+  const rows = await query(
+    `select r.id, r.entity_id, r.revision_no, r.change_type, r.field_name, r.old_value, r.new_value, r.note, r.created_at, u.email as changed_by
+       from data_revisions r left join users u on u.id = r.changed_by
+      where r.entity_id = $1 order by r.revision_no desc limit 100`,
+    [c.req.param('id')],
+  );
+  return c.json({ count: rows.length, items: rows });
+});
+
+app.get('/api/v1/sources', async (c) => {
+  const rows = await query('select id, source_key, name, url, source_type, publication_date, retrieved_date, last_verified_at, notes from evidence_sources order by name');
+  return c.json({ count: rows.length, items: rows });
+});
+
+app.get('/api/v1/entities/:id/sources', async (c) => {
+  const rows = await query(
+    `select s.id, s.source_key, s.name, s.url, s.source_type, es.locator, es.note
+       from entity_sources es join evidence_sources s on s.id = es.source_id
+      where es.entity_id = $1 order by s.name`,
+    [c.req.param('id')],
+  );
+  return c.json({ count: rows.length, items: rows });
+});
+
+app.post('/api/v1/entities/:id/sources', async (c) => {
+  const user = await requireUser(c, ['editor', 'reviewer', 'admin']);
+  if (user instanceof Response) return user;
+  const entityId = c.req.param('id');
+  const body = await c.req.json<Record<string, any>>().catch(() => ({} as Record<string, any>));
+  const sourceKey = String(body.source_key ?? '').trim();
+  if (!sourceKey) return c.json({ error: 'source_key required' }, 400);
+  const source = await query<{ id: string }>('select id from evidence_sources where source_key = $1', [sourceKey]);
+  if (!source[0]) return c.json({ error: 'source not found' }, 404);
+  const locator = String(body.locator ?? '');
+  try {
+    await withTransaction(async (client) => {
+      await client.query('insert into entity_sources (entity_id, source_id, locator, note) values ($1,$2,$3,$4)', [entityId, source[0].id, locator, body.note ?? null]);
+      const revision = await client.query<{ next: number }>(
+        'select coalesce(max(revision_no),0)+1 as next from data_revisions where entity_id = $1', [entityId],
+      );
+      await client.query(
+        `insert into data_revisions (entity_id, revision_no, changed_by, change_type, field_name, new_value, note)
+         values ($1,$2,$3,'update','sources',$4,'admin source link')`,
+        [entityId, revision.rows[0].next, user.id, JSON.stringify({ source_key: sourceKey, locator })],
+      );
+      await client.query('insert into audit_log (actor_user_id, action, target_type, target_id) values ($1,$2,$3,$4)', [user.id, 'entity.source', 'entity', entityId]);
+    });
+    return c.json({ ok: true }, 201);
+  } catch (error: any) {
+    if (error?.code === '23505') return c.json({ error: 'source link already exists' }, 409);
+    return c.json({ error: 'source link create failed' }, 500);
+  }
+});
+
+app.get('/api/v1/duplicates', async (c) => {
+  const user = await requireUser(c, ['editor', 'reviewer', 'admin']);
+  if (user instanceof Response) return user;
+  const name = c.req.query('name')?.trim();
+  if (!name) return c.json({ error: 'name query required' }, 400);
+  const rows = await query(
+    `select id, name, verification, similarity(name, $1) as score
+       from entities where similarity(name, $1) > 0.25 order by score desc, id limit 10`,
+    [name],
+  );
+  return c.json({ query: name, candidates: rows });
+});
+
+app.post('/api/v1/entities/:id/relationships', async (c) => {
+  const user = await requireUser(c, ['editor', 'reviewer', 'admin']);
+  if (user instanceof Response) return user;
+  const fromId = c.req.param('id');
+  const body = await c.req.json<Record<string, any>>().catch(() => ({} as Record<string, any>));
+  const toId = String(body.to_id ?? '');
+  const relation = String(body.relation ?? '');
+  if (!allowedRelations.includes(relation)) return c.json({ error: 'invalid relation' }, 400);
+  if (!toId) return c.json({ error: 'to_id required' }, 400);
+  const exists = await query('select 1 from entities where id = $1', [toId]);
+  if (!exists[0]) return c.json({ error: 'target entity not found' }, 404);
+  try {
+    await withTransaction(async (client) => {
+      await client.query(
+        'insert into entity_relationships (from_id,to_id,relation,confidence,note) values ($1,$2,$3,$4,$5)',
+        [fromId, toId, relation, body.confidence === 'high' ? 'high' : 'unverified', body.note ?? null],
+      );
+      const revision = await client.query<{ next: number }>(
+        'select coalesce(max(revision_no),0)+1 as next from data_revisions where entity_id = $1', [fromId],
+      );
+      await client.query(
+        `insert into data_revisions (entity_id, revision_no, changed_by, change_type, field_name, new_value, note)
+         values ($1,$2,$3,'relationship','relationships',$4,'admin relationship')`,
+        [fromId, revision.rows[0].next, user.id, JSON.stringify({ to_id: toId, relation })],
+      );
+      await client.query(
+        'insert into audit_log (actor_user_id, action, target_type, target_id) values ($1,$2,$3,$4)',
+        [user.id, 'entity.relationship', 'entity', fromId],
+      );
+    });
+    return c.json({ ok: true }, 201);
+  } catch (error: any) {
+    if (error?.code === '23505') return c.json({ error: 'relationship already exists' }, 409);
+    return c.json({ error: 'relationship create failed' }, 500);
+  }
+});
+
+app.get('/api/v1/rfqs', async (c) => {
+  const user = await requireUser(c, ['reviewer', 'admin']);
+  if (user instanceof Response) return user;
+  const rows = await query(
+    'select id, reference, molecule_id, product_id, company_name, contact_name, contact_email, status, created_at, updated_at from rfqs order by created_at desc limit 100',
+  );
+  return c.json({ count: rows.length, items: rows });
+});
+
+app.patch('/api/v1/rfqs/:id', async (c) => {
+  const user = await requireUser(c, ['reviewer', 'admin']);
+  if (user instanceof Response) return user;
+  const body = await c.req.json<Record<string, any>>().catch(() => ({} as Record<string, any>));
+  const status = String(body.status ?? '');
+  if (!['new','review','qualified','routed','closed','rejected','spam'].includes(status)) {
+    return c.json({ error: 'invalid status' }, 400);
+  }
+  const rows = await query(
+    'update rfqs set status = $1, updated_at = now() where id = $2 returning id, reference, status',
+    [status, c.req.param('id')],
+  );
+  if (!rows[0]) return c.json({ error: 'not found' }, 404);
+  await query('insert into audit_log (actor_user_id, action, target_type, target_id) values ($1,$2,$3,$4)', [user.id, 'rfq.status', 'rfq', c.req.param('id')]);
+  return c.json({ rfq: rows[0] });
 });
 
 app.get('/api/v1/entities/:id', async (c) => {
@@ -280,7 +422,7 @@ app.post('/api/v1/rfqs', async (c) => {
       body.target_delivery ?? null, body.company_name ?? null, body.contact_name ?? null, email],
   );
   await query('insert into audit_log (action, target_type, target_id) values ($1,$2,$3)', ['rfq.create', 'rfq', rows[0].id]);
-  return c.json({ ok: true, reference: rows[0].reference, status: 'new' }, 201);
+  return c.json({ ok: true, id: rows[0].id, reference: rows[0].reference, status: 'new' }, 201);
 });
 
 app.onError((error, c) => {

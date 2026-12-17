@@ -9,7 +9,7 @@ create table if not exists entities (
   entity_type text not null check (entity_type in (
     'molecule','api_product','modification','process','material','equipment',
     'manufacturer','site','target','publication','clinical_trial','patent',
-    'regulatory_record','document','rfq','procurement_record','market_signal'
+    'regulatory_record','document','rfq','procurement_record','market_signal','analytical_method','supplier'
   )),
   portal text not null check (portal in ('data','research','tech','market')),
   collection text not null,
@@ -104,7 +104,7 @@ create table if not exists entity_relationships (
   relation text not null check (relation in (
     'has_api_product','has_modification','synthesised_by','uses_material','uses_equipment',
     'produced_at','manufactured_by','studied_in','targets','claimed_in','regulated_by',
-    'mentions','related_molecule','has_site','has_signal','has_quality_record','has_document'
+    'mentions','related_molecule','has_site','has_signal','has_quality_record','has_document','uses_method','has_supplier'
   )),
   note text,
   confidence text not null default 'unverified' check (confidence in ('high','medium','low','unverified')),
