@@ -31,7 +31,7 @@ Checked:
 - Browser check: 0 horizontal page overflow at 1280px on `/`, `/tech/`, `/data/molecules/MOL-000005/`; 0 overflow at 390px on `/`, `/data/`, `/tech/`, `/data/molecules/MOL-000005/`, `/search/`, `/admin/`.
 - Search page at 390px returns 6 result rows for `semaglutide` with no overflow.
 - No CJK characters in the English public HTML build.
-- Admin UI tested against local API on `http://localhost:4321/admin/`: login succeeded, 45 records loaded into the entity selector and the signed-in role was `admin`.
+- Admin UI tested against local API on `http://localhost:4321/admin/`: login succeeded, 45 records loaded for user `admin@peptidesapi.co`, creating `MOL-000099` returned "Created" and editing its name returned "Saved" with a revision/audit entry; the test record was removed afterwards.
 
 ## Database
 

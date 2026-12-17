@@ -116,13 +116,14 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
       select.innerHTML = entities.map((e) => `<option value="${e.id}">${e.id} — ${e.name.replace(/[<>&]/g, '')}</option>`).join('');
       showSelected();
     }
+    const field = (form, name) => form.elements.namedItem(name);
     function showSelected() {
       const e = entities.find((item) => item.id === select.value);
       if (!e) return;
-      editForm.name.value = e.name;
-      editForm.summary.value = e.summary || '';
-      editForm.verification.value = e.verification;
-      editForm.review_state.value = e.review_state;
+      field(editForm, 'name').value = e.name;
+      field(editForm, 'summary').value = e.summary || '';
+      field(editForm, 'verification').value = e.verification;
+      field(editForm, 'review_state').value = e.review_state;
       meta.textContent = `${e.portal} / ${e.collection} · ${e.entity_type} · updated ${String(e.updated_at).slice(0, 10)}`;
     }
     async function enter() {
@@ -152,7 +153,7 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
       event.preventDefault();
       status.textContent = 'Saving…';
       try {
-        await api(`/entities/${select.value}`, { method: 'PATCH', body: JSON.stringify({ name: editForm.name.value, summary: editForm.summary.value, verification: editForm.verification.value, review_state: editForm.review_state.value }) });
+        await api(`/entities/${select.value}`, { method: 'PATCH', body: JSON.stringify({ name: field(editForm, 'name').value, summary: field(editForm, 'summary').value, verification: field(editForm, 'verification').value, review_state: field(editForm, 'review_state').value }) });
         status.textContent = 'Saved. A revision and audit entry were recorded.';
         await loadEntities();
       } catch (error) {
@@ -166,8 +167,8 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
       statusEl.textContent = 'Creating…';
       try {
         const payload = await api('/entities', { method: 'POST', body: JSON.stringify({
-          id: createForm.id.value, collection: createForm.collection.value,
-          name: createForm.name.value, summary: createForm.summary.value,
+          id: field(createForm, 'id').value, collection: field(createForm, 'collection').value,
+          name: field(createForm, 'name').value, summary: field(createForm, 'summary').value,
         }) });
         statusEl.textContent = `Created ${payload.id} as draft.`;
         createForm.reset();
