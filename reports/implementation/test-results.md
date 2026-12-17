@@ -7,11 +7,11 @@ Status: **PASS**
 ```json
 {
   "htmlPages": 263,
-  "indexable": 262,
-  "sitemapUrls": 262,
+  "indexable": 207,
+  "sitemapUrls": 207,
   "searchRecords": 221,
   "forms": 4,
-  "noindexCount": 1,
+  "noindexCount": 56,
   "errors": []
 }
 ```

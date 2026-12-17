@@ -10,11 +10,11 @@ Build: Astro 7.4.14 / Node 22 / PostgreSQL 16.16 / Hono API
 ```json
 {
   "htmlPages": 263,
-  "indexable": 262,
-  "sitemapUrls": 262,
+  "indexable": 207,
+  "sitemapUrls": 207,
   "searchRecords": 221,
   "forms": 4,
-  "noindexCount": 1,
+  "noindexCount": 56,
   "errors": []
 }
 ```
@@ -26,7 +26,7 @@ Checked:
 - One H1 per page; canonical present on every indexable page.
 - JSON-LD parses on every page.
 - 0 broken internal links or missing referenced SVG assets.
-- 262 sitemap URLs match 262 indexable pages; `/admin/` is `noindex` and excluded; `/404/` is a noindex error page outside the sitemap.
+- 207 sitemap URLs match 207 indexable pages; 55 sample entity pages are noindex and excluded from sitemap; `/admin/` is `noindex` and excluded; `/404/` is a noindex error page outside the sitemap.
 - Global search index contains 221 entries (210 records + 11 knowledge notes); the public RFQ form posts to `/api/v1/rfqs`.
 - Browser check: 0 horizontal page overflow at 1280px on `/`, `/tech/`, `/data/molecules/MOL-000005/`; 0 overflow at 390px on `/`, `/data/`, `/tech/`, `/data/molecules/MOL-000005/`, `/search/`, `/admin/` and all new trust pages.
 - Collection indexes now include per-collection guides; content depth medians increased across DATA/TECH/RESEARCH/MARKET.
