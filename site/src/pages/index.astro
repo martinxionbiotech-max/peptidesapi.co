@@ -5,12 +5,17 @@ import RecordCard from '../components/RecordCard.astro';
 import { COLLECTIONS, PORTALS, PORTAL_ORDER, SITE } from '../data/site';
 import { ENTITIES, entitiesForCollection, entitiesForPortal, collectionCount } from '../data/entities';
 import { ARTICLES } from '../data/articles';
+import { verificationBadgeClass, verificationCounts, verificationLabel } from '../lib/verification';
 
 const featured = entitiesForCollection('molecules').slice(0, 4);
 const tech = entitiesForCollection('processes').slice(0, 2);
 const research = entitiesForCollection('publications').slice(0, 2);
 const market = entitiesForCollection('manufacturers').slice(0, 3);
 const latest = [...ENTITIES].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 6);
+const counts = verificationCounts(ENTITIES);
+const portalCounts = Object.fromEntries(
+  PORTAL_ORDER.map((key) => [key, verificationCounts(entitiesForPortal(key))]),
+) as Record<(typeof PORTAL_ORDER)[number], ReturnType<typeof verificationCounts>>;
 
 const schema = [
   {
@@ -43,7 +48,9 @@ const schema = [
           </p>
           <div class="hero-meta">
             <span>DATA</span><span>RESEARCH</span><span>TECH</span><span>MARKET</span>
-            <span>{ENTITIES.length} sample records</span>
+            <span>{counts.total} records</span>
+            <span>{counts.partially_verified} partially verified</span>
+            <span>{counts.sample} sample</span>
           </div>
         </div>
         <aside class="home-index" aria-label="Platform index">
@@ -70,7 +77,7 @@ const schema = [
             <span class="portal-code">{PORTALS[key].eyebrow}</span>
             <h2>{PORTALS[key].name}</h2>
             <p>{PORTALS[key].description}</p>
-            <span class="portal-count">{entitiesForPortal(key).length} records in this sample database →</span>
+            <span class="portal-count">{portalCounts[key].total} records · {portalCounts[key].partially_verified} partially verified · {portalCounts[key].sample} sample →</span>
           </a>
         ))}
       </div>
@@ -80,7 +87,7 @@ const schema = [
   <section class="section-tight">
     <div class="container">
       <div class="stat-row">
-        <div class="stat"><div class="stat-value">{collectionCount('molecules')}</div><div class="stat-label">Sample molecules</div></div>
+        <div class="stat"><div class="stat-value">{collectionCount('molecules')}</div><div class="stat-label">Molecule records</div></div>
         <div class="stat"><div class="stat-value">{collectionCount('processes')}</div><div class="stat-label">Manufacturing processes</div></div>
         <div class="stat"><div class="stat-value">{collectionCount('materials')}</div><div class="stat-label">Raw materials</div></div>
         <div class="stat"><div class="stat-value">{collectionCount('manufacturers')}</div><div class="stat-label">Company records</div></div>
@@ -189,7 +196,7 @@ const schema = [
       </div>
       <div class="table-scroll">
         <table>
-          <caption>Public sample records by latest update</caption>
+          <caption>Public records by latest update</caption>
           <thead><tr><th scope="col">ID</th><th scope="col">Record</th><th scope="col">Database</th><th scope="col">State</th><th scope="col">Updated</th></tr></thead>
           <tbody>
             {latest.map((entity) => (
@@ -197,7 +204,7 @@ const schema = [
                 <td class="mono">{entity.id}</td>
                 <td><a href={`/${entity.portal}/${entity.collection}/${entity.id}/`}><strong>{entity.name}</strong></a></td>
                 <td>{PORTALS[entity.portal].code} / {entity.collection}</td>
-                <td><span class="badge badge-sample">{entity.verification}</span></td>
+                <td><span class:list={['badge', verificationBadgeClass(entity.verification)]}>{verificationLabel(entity.verification)}</span></td>
                 <td class="mono">{entity.updated}</td>
               </tr>
             ))}

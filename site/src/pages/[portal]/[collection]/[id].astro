@@ -2,8 +2,9 @@
 import Base from '../../../layouts/Base.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import { COLLECTIONS, PORTALS, SITE, type CollectionKey, type PortalKey } from '../../../data/site';
-import { ENTITIES, relatedEntities, type Entity } from '../../../data/entities';
+import { ENTITIES, relatedEntities, type Entity, type Verification } from '../../../data/entities';
 import { fitDescription, fitTitle } from '../../../lib/text';
+import { recordBoundary, verificationBadgeClass, verificationLabel } from '../../../lib/verification';
 
 export function getStaticPaths() {
   return ENTITIES.map((entity) => ({
@@ -18,13 +19,22 @@ const portal = PORTALS[entity.portal as PortalKey];
 const collection = COLLECTIONS[entity.collection as CollectionKey];
 const related = relatedEntities(entity);
 const title = fitTitle(`${entity.name} (${entity.id})`, 60);
-const description = fitDescription(entity.summary + ' Sample record with entity IDs, source references, verification state and cross-database links; verify before publication.');
+const metaState: Record<Verification, string> = {
+  verified: 'Verified record with named public source references.',
+  partially_verified: 'Partially verified record with public source references.',
+  unverified: 'Unverified record held for review.',
+  sample: 'Sample record for demonstration only; not a verified fact.',
+};
+const metaSuffix = `${metaState[entity.verification]} ${entity.id}.`;
+const metaSummary = fitDescription(entity.summary, 155 - metaSuffix.length - 1, 0);
+const description = fitDescription(`${metaSummary} ${metaSuffix}`);
 const path = `/${entity.portal}/${entity.collection}/${entity.id}/`;
 
 const schema = [
   {
     '@type': 'DefinedTerm',
     '@id': `${SITE.url}${path}#term`,
+    url: `${SITE.url}${path}`,
     name: entity.name,
     termCode: entity.id,
     description: entity.summary,
@@ -40,7 +50,6 @@ const schema = [
     ],
   },
 ];
-const badgeClass = entity.verification === 'verified' ? 'badge-verified' : entity.verification === 'partially_verified' ? 'badge-partial' : entity.verification === 'unverified' ? 'badge-unverified' : 'badge-sample';
 const showDiagram = entity.collection === 'processes' ? '/assets/diagrams/manufacturing/spps-overview.svg' : entity.collection === 'products' ? '/assets/diagrams/manufacturing/api-production-overview.svg' : null;
 ---
 <Base
@@ -60,7 +69,7 @@ const showDiagram = entity.collection === 'processes' ? '/assets/diagrams/manufa
       ]} />
       <div class="record-header">
         <span class="record-id">{entity.id}</span>
-        <span class:list={['badge', badgeClass]}>{entity.verification.replace('_', ' ')}</span>
+        <span class:list={['badge', verificationBadgeClass(entity.verification)]}>{verificationLabel(entity.verification)}</span>
         <span class="mono">updated {entity.updated}</span>
       </div>
       <h1>{entity.name}</h1>
@@ -105,7 +114,7 @@ const showDiagram = entity.collection === 'processes' ? '/assets/diagrams/manufa
       <aside>
         <div class="side-block">
           <h2>Verification</h2>
-          <p class="small"><span class:list={['badge', badgeClass]}>{entity.verification.replace('_', ' ')}</span></p>
+          <p class="small"><span class:list={['badge', verificationBadgeClass(entity.verification)]}>{verificationLabel(entity.verification)}</span></p>
           <p class="small">A verification state describes the editorial evidence status of this record. It is not a regulatory approval, a GMP certificate or a supplier recommendation.</p>
         </div>
 
@@ -126,7 +135,7 @@ const showDiagram = entity.collection === 'processes' ? '/assets/diagrams/manufa
         <div class="side-block">
           <h2>Related records</h2>
           <ul class="related-list">
-            {related.length === 0 && <li>No related record in this sample.</li>}
+            {related.length === 0 && <li>No related record in this index.</li>}
             {related.map((item) => (
               <li>
                 {item.href ? <a href={item.href}>{item.label} <span class="mono">↗</span></a> : <span>{item.label}</span>}
@@ -138,7 +147,7 @@ const showDiagram = entity.collection === 'processes' ? '/assets/diagrams/manufa
 
         <div class="side-block">
           <h2>Record boundary</h2>
-          <p class="small">Sample records demonstrate structure, links and review state. They must not be treated as verified commercial, clinical or regulatory facts.</p>
+          <p class="small">{recordBoundary(entity.verification)}</p>
           <p class="small"><a href="/sources/">Read the source policy →</a></p>
         </div>
       </aside>

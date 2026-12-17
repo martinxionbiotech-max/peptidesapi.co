@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { ENTITIES, SOURCES } from '../data/entities';
+import { verificationCounts } from '../lib/verification';
+
+const counts = verificationCounts(ENTITIES);
 ---
 <Base
   title="Sources & methodology — Peptides API Intelligence"
@@ -71,7 +74,8 @@ import { ENTITIES, SOURCES } from '../data/entities';
           </div>
           <div class="side-block">
             <h2>Current index</h2>
-            <p class="small">{ENTITIES.length} sample records across four portals. All are labelled for demonstration until replaced by reviewed records.</p>
+            <p class="small">{counts.total} records across four portals: {counts.verified} verified, {counts.partially_verified} partially verified, {counts.unverified} unverified and {counts.sample} sample.</p>
+            <p class="small">Partially verified records have public source references for supported fields; sample records are for demonstration only.</p>
           </div>
         </aside>
       </div>

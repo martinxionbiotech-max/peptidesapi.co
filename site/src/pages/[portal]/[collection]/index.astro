@@ -2,9 +2,10 @@
 import Base from '../../../layouts/Base.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import RecordCard from '../../../components/RecordCard.astro';
-import { COLLECTIONS, COLLECTIONS_BY_PORTAL, PORTALS, PORTAL_ORDER, collectionPath, type CollectionKey, type PortalKey } from '../../../data/site';
+import { COLLECTIONS, COLLECTIONS_BY_PORTAL, PORTALS, PORTAL_ORDER, SITE, type CollectionKey, type PortalKey } from '../../../data/site';
 import { entitiesForCollection } from '../../../data/entities';
 import { fitDescription } from '../../../lib/text';
+import { verificationBadgeClass, verificationCounts, verificationLabel } from '../../../lib/verification';
 import { COLLECTION_GUIDES } from '../../../data/collectionGuides';
 
 export function getStaticPaths() {
@@ -21,21 +22,25 @@ const { portal: portalKey, collection } = Astro.props as Props;
 const portal = PORTALS[portalKey];
 const meta = COLLECTIONS[collection];
 const entities = entitiesForCollection(collection);
-const description = fitDescription(`${meta.description} Browse sample records with entity IDs, source references, verification states and cross-database links on peptidesapi.co.`);
+const counts = verificationCounts(entities);
+const recordNoun = counts.total === 1 ? 'record' : 'records';
+const description = fitDescription(`${counts.total} ${recordNoun} (${counts.partially_verified} partially verified, ${counts.sample} sample). ${meta.description} Browse entity IDs, source references, verification states and cross-database links.`);
 const guide = COLLECTION_GUIDES[collection];
+const canonicalPath = `/${portalKey}/${collection}/`;
+const canonicalLabel = `${SITE.url.replace(/^https?:\/\//, '')}${canonicalPath}`;
 
 const schema = [
   {
     '@type': 'CollectionPage',
-    '@id': `https://${portal.host}/${collection}/#collection`,
+    '@id': `${SITE.url}${canonicalPath}#collection`,
     name: `${meta.label} — ${portal.code}`,
     description: meta.description,
-    url: `https://${portal.host}/${collection}/`,
+    url: `${SITE.url}${canonicalPath}`,
     hasPart: entities.map((entity) => ({
       '@type': 'DefinedTerm',
       name: entity.name,
       termCode: entity.id,
-      url: `https://${portal.host}/${collection}/${entity.id}/`,
+      url: `${SITE.url}/${entity.portal}/${entity.collection}/${entity.id}/`,
     })),
   },
 ];
@@ -57,7 +62,7 @@ const schema = [
       <p class="eyebrow">{portal.eyebrow} / {meta.prefix} records</p>
       <h1>{meta.label}</h1>
       <p class="lede" style="max-width:64ch">{meta.description}</p>
-      <p class="mono" style="margin-top:1.4rem">{entities.length} records · {portal.host}/{collection}/</p>
+      <p class="mono" style="margin-top:1.4rem">{entities.length} records · {canonicalLabel}</p>
     </div>
   </section>
 
@@ -77,7 +82,7 @@ const schema = [
     <div class="container">
       <div class="table-scroll">
         <table>
-          <caption>{meta.label} — index of sample records</caption>
+          <caption>{meta.label} — index of records</caption>
           <thead>
             <tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Verification</th><th scope="col">Updated</th></tr>
           </thead>
@@ -86,7 +91,7 @@ const schema = [
               <tr>
                 <td class="mono">{entity.id}</td>
                 <td><a href={`/${entity.portal}/${entity.collection}/${entity.id}/`}><strong>{entity.name}</strong></a></td>
-                <td><span class="badge badge-sample">{entity.verification}</span></td>
+                <td><span class:list={['badge', verificationBadgeClass(entity.verification)]}>{verificationLabel(entity.verification)}</span></td>
                 <td class="mono">{entity.updated}</td>
               </tr>
             ))}

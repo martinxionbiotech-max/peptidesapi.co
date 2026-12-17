@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import SearchForm from '../components/SearchForm.astro';
 import { COLLECTIONS, PORTALS, SITE } from '../data/site';
 import { ENTITIES } from '../data/entities';
+import { verificationCounts } from '../lib/verification';
+
+const counts = verificationCounts(ENTITIES);
 
 const schema = [
   {
@@ -30,7 +33,7 @@ const schema = [
   <section class="section-tight">
     <div class="container">
       <SearchForm action="/search/" query={Astro.url.searchParams.get('q') ?? ''} portal={(Astro.url.searchParams.get('portal') as any) ?? 'all'} />
-      <p class="result-count" id="result-count">{ENTITIES.length} sample records indexed</p>
+      <p class="result-count" id="result-count">{counts.total} records indexed · {counts.partially_verified} partially verified · {counts.sample} sample</p>
       <div class="result-list" id="results" aria-live="polite"></div>
       <noscript>
         <div class="note">Search requires JavaScript. You can browse the <a href="/data/">DATA</a>, <a href="/research/">RESEARCH</a>, <a href="/tech/">TECH</a> and <a href="/market/">MARKET</a> indexes without it.</div>
