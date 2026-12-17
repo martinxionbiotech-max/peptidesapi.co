@@ -2,11 +2,11 @@
 
 ## Scope
 
-This round added 85 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
+This round added 98 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
 
 ## New molecule records
 
-Added 85 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
+Added 98 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
 
 - `MOL-000007` Octreotide — CAS 83150-76-9 — PubChem CID 448601
 - `MOL-000008` Goserelin — CAS 65807-02-5 — CID 5311128
@@ -102,9 +102,23 @@ They are marked `partially_verified`: identity identifiers are supported by the 
 - `MOL-000090` Bacitracin — CAS 1405-87-4 — CID 439542
 - `MOL-000091` Colistin — CAS 1066-17-7 — CID 5311054
 
+- `MOL-000092` Atrial natriuretic peptide — CAS 89213-87-6 — CID 16129708
+- `MOL-000093` C-type natriuretic peptide — CAS 127869-51-6 — CID 16179407
+- `MOL-000094` Urodilatin — CAS 118812-69-4 — CID 16132416
+- `MOL-000095` Beta-endorphin — CAS 60617-12-1 — CID 16132316
+- `MOL-000096` Dynorphin A — CAS 80448-90-4 — CID 16133805
+- `MOL-000097` Met-enkephalin — CAS 58569-55-4 — CID 443363
+- `MOL-000098` Leu-enkephalin — CAS 58822-25-6 — CID 461776
+- `MOL-000099` Nociceptin — CAS 170713-75-4 — CID 16131448
+- `MOL-000100` Gastrin — CAS 9002-76-0 — CID 44288444
+- `MOL-000101` Peptide YY — CAS 106388-42-5 — CID 56841989
+- `MOL-000102` Urocortin 3 — CAS 351999-19-4 — CID 56843277
+- `MOL-000103` Urotensin II — CAS 9047-55-6 — CID 46225600
+- `MOL-000104` Apelin-13 — CAS 217082-58-1 — CID 25078060
+
 ## Target records
 
-Added 31 targets with UniProt links: GNRHR, SSTR2, AVPR2, CALCR, GCGR, GIPR, F2, BDKRB2, AGTR1, GHRHR, GHSR, MC4R, GLP2R, MC1R, CACNA1B, CRHR1, MC2R, KLKB1, INSR, APLNR, SCTR, NPR1, AVPR1A, CRHR2, TACR1, NTSR1, EDNRA, CCKBR, MLNR, HCRTR1 and NPY1R. They connect the new molecules to receptor/protease context; all are `partially_verified` identity records, not clinical claims.
+Added 38 targets with UniProt links: GNRHR, SSTR2, AVPR2, CALCR, GCGR, GIPR, F2, BDKRB2, AGTR1, GHRHR, GHSR, MC4R, GLP2R, MC1R, CACNA1B, CRHR1, MC2R, KLKB1, INSR, APLNR, SCTR, NPR1, AVPR1A, CRHR2, TACR1, NTSR1, EDNRA, CCKBR, MLNR, HCRTR1 and NPY1R, NPR2, OPRM1, OPRD1, OPRK1, OPRL1, NPY2R and UTS2R. They connect the new molecules to receptor/protease context; all are `partially_verified` identity records, not clinical claims.
 
 ## New Chinese-source article
 
