@@ -92,6 +92,47 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
             <p class="small" id="create-status" role="status"></p>
           </form>
         </div>
+        <div class="admin-grid" style="margin-top:1.2rem">
+          <form id="source-form" class="admin-form">
+            <h2 style="font-size:1rem">Link a source</h2>
+            <label>Source key
+              <select name="source_key" id="source-key" required></select>
+            </label>
+            <label>Locator <input name="locator" type="text" placeholder="Table 2 / paragraph / record ID" /></label>
+            <label>Note <input name="note" type="text" /></label>
+            <button class="btn" type="submit">Link source</button>
+            <p class="small" id="source-status" role="status"></p>
+          </form>
+          <form id="relation-form" class="admin-form">
+            <h2 style="font-size:1rem">Add a relationship</h2>
+            <label>Target entity ID <input name="to_id" type="text" placeholder="MOL-000005" required /></label>
+            <label>Relation
+              <select name="relation">
+                <option value="related_molecule">related_molecule</option>
+                <option value="has_api_product">has_api_product</option>
+                <option value="has_quality_record">has_quality_record</option>
+                <option value="has_document">has_document</option>
+                <option value="uses_material">uses_material</option>
+                <option value="uses_equipment">uses_equipment</option>
+                <option value="uses_method">uses_method</option>
+                <option value="has_supplier">has_supplier</option>
+                <option value="manufactured_by">manufactured_by</option>
+                <option value="studied_in">studied_in</option>
+              </select>
+            </label>
+            <label>Confidence
+              <select name="confidence"><option value="unverified">unverified</option><option value="low">low</option><option value="medium">medium</option><option value="high">high</option></select>
+            </label>
+            <button class="btn" type="submit">Add relationship</button>
+            <p class="small" id="relation-status" role="status"></p>
+          </form>
+        </div>
+        <form id="duplicate-form" class="admin-form" style="margin-top:1.2rem">
+          <h2 style="font-size:1rem">Check duplicate candidates</h2>
+          <label>Candidate name <input name="name" type="text" placeholder="Semaglutide" required /></label>
+          <button class="btn btn-outline" type="submit">Check</button>
+          <div id="duplicate-results" class="small"></div>
+        </form>
         <div id="revision-panel" style="margin-top:1.2rem"></div>
       </div>
       <div class="side-block" id="rfq-panel" hidden>
@@ -142,6 +183,7 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
       const me = await api('/auth/me');
       document.getElementById('whoami').textContent = `${me.user.email} · ${me.user.roles.join(', ')}`;
       await loadEntities();
+      await loadSources();
       loadRevisions();
       loadRfqs();
     }
@@ -202,6 +244,43 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
         }));
       } catch (error) { list.textContent = error.message; }
     }
+    async function loadSources() {
+      try {
+        const payload = await api('/sources');
+        const selectEl = document.getElementById('source-key');
+        selectEl.innerHTML = payload.items.map((x) => `<option value="${x.source_key}">${x.source_key} — ${x.name.replace(/[<>&]/g, '')}</option>`).join('');
+      } catch {}
+    }
+    const sourceForm = document.getElementById('source-form');
+    sourceForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const statusEl = document.getElementById('source-status');
+      statusEl.textContent = 'Linking…';
+      try {
+        await api(`/entities/${select.value}/sources`, { method: 'POST', body: JSON.stringify({ source_key: field(sourceForm, 'source_key').value, locator: field(sourceForm, 'locator').value, note: field(sourceForm, 'note').value }) });
+        statusEl.textContent = 'Source linked; revision and audit entry recorded.';
+      } catch (error) { statusEl.textContent = error.message; }
+    });
+    const relationForm = document.getElementById('relation-form');
+    relationForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const statusEl = document.getElementById('relation-status');
+      statusEl.textContent = 'Adding…';
+      try {
+        await api(`/entities/${select.value}/relationships`, { method: 'POST', body: JSON.stringify({ to_id: field(relationForm, 'to_id').value, relation: field(relationForm, 'relation').value, confidence: field(relationForm, 'confidence').value }) });
+        statusEl.textContent = 'Relationship added; revision and audit entry recorded.';
+      } catch (error) { statusEl.textContent = error.message; }
+    });
+    const duplicateForm = document.getElementById('duplicate-form');
+    duplicateForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const box = document.getElementById('duplicate-results');
+      box.textContent = 'Checking…';
+      try {
+        const payload = await api(`/duplicates?name=${encodeURIComponent(field(duplicateForm, 'name').value)}`);
+        box.innerHTML = payload.candidates.length ? payload.candidates.map((x) => `<div>${x.id} · ${x.name} · score ${Number(x.score).toFixed(2)} · ${x.verification}</div>`).join('') : 'No candidates above the threshold.';
+      } catch (error) { box.textContent = error.message; }
+    });
     async function loadRevisions() {
       const box = document.getElementById('revision-panel');
       if (!select.value) return;
