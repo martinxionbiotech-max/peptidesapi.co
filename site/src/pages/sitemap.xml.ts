@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { COLLECTIONS_BY_PORTAL, PORTALS, PORTAL_ORDER, recordPath, SITE } from '../data/site';
 import { ENTITIES } from '../data/entities';
+import { ARTICLES } from '../data/articles';
 
 export const GET: APIRoute = () => {
   const paths = [
@@ -9,9 +10,11 @@ export const GET: APIRoute = () => {
     '/sources/',
     '/contact/',
     '/search/',
+    '/knowledge/',
     ...PORTAL_ORDER.map((portal) => `/${portal}/`),
     ...PORTAL_ORDER.flatMap((portal) => COLLECTIONS_BY_PORTAL[portal].map((collection) => `/${portal}/${collection}/`)),
     ...ENTITIES.map((entity) => recordPath(entity.portal, entity.collection, entity.id)),
+    ...ARTICLES.map((article) => `/knowledge/${article.slug}/`),
   ];
   const unique = [...new Set(paths)];
   const body = `<?xml version="1.0" encoding="UTF-8"?>

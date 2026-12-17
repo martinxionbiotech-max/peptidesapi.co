@@ -4,6 +4,7 @@ import SearchForm from '../components/SearchForm.astro';
 import RecordCard from '../components/RecordCard.astro';
 import { COLLECTIONS, PORTALS, PORTAL_ORDER, SITE } from '../data/site';
 import { ENTITIES, entitiesForCollection, entitiesForPortal, collectionCount } from '../data/entities';
+import { ARTICLES } from '../data/articles';
 
 const featured = entitiesForCollection('molecules').slice(0, 4);
 const tech = entitiesForCollection('processes').slice(0, 2);
@@ -203,6 +204,31 @@ const schema = [
           </tbody>
         </table>
       </div>
+    </div>
+  </section>
+
+  <section class="section section-rule">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Knowledge / editorial notes</p>
+          <h2>Read the boundary before the badge.</h2>
+        </div>
+        <p>Evidence-aware notes on identity, specifications, manufacturing routes, clinical registry records and supplier evaluation.</p>
+      </div>
+      <div class="record-grid">
+        {ARTICLES.slice(0, 3).map((article) => (
+          <a class="record-card" href={`/knowledge/${article.slug}/`}>
+            <div style="display:flex;justify-content:space-between;gap:.5rem">
+              <span class="record-id">{article.id}</span><span class="mono">{article.readingTime}</span>
+            </div>
+            <h3>{article.title}</h3>
+            <p>{article.summary}</p>
+            <div class="record-footer"><span>{PORTALS[article.portal].code}</span><span>{article.date}</span></div>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:1.2rem"><a class="btn btn-outline" href="/knowledge/">All knowledge notes</a></p>
     </div>
   </section>
 

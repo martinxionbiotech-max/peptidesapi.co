@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { COLLECTIONS_BY_PORTAL, PORTALS, PORTAL_ORDER, SITE } from '../data/site';
 import { ENTITIES } from '../data/entities';
+import { ARTICLES } from '../data/articles';
 
 export const GET: APIRoute = () => {
   const lines: string[] = [
@@ -13,6 +14,9 @@ export const GET: APIRoute = () => {
     '',
     '## Collections',
     ...PORTAL_ORDER.flatMap((key) => COLLECTIONS_BY_PORTAL[key].map((collection) => `- ${PORTALS[key].code} / ${collection}: ${SITE.url}/${key}/${collection}/`)),
+    '',
+    '## Knowledge notes',
+    ...ARTICLES.map((article) => `- ${article.title}: ${SITE.url}/knowledge/${article.slug}/`),
     '',
     '## Sample records',
     ...ENTITIES.map((entity) => `- ${entity.id} — ${entity.name}: ${SITE.url}/${entity.portal}/${entity.collection}/${entity.id}/`),

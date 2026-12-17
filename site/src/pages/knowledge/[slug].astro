@@ -1,0 +1,117 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { ARTICLES, articleBySlug } from '../../data/articles';
+import { PORTALS, SITE } from '../../data/site';
+import { ENTITY_BY_ID } from '../../data/entities';
+import { fitDescription, fitTitle } from '../../lib/text';
+
+export function getStaticPaths() {
+  return ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props { article: typeof ARTICLES[number]; }
+const { article } = Astro.props as Props;
+const portal = PORTALS[article.portal];
+const path = `/knowledge/${article.slug}/`;
+const title = fitTitle(`${article.title} — Knowledge`, 60);
+const description = fitDescription(article.description);
+const related = article.related.map((id) => ({ id, entity: ENTITY_BY_ID.get(id) })).filter((item) => item.entity);
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${SITE.url}${path}#article`,
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    dateModified: article.date,
+    inLanguage: 'en',
+    author: { '@type': 'Organization', name: 'Peptides API Intelligence' },
+    publisher: { '@id': `${SITE.url}/#organization` },
+    mainEntityOfPage: `${SITE.url}${path}`,
+    about: { '@type': 'Thing', name: portal.name },
+    citation: article.sources.map((source) => ({ '@type': 'CreativeWork', name: source.label, url: source.url })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Platform', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Knowledge', item: `${SITE.url}/knowledge/` },
+      { '@type': 'ListItem', position: 3, name: article.title, item: `${SITE.url}${path}` },
+    ],
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  path={path}
+  portal={article.portal}
+  schema={schema}
+>
+  <section class="page-head">
+    <div class="container">
+      <Breadcrumbs items={[
+        { label: 'Platform', href: '/' },
+        { label: 'Knowledge', href: '/knowledge/' },
+        { label: article.title },
+      ]} />
+      <p class="eyebrow">{portal.code} / editorial note / {article.readingTime}</p>
+      <h1>{article.title}</h1>
+      <p class="lede record-summary">{article.summary}</p>
+      <p class="mono" style="margin-top:1.2rem">{article.id} · {article.date}</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container record-layout">
+      <article class="prose">
+        {article.sections.map((section) => (
+          <section>
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            {section.bullets && (
+              <ul>
+                {section.bullets.map((bullet) => <li>{bullet}</li>)}
+              </ul>
+            )}
+          </section>
+        ))}
+        <div class="record-nav">
+          <a class="btn btn-outline" href="/knowledge/">All knowledge notes</a>
+          <a class="btn" href={`/${article.portal}/`}>Open {portal.code}</a>
+        </div>
+      </article>
+
+      <aside>
+        <div class="side-block">
+          <h2>Related records</h2>
+          <ul class="related-list">
+            {related.map((item) => (
+              <li>
+                <a href={`/${item.entity!.portal}/${item.entity!.collection}/${item.entity!.id}/`}>{item.entity!.name} <span class="mono">↗</span></a>
+                <small>{item.id} · {PORTALS[item.entity!.portal].code} / {item.entity!.collection}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="side-block">
+          <h2>Sources</h2>
+          <ul class="source-list">
+            {article.sources.map((source) => (
+              <li><a href={source.url} rel="noopener noreferrer">{source.label} ↗</a>{source.note && <small>{source.note}</small>}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="side-block">
+          <h2>Publication boundary</h2>
+          <p class="small">This note is editorial analysis, not legal, regulatory or medical advice. Verify the current official source before relying on a status or requirement.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>

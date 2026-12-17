@@ -1,0 +1,434 @@
+import type { PortalKey } from './site';
+
+export interface ArticleSource {
+  label: string;
+  url: string;
+  note?: string;
+}
+
+export interface ArticleSection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface Article {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  portal: PortalKey;
+  date: string;
+  readingTime: string;
+  summary: string;
+  sections: ArticleSection[];
+  sources: ArticleSource[];
+  related: string[];
+}
+
+export const ARTICLES: Article[] = [
+  {
+    id: 'KN-000001',
+    slug: 'peptide-api-specification-vs-coa',
+    title: 'Peptide API specification vs batch COA',
+    description:
+      'A specification describes the required quality profile; a batch COA reports what was measured for one lot. The difference matters when a buyer reads a peptide catalogue.',
+    portal: 'data',
+    date: '2026-12-15',
+    readingTime: '5 min',
+    summary:
+      'A peptide API specification is the agreed target profile. A certificate of analysis is a lot-specific report. Confusing the two turns a catalogue value into a promise the batch may not meet.',
+    sections: [
+      {
+        heading: 'Two documents, two jobs',
+        paragraphs: [
+          'A specification is a control document. It states the tests, acceptance criteria and methods that a product is expected to meet. It can exist before a batch is made, and it can be revised through a change-control process.',
+          'A certificate of analysis (COA) is a report for a specific lot. It records the results obtained for that lot, the methods used and the date of testing. A COA can only describe the material that was sampled; it cannot establish the quality of a future batch.',
+        ],
+      },
+      {
+        heading: 'Where catalogue values fit',
+        paragraphs: [
+          'A catalogue purity display, such as >99%, is a commercial summary. It may be a target, a typical value or a display convention. It is not a batch result and it does not tell you the method, the sample, the impurities or the date.',
+          'The same applies to a grade label. "GMP grade" is not a single analytical result; it points to a manufacturing and documentation scope that must be checked for the specific site, product and lot. Read the exact certificate and scope instead of treating a badge as a test.',
+        ],
+      },
+      {
+        heading: 'A buyer checklist',
+        paragraphs: ['When a supplier sends a specification and a COA, compare them field by field before treating the lot as released.'],
+        bullets: [
+          'Does the COA identify the lot, the manufacturing site, the test date and the method for each result?',
+          'Does the measured result meet the specification criterion, or is the specification being used as a substitute for a result?',
+          'Are identity, purity, related substances, water, counter-ion and residual solvents reported under separate headings?',
+          'If a test is "not tested" or "customer request", is that gap acceptable for the intended use?',
+        ],
+      },
+      {
+        heading: 'What this means for the database',
+        paragraphs: [
+          'peptidesapi.co stores a product specification and a batch result as different record types. A quality record carries its kind: published reference, manufacturer specification, reported batch result or independently verified result. A specification row never fills a batch field.',
+          'The boundary is not administrative. It decides whether a number can be used in a deviation investigation, a supplier qualification or a regulatory submission. Where the evidence is missing, the record shows a gap rather than a plausible number.',
+        ],
+      },
+            {"heading": "A worked comparison, without invented results", "paragraphs": ["Consider a hypothetical specification for a peptide API. It lists identity by mass spectrometry, purity by HPLC, water by Karl Fischer and residual solvents by GC, with acceptance criteria for each. A COA for one lot repeats the tests, adds the measured values, the methods, the lot number and the test date.", "The specification answers \"what must be true?\" The COA answers \"what was measured on this lot?\" If the COA reports a result outside the specification, the lot is not automatically rejected by the database; the deviation must be investigated and dispositioned by the responsible quality function. A catalogue page cannot make that decision."]},
+      {"heading": "What to store in a data platform", "paragraphs": ["A data platform should keep the specification version, the analytical method, the acceptance criterion and the source of each criterion. For a batch, it should keep the lot identifier, the measured value, the method, the testing laboratory and the document reference.", "When those fields are separate, a reader can ask a precise question: is this a requirement, a historical result or a published reference? The answer changes how much weight the number can carry in a supplier qualification or a quality investigation."]},
+    ],
+    sources: [
+      { label: 'ICH Q7 — GMP guide for active pharmaceutical ingredients', url: 'https://database.ich.org/sites/default/files/Q7%20Guideline.pdf' },
+      { label: 'EMA — Guideline on development and manufacture of synthetic peptides', url: 'https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-development-manufacture-synthetic-peptides_en.pdf' },
+    ],
+    related: ['API-000005', 'MOL-000005', 'REG-000002'],
+  },
+  {
+    id: 'KN-000002',
+    slug: 'peptide-identity-cas-sequence-formula',
+    title: 'Peptide identity: CAS, sequence, formula, CID',
+    description:
+      'CAS numbers, amino-acid sequences, molecular formulas and PubChem CIDs answer different identity questions. A peptide record needs the right identifier for the right check.',
+    portal: 'data',
+    date: '2026-12-15',
+    readingTime: '6 min',
+    summary:
+      'Identity fields are not interchangeable. A CAS number is a registry identifier, a sequence defines the alphabet of a peptide, a formula describes composition and a CID points to a PubChem record.',
+    sections: [
+      {
+        heading: 'Four identifiers, four questions',
+        paragraphs: [
+          'A CAS number identifies a chemical substance registration. It is useful for procurement and regulatory cross-checks, but it does not tell you the sequence, the salt form, the impurity profile or the manufacturing route.',
+          'An amino-acid sequence describes the order of residues in a peptide. It is the most direct identity statement for a synthetic peptide, but it still does not by itself define the counter-ion, disulfide connectivity, lipidation site or stereochemistry.',
+        ],
+      },
+      {
+        heading: 'Formula and database records',
+        paragraphs: [
+          'A molecular formula gives the elemental composition. It cannot distinguish isomers, sequences, modification sites or salt forms. A PubChem CID points to a particular PubChem record; the record is a reference, not a certificate of the material in a supplier\'s warehouse.',
+          'This is why a molecule page separates identifiers from commercial product fields. Changing a salt, a lipid chain or a terminal modification can produce a different substance and a different set of identity records.',
+        ],
+      },
+      {
+        heading: 'What a sample record can show',
+        paragraphs: [
+          'In the Phase 1 data set, Oxytocin is included with a CAS number, molecular formula, molecular weight, PubChem CID, ChEMBL identifier, DrugBank identifier and sequence. The record is a demonstration of structure, not a release certificate for a batch.',
+          'Semaglutide adds a longer sequence notation and a lipidation relationship. The example shows why a single "formula" field is not enough: the product discussion also needs the modification, the counter-ion and the analytical methods.',
+        ],
+      },
+      {
+        heading: 'Checklist before matching a supplier',
+        paragraphs: ['Before accepting that two peptide records describe the same material, check the fields that can change the substance.'],
+        bullets: [
+          'Sequence and stereochemistry, including D-amino acids where relevant.',
+          'N- or C-terminal modifications, disulfide connectivity, lipidation and conjugation.',
+          'Salt or counter-ion form and hydration state.',
+          'The exact CAS entry and whether it covers the salt or only the parent peptide.',
+          'The supplier\'s analytical methods for identity, purity and related substances.',
+        ],
+      },
+            {"heading": "Where names mislead", "paragraphs": ["Product names are commercial labels. The same name can be used for a free base and a salt, for a parent peptide and a lipidated analogue, or for a research-grade material and an API-grade material. A name alone is not a specification and should not be used as the only match key.", "A useful record therefore keeps synonyms next to the canonical identity, but does not merge two entities just because the names look similar. Merging requires an editorial decision based on sequence, modification, salt and source evidence."]},
+      {"heading": "An identity packet for a quotation", "paragraphs": ["A practical way to avoid ambiguity is to attach an identity packet to every quotation: the peptide name, sequence or structure reference, terminal modifications, salt form, CAS entry if available, a public database identifier and the analytical methods proposed for identity and purity.", "The packet does not need to be long. It needs to make the same substance comparable across suppliers. If one quote cannot supply the packet, that absence is itself useful information about the level of documentation behind the price."]},
+    ],
+    sources: [
+      { label: 'PubChem', url: 'https://pubchem.ncbi.nlm.nih.gov/' },
+      { label: 'ChEMBL', url: 'https://www.ebi.ac.uk/chembl/' },
+      { label: 'UniProt', url: 'https://www.uniprot.org/' },
+    ],
+    related: ['MOL-000001', 'MOL-000004', 'MOL-000005'],
+  },
+  {
+    id: 'KN-000003',
+    slug: 'spps-vs-lpps-route-selection',
+    title: 'SPPS vs LPPS: route selection for peptides',
+    description:
+      'Solid-phase and liquid-phase synthesis solve different problems. Route selection depends on sequence, modification, scale, solubility and the purification burden — not on a slogan.',
+    portal: 'tech',
+    date: '2026-12-15',
+    readingTime: '6 min',
+    summary:
+      'SPPS builds a chain on an insoluble support; LPPS works in solution. The right route is a process-development decision, not a universal ranking.',
+    sections: [
+      {
+        heading: 'What SPPS is good at',
+        paragraphs: [
+          'Solid-phase peptide synthesis anchors the growing chain on a resin. Excess reagents can be washed away between steps, which makes chain elongation convenient to automate and scale in the laboratory.',
+          'The same design creates constraints: aggregation on resin, difficult couplings, resin cost and a cleavage step that can generate side products. A route that works for a short linear peptide may not transfer unchanged to a long, hydrophobic or heavily modified sequence.',
+        ],
+      },
+      {
+        heading: 'When solution chemistry enters the picture',
+        paragraphs: [
+          'Liquid-phase synthesis keeps the peptide and reagents in solution. It can be useful for fragment coupling, short peptides or hybrid routes where solid-phase elongation is inefficient. The trade-off is a greater purification burden between steps and a stronger dependence on solubility.',
+          'A hybrid route can combine solid-phase fragment preparation with solution-phase assembly. It is not a shortcut around process development; it adds decisions about fragment purity, coupling efficiency and the point at which the fragments are joined.',
+        ],
+      },
+      {
+        heading: 'Questions that decide the route',
+        paragraphs: ['The route should follow the molecule and the target product profile, not the other way around.'],
+        bullets: [
+          'Length, hydrophobicity and tendency to aggregate.',
+          'Terminal modifications, lipidation, cyclisation and disulfide pattern.',
+          'Required purity and the impurity profile that must be controlled.',
+          'Scale, resin cost, solvent consumption and equipment fit.',
+          'Analytical methods available for in-process and final control.',
+        ],
+      },
+      {
+        heading: 'What this means for a buyer',
+        paragraphs: [
+          'A supplier that can describe its route selection is not necessarily better than one that cannot; the useful question is whether the route is linked to the specification and the batch data. Ask which steps are critical, which impurities are route-related and how the process is controlled.',
+          'The process page on this platform is a conceptual map. It does not provide validated conditions, and a diagram cannot replace a site-specific process description and change-control record.',
+        ],
+      },
+            {"heading": "How route choices appear in a quotation", "paragraphs": ["A quotation that says only \"synthesis\" hides the route. A more useful response separates the resin or fragment strategy, the coupling steps that are considered difficult, the purification stage and the analytical controls. It also identifies which raw materials are custom or single-source.", "None of that guarantees a successful scale-up. It does show whether the supplier has thought about the molecule rather than applying one template to every sequence. The buyer can then ask which assumptions would change the price or timeline."]},
+      {"heading": "A route is not a quality system", "paragraphs": ["Selecting SPPS or LPPS does not by itself establish GMP compliance, data integrity or batch consistency. Those are properties of the site, the quality system and the evidence. The process record and the quality record therefore remain separate in this platform.", "For a development program, the useful comparison is not \"which route is modern?\" but \"which route gives a controllable impurity profile at the required scale with the available analytical methods?\" The answer is product-specific."]},
+    ],
+    sources: [
+      { label: 'EMA — Guideline on development and manufacture of synthetic peptides', url: 'https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-development-manufacture-synthetic-peptides_en.pdf' },
+    ],
+    related: ['PROC-000001', 'PROC-000002', 'MAT-000002'],
+  },
+  {
+    id: 'KN-000004',
+    slug: 'material-identity-vs-process-qualification',
+    title: 'Material identity is not process qualification',
+    description:
+      'A CAS number, grade and supplier certificate do not prove that a raw material is qualified for a specific peptide process. Identity and qualification are different records.',
+    portal: 'tech',
+    date: '2026-12-15',
+    readingTime: '5 min',
+    summary:
+      'A material can be chemically identified and still be unqualified for a given process, site or product. The gap is a qualification record, not a missing CAS number.',
+    sections: [
+      {
+        heading: 'The identity layer',
+        paragraphs: [
+          'Identity answers what the material is: its chemical name, CAS number where applicable, formula, grade and supplier. For a class entry such as Fmoc-protected amino acids, identity also depends on the individual amino acid and protecting group. The class name is not a single substance.',
+          'A supplier certificate supports a lot of that material. It does not establish that the material is compatible with a particular synthesis, a particular scale or a particular regulatory scope.',
+        ],
+      },
+      {
+        heading: 'The qualification layer',
+        paragraphs: [
+          'Qualification answers a different question: has this material been evaluated and accepted for this process, at this site, for this product? The answer depends on specifications, impurities, handling, storage, supplier controls and change history.',
+          'A qualification can be conditional. It can be limited to one grade or one manufacturing site. It can be withdrawn after a supplier change. None of that is visible if a database stores only "CAS 000-00-0" and a purity percentage.',
+        ],
+      },
+      {
+        heading: 'Why the distinction protects a program',
+        paragraphs: ['A material change that looks minor on a certificate can change the impurity profile, hydration, particle size or residual solvent. Process risk is managed through the qualification record.'],
+        bullets: [
+          'Keep identity data and qualification data in separate tables or fields.',
+          'Record the process, site, grade and specification behind each qualification.',
+          'Link a supplier change to a review, not just to an updated catalogue row.',
+          'Do not describe a material as "GMP grade" without the scope and evidence.',
+        ],
+      },
+      {
+        heading: 'What the platform records',
+        paragraphs: [
+          'In the TECH database, a material identity record and a material qualification record are separate. The sample entries are marked sample: they show the model, not a qualification decision.',
+          'This design is deliberately conservative. A reader can see that DMF is a process solvent, but the page will not tell them that a particular lot of DMF is qualified for a particular GMP process unless that claim has its own evidence.',
+        ],
+      },
+            {"heading": "A change-control example", "paragraphs": ["Suppose a supplier changes the particle size of a chromatography resin or the residual solvent specification of a coupling reagent. The chemical identity may remain the same, but the process performance, impurity profile or drying time can change.", "A robust quality system treats that as a change to be assessed, not as an administrative update. The material record can show the new lot and specification; the qualification record should show whether the process and product remain within the validated state."]},
+      {"heading": "What a buyer should ask", "paragraphs": ["Ask which grade and specification are qualified for the intended process, which site and which product the qualification covers, and whether the supplier will notify changes before shipment. A certificate alone does not answer those questions.", "In a public database, the safest presentation is to show the identity fields and explicitly state that qualification is not established for a given process. That is more useful than an unqualified \"pharma grade\" label because it tells the reader what still needs to be checked."]},
+    ],
+    sources: [
+      { label: 'ICH Q7 — GMP guide for active pharmaceutical ingredients', url: 'https://database.ich.org/sites/default/files/Q7%20Guideline.pdf' },
+    ],
+    related: ['MAT-000001', 'MAT-000004', 'PROC-000001'],
+  },
+  {
+    id: 'KN-000005',
+    slug: 'clinical-trial-registry-record',
+    title: 'What a clinical trial registry record proves',
+    description:
+      'A registry ID, phase and status describe a study. They do not establish efficacy or approval. Reading a trial record means reading its scope, sponsor, indication and source date.',
+    portal: 'research',
+    date: '2026-12-15',
+    readingTime: '5 min',
+    summary:
+      'Clinical trial registries are study records, not product claims. A completed phase 3 trial is a development milestone, not a regulatory conclusion.',
+    sections: [
+      {
+        heading: 'What is in the registry',
+        paragraphs: [
+          'A registry record normally includes an identifier, title, sponsor, indication, phase, status, countries and endpoints. It may include enrollment and results in separate fields. Those fields describe the study; they do not establish that a product is safe, effective or approved.',
+          'Trial status also belongs to a specific registry entry, sponsor and jurisdiction. "Phase 3" in one indication does not transfer to another indication, and "completed" does not mean the result was positive.',
+        ],
+      },
+      {
+        heading: 'How to read the record',
+        paragraphs: ['Start with the scope, then check the evidence behind any claim being made about the trial.'],
+        bullets: [
+          'Which indication and population are enrolled?',
+          'What are the primary endpoints and when are they measured?',
+          'Is the status current, and when was the registry record last updated?',
+          'Are results posted, and do they match the sponsor\'s summary?',
+          'Is the claim about the molecule, a specific product, a formulation or a combination?',
+        ],
+      },
+      {
+        heading: 'A record, not a recommendation',
+        paragraphs: [
+          'In this platform, a trial record is linked to a molecule and carries its registry ID, sponsor, phase, status and indication. The record is marked as a registry citation; it is not a treatment recommendation or a comparative ranking.',
+          'The two sample trials in the Phase 1 data set — NCT03548935 and NCT03987919 — are present to show the relationship model. Their presence does not mean that a product is approved or that one molecule is superior to another.',
+        ],
+      },
+            {"heading": "Status, results and conclusions are different fields", "paragraphs": ["A trial can be marked completed because the last participant visit occurred, even if the results have not been posted or the primary endpoint was not met. A results table, when present, also needs to be read with its analysis population and statistical plan.", "This is why a research database should link the registry record to the publication and to the molecule, but keep each source separate. The publication may report a different analysis than the registry summary; both can be useful, and neither should be collapsed into a single \"proven\" badge."]},
+      {"heading": "A citation, not a claim", "paragraphs": ["When a UI shows a trial, it should display the registry ID, sponsor, phase, status and indication, and make the source link obvious. If the record is used in a commercial conversation, the claim should name the trial and the population rather than generalising to the molecule.", "The absence of a trial record is not evidence of absence of research. It may simply mean the registry was not searched or the study is not registered in that jurisdiction. A useful platform says what it searched and when."]},
+    ],
+    sources: [
+      { label: 'ClinicalTrials.gov — NCT03548935', url: 'https://clinicaltrials.gov/study/NCT03548935' },
+      { label: 'ClinicalTrials.gov — NCT03987919', url: 'https://clinicaltrials.gov/study/NCT03987919' },
+    ],
+    related: ['TRIAL-000001', 'TRIAL-000002', 'MOL-000005'],
+  },
+  {
+    id: 'KN-000006',
+    slug: 'reading-peptide-manufacturer-record',
+    title: 'Reading a peptide manufacturer capability record',
+    description:
+      'Manufacturer, CDMO, distributor, agent and service provider are different roles. A useful company record separates the role from the claimed capability and the evidence.',
+    portal: 'market',
+    date: '2026-12-15',
+    readingTime: '5 min',
+    summary:
+      'A capability statement is not a qualification. The useful questions are who owns the site, what the site is qualified to do and which public source supports the claim.',
+    sections: [
+      {
+        heading: 'Role first',
+        paragraphs: [
+          'A company may manufacture an API, develop a process, distribute a product, represent another manufacturer or provide analytical testing. Those roles carry different responsibilities and different evidence. A directory that labels every company a "manufacturer" destroys that distinction.',
+          'A distributor may hold a product but not own the manufacturing site. A CDMO may develop a process for a client and not sell the same product under its own label. A raw-material supplier may be qualified by a manufacturer without being a GMP API site itself.',
+        ],
+      },
+      {
+        heading: 'What the capability claim needs',
+        paragraphs: ['For a capability claim to be useful, the record should make the scope visible.'],
+        bullets: [
+          'Company role and, where relevant, the site that holds the capability.',
+          'Technology and scale claimed, with the source and date.',
+          'Which products or families are in scope, and which are not.',
+          'Public certifications or inspections, with the issuing body and scope.',
+          'Whether the record has been verified or is a company-supplied statement.',
+        ],
+      },
+      {
+        heading: 'Evidence over logo walls',
+        paragraphs: [
+          'Logos, "GMP" badges and broad claims are weak evidence. A site-specific certificate number, an authority database entry or an official company document is stronger. Even then, the record should say what the source verifies and what it does not.',
+          'In the Phase 1 market data, company records are explicitly marked as sample. That prevents the layout from being mistaken for a supplier recommendation. The next phase will replace them with reviewed public records and keep the verification state attached.',
+        ],
+      },
+            {"heading": "Role and site are separate fields", "paragraphs": ["A company may have several sites, and each site may hold a different GMP scope. A headquarters address is not a manufacturing site, and a site certificate is not a product approval. The company record should therefore point to the specific site and scope rather than merging them into one badge.", "The same discipline applies to distributors and agents. Their value is commercial and logistical; it is not a substitute for the manufacturer's technical file or the site's regulatory record."]},
+      {"heading": "A useful directory record", "paragraphs": ["A useful company record separates what the company says about itself from what an external source confirms. It includes the source URL, the retrieval date and the verification state. If the only source is the company website, the record can say so without pretending that it is independent.", "For a buyer, that is enough to start a conversation and decide which documents to request. It is not enough to qualify a supplier, which requires site, product and batch-specific evidence."]},
+    ],
+    sources: [
+      { label: 'FDA — Drug Establishments / inspection dashboards', url: 'https://www.fda.gov/drugs/drug-approvals-and-databases' },
+      { label: 'EMA — EudraGMDP database', url: 'https://eu-GMP.ema.europa.eu/' },
+    ],
+    related: ['MFR-000001', 'MFR-000002', 'MFR-000003'],
+  },
+  {
+    id: 'KN-000007',
+    slug: 'dmf-filing-is-not-approval',
+    title: 'A DMF filing is not an approval',
+    description:
+      'A Drug Master File is a confidential submission that may be referenced by another application. It is not a marketing authorisation and it does not make every product from a site approved.',
+    portal: 'data',
+    date: '2026-12-15',
+    readingTime: '4 min',
+    summary:
+      'Regulatory records need an authority, a scope and a status. A DMF filing, a GMP certificate and a product approval are three different facts.',
+    sections: [
+      {
+        heading: 'Different regulatory objects',
+        paragraphs: [
+          'A DMF filing is a submission to an authority that can be referenced by a marketing application. The filing itself is not an approval of a product. A GMP certificate belongs to a site and a scope of activity. A marketing authorisation belongs to a product, an indication and a jurisdiction.',
+          'A database that collapses all three into "approved" makes a procurement decision look safer than it is. The right record keeps authority, jurisdiction, regulatory category, status, reference URL and scope in separate fields.',
+        ],
+      },
+      {
+        heading: 'Questions a regulatory record should answer',
+        paragraphs: ['When reading a regulatory record, look for the object being regulated before looking at the status badge.'],
+        bullets: [
+          'What is the authority and jurisdiction?',
+          'Is the record about a molecule, a product, a site, a filing or a guidance document?',
+          'What is the exact status, and what does the official source say?',
+          'What is the scope and effective date?',
+          'When was the source last checked?',
+        ],
+      },
+      {
+        heading: 'Guidance is not approval',
+        paragraphs: [
+          'The EMA guideline on synthetic peptides and ICH Q7 are guidance references. They help a development team frame quality expectations, but they do not approve a company, a site or a product. The Phase 1 DATA database includes them as regulatory guidance records, not as product approvals.',
+          'If a supplier says "FDA approved" or "EMA approved" for a peptide API, ask which product, which indication, which applicant and which official register. If the answer is a DMF number or a GMP certificate, the claim is being used more broadly than the evidence allows.',
+        ],
+      },
+            {"heading": "How to check a regulatory claim", "paragraphs": ["Start with the exact claim. Is it about a product approval, a site certification, a DMF filing or a guidance document? Then find the official register or document that covers that object. A regulator's database entry will normally identify the holder, site, scope and date.", "If the only available evidence is a PDF certificate or a sales slide, record it as a company-supplied document and verify it separately. A document can be authentic and still be limited in scope; the scope is part of the evidence."]},
+      {"heading": "What to record", "paragraphs": ["A regulatory record should store authority, jurisdiction, category, status, reference URL, publication or effective date, last verification date and a scope note. It should also link to the specific molecule, product or site it concerns.", "That structure prevents the most common error in peptide sourcing: turning a filing or a site certificate into a statement that a product is \"approved\" everywhere. The record should make the narrower truth easier to see."]},
+    ],
+    sources: [
+      { label: 'FDA — Drug Master Files', url: 'https://www.fda.gov/drugs/forms-submission-requirements/drug-master-files-dmfs' },
+      { label: 'EMA — Guideline on synthetic peptides', url: 'https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-development-manufacture-synthetic-peptides_en.pdf' },
+    ],
+    related: ['REG-000001', 'REG-000002', 'API-000005'],
+  },
+  {
+    id: 'KN-000008',
+    slug: 'four-questions-peptide-sourcing',
+    title: 'Four questions behind a peptide sourcing decision',
+    description:
+      'A peptide sourcing decision is not only a price question. Identity, evidence, process and supplier scope each change what a buyer can rely on after the order.',
+    portal: 'market',
+    date: '2026-12-15',
+    readingTime: '5 min',
+    summary:
+      'Use four database views as four questions: what is the molecule, what supports the claim, how is it made and who is accountable for the site?',
+    sections: [
+      {
+        heading: '1. What exactly is the molecule?',
+        paragraphs: [
+          'Start with the molecule record, not the product name. Check the sequence or chemical identity, terminal modifications, salt form, stereochemistry and any lipidation or conjugation. A product name can be reused across salts, grades and regions.',
+          'If two quotes use the same name but different CAS entries or sequences, they may not be interchangeable. Clarify the identity before comparing price or lead time.',
+        ],
+      },
+      {
+        heading: '2. What evidence is attached?',
+        paragraphs: [
+          'A specification says what the product should be. A batch COA says what was measured for one lot. A regulatory record says what an authority published. Each has a different evidentiary weight, and none replaces the others.',
+          'Ask for the document, not a summary of the document. If a field is "not tested", note the gap and decide whether the intended use can tolerate it.',
+        ],
+      },
+      {
+        heading: '3. How is it made?',
+        paragraphs: [
+          'The route influences the impurity profile, the equipment and the scale. SPPS, LPPS and hybrid routes are not interchangeable labels; they imply different process controls and analytical needs.',
+          'A capability statement should be tied to a site and a scope. A company that performs GMP release testing is not necessarily the site that manufactures the API.',
+        ],
+      },
+      {
+        heading: '4. Who is accountable?',
+        paragraphs: [
+          'Distinguish the manufacturer, the CDMO, the distributor and the agent. Ask who owns the manufacturing site, who releases the batch and who will handle a deviation or recall.',
+          'The useful record is not the longest profile; it is the one that makes the accountable entity, the site and the evidence easy to find. That is the purpose of connecting DATA, RESEARCH, TECH and MARKET through one identity.',
+        ],
+      },
+            {"heading": "A four-column working note", "paragraphs": ["A simple way to compare suppliers is to make four columns: identity, evidence, process and accountability. Under identity, record the sequence or structure, salt and modifications. Under evidence, record the specification, COA and regulatory references. Under process, record the route and critical controls. Under accountability, record the manufacturer, site and responsible quality contact.", "The columns are not a score. They expose gaps. A quote that is strong on price but blank on identity and site accountability is not comparable with a complete quote; it is a different level of information."]},
+      {"heading": "When to walk away", "paragraphs": ["Walk away, or at least pause, when a supplier cannot state who manufactures the batch, when a specification is presented as a COA, when a regulatory claim has no scope, or when a capability claim cannot be tied to a site. Those are not paperwork details; they determine who is accountable if something goes wrong.", "The platform does not make the decision for the buyer. It organizes the questions so that the decision is made with the evidence visible."]},
+    ],
+    sources: [
+      { label: 'ICH Q7 — GMP guide for active pharmaceutical ingredients', url: 'https://database.ich.org/sites/default/files/Q7%20Guideline.pdf' },
+      { label: 'EMA — Guideline on development and manufacture of synthetic peptides', url: 'https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-development-manufacture-synthetic-peptides_en.pdf' },
+    ],
+    related: ['MOL-000005', 'API-000005', 'PROC-000001', 'MFR-000001'],
+  },
+];
+
+export function articleBySlug(slug: string): Article | undefined {
+  return ARTICLES.find((article) => article.slug === slug);
+}
+
+export function articlesForPortal(portal: PortalKey): Article[] {
+  return ARTICLES.filter((article) => article.portal === portal);
+}

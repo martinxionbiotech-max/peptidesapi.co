@@ -4,6 +4,7 @@ import RecordCard from '../../components/RecordCard.astro';
 import { COLLECTIONS, COLLECTIONS_BY_PORTAL, PORTALS, PORTAL_ORDER, SITE, type PortalKey } from '../../data/site';
 import { entitiesForCollection, entitiesForPortal, portalCount } from '../../data/entities';
 import { fitDescription } from '../../lib/text';
+import { articlesForPortal } from '../../data/articles';
 
 export function getStaticPaths() {
   return PORTAL_ORDER.map((key) => ({ params: { portal: key }, props: { key } }));
@@ -16,6 +17,7 @@ const collections = COLLECTIONS_BY_PORTAL[key];
 const entities = entitiesForPortal(key);
 const featured = collections.flatMap((collection) => entitiesForCollection(collection).slice(0, 2)).slice(0, 6);
 const primary = entitiesForCollection(collections[0]).slice(0, 3);
+const portalArticles = articlesForPortal(key);
 
 const description = fitDescription(`${portal.metaDescription} Sample records illustrate the Phase 1 data model.`);
 const schema = [
@@ -136,6 +138,30 @@ const schema = [
             <a href="/assets/diagrams/manufacturing/api-production-overview.svg">Open SVG</a>
           </figcaption>
         </figure>
+      </div>
+    </section>
+  )}
+
+  {portalArticles.length > 0 && (
+    <section class="section section-rule">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">{portal.code} / knowledge notes</p>
+            <h2>Read the record in context.</h2>
+          </div>
+          <a class="btn btn-outline" href="/knowledge/">All knowledge</a>
+        </div>
+        <div class="record-grid">
+          {portalArticles.map((article) => (
+            <a class="record-card" href={`/knowledge/${article.slug}/`}>
+              <div style="display:flex;justify-content:space-between;gap:.5rem"><span class="record-id">{article.id}</span><span class="mono">{article.readingTime}</span></div>
+              <h3>{article.title}</h3>
+              <p>{article.summary}</p>
+              <div class="record-footer"><span>{portal.code}</span><span>{article.date}</span></div>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   )}

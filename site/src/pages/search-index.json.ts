@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
 import { ENTITIES } from '../data/entities';
 import { PORTALS, recordPath } from '../data/site';
+import { ARTICLES } from '../data/articles';
 
 export const GET: APIRoute = () => {
-  const payload = ENTITIES.map((entity) => ({
+  const entityPayload = ENTITIES.map((entity) => ({
     id: entity.id,
     name: entity.name,
     collection: entity.collection,
@@ -19,7 +20,23 @@ export const GET: APIRoute = () => {
     related: entity.related,
     sources: entity.sources,
   }));
-  return new Response(JSON.stringify(payload), {
+  const articlePayload = ARTICLES.map((article) => ({
+    id: article.id,
+    name: article.title,
+    collection: 'knowledge',
+    portal: article.portal,
+    portalLabel: PORTALS[article.portal].code,
+    summary: article.summary,
+    kicker: article.readingTime,
+    verification: 'editorial',
+    updated: article.date,
+    href: `/knowledge/${article.slug}/`,
+    identifiers: [],
+    fields: [],
+    related: [],
+    sources: article.sources,
+  }));
+  return new Response(JSON.stringify([...entityPayload, ...articlePayload]), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });
 };
