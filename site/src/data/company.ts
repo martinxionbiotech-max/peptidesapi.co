@@ -18,54 +18,6 @@ export interface CompanySource {
   type: string;
 }
 
-export interface FdaImportAlertRecord {
-  label: string;
-  url: string;
-  publisher: string;
-  date: string;
-  supports: string;
-  type: string;
-  agency: string;
-  alertNumber: string;
-  title: string;
-  alertType: string;
-  entityListed: string;
-  listedDate: string;
-  addressOnRecord: string;
-  platformAddress: string;
-  productCategories: string[];
-  productDescriptions: string[];
-  pagePublishedDate: string;
-  statusAsOfVerification: string;
-  verificationDate: string;
-  scopeLimits: string;
-}
-
-export const FDA_IMPORT_ALERT: FdaImportAlertRecord = {
-  label: 'FDA Import Alert 66-79',
-  url: 'https://www.accessdata.fda.gov/cms_ia/importalert_1174.html',
-  publisher: 'U.S. Food and Drug Administration',
-  date: 'Page published 14 December 2026; entry published 15 October 2025',
-  supports:
-    'Documents a public FDA import-alert listing carrying the operator’s exact legal name at an address whose wording differs; it supports no positive recognition, product approval, facility inspection finding, GMP certification or marketing authorization.',
-  type: 'Public regulatory listing (Import Alert / DWPE)',
-  agency: 'U.S. Food and Drug Administration (FDA)',
-  alertNumber: '66-79',
-  title: 'Detention Without Physical Examination of Drugs From Foreign Establishments Refusing FDA Inspection',
-  alertType: 'Detention Without Physical Examination (DWPE)',
-  entityListed: 'Sichuan Jisheng Biopharmaceutical Co., Ltd',
-  listedDate: '10/15/2025 (15 October 2025)',
-  addressOnRecord: 'No. 3 Jianye Road, Shizhong District, Leshan, Sichuan CHINA',
-  platformAddress: COMPANY.address,
-  productCategories: ['54-D', '54-E', '54-F', '54-G', '54-I', '55', '56', '58', '60', '61', '62', '63', '64', '65', '66'],
-  productDescriptions: ['All Drug and Drug Products', 'Human and Animal Drugs'],
-  pagePublishedDate: '12/14/2026 (14 December 2026)',
-  statusAsOfVerification: 'Still listed on Import Alert 66-79 as of 2026-12-17; the FDA page showed a published date of 12/14/2026.',
-  verificationDate: '2026-12-17',
-  scopeLimits:
-    'Public import-alert listing only. It is not a product-specific finding that every product is defective, not a facility inspection result, GMP certification or marketing authorization, and not a blanket prohibition on every business activity. The legal-name match is exact, but the address wording differs and requires reconciliation before treating the addresses as identical.',
-};
-
 // Company-level records carried over from the Jisheng verification ledger.
 // These support the legal entity and company-level recognitions only; they do
 // not assert a product approval, a batch result or a site-specific GMP scope.

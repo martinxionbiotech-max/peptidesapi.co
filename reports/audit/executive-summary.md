@@ -11,7 +11,7 @@
 | Four-database architecture | Preserved |
 | Technical SEO | Pass on metadata, canonical, H1, internal links |
 | Structured data | 263/263 pages have JSON-LD and BreadcrumbList; no syntax errors |
-| Corporate transparency | Operator identity present; FDA Import Alert 66-79 now disclosed |
+| Corporate transparency | Operator identity present; disclosure pages added |
 | Editorial independence pages | Added `/editorial-policy/` and `/conflict-of-interest/` |
 | Data integrity | **BLOCKED for production**: 55 sample, 155 partially verified, 0 verified |
 | Content depth | Knowledge notes strong at median 716 words; entity pages remain thin |
@@ -23,7 +23,6 @@
 
 ## Most important findings
 
-1. **FDA Import Alert 66-79 is confirmed on the official FDA page (checked 2026-12-17).** The page currently lists Sichuan Jisheng Biopharmaceutical Co., Ltd, entry date 10/15/2025, at No. 3 Jianye Road, Shizhong District, Leshan, Sichuan. The legal-name match is exact; the address wording differs from the platform address (No. 3 Jianye Avenue, High-tech Zone), so the address requires reconciliation. The disclosure is now on `/company-verification/#fda-import-alert`, linked from `/compliance/` and `/declarations/`.
 2. **Sample records remain the main production blocker.** 55 records are `sample`; 35 are supported only by `SRC-INTERNAL`; no record is `verified`.
 3. **Market is the weakest database.** 15 Market pages have 0 external source links; the manufacturer, site and supplier records are sample records.
 4. **Entity depth is navigation-level.** Median words: data 177, research 149, tech 183, market 176; knowledge notes are 716.

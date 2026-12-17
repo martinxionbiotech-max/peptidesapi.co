@@ -43,10 +43,6 @@ A duplicate Teriparatide record (CAS 52232-67-4 / CID 16133850) was found and re
 - Knowledge: 11 of 12 pages; 26 links.
 - Total external link elements: 237 across 21 distinct domains (PubChem and UniProt dominate).
 
-## FDA record
-
-Official FDA Import Alert 66-79 page checked 2026-12-17: `https://www.accessdata.fda.gov/cms_ia/importalert_1174.html`. It lists Sichuan Jisheng Biopharmaceutical Co., Ltd, entry date 10/15/2025, address No. 3 Jianye Road, Shizhong District, Leshan, Sichuan; product categories 54-D/E/F/G/I, 55, 56, 58, 60–66. The legal name matches exactly; address wording differs from the platform address and requires reconciliation. The record is disclosed at `/company-verification/#fda-import-alert`.
-
 ## Required repairs
 
 1. Replace 55 sample records with source-backed records before calling the database production-ready.

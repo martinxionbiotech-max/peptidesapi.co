@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { COMPANY, COMPANY_SOURCES, FDA_IMPORT_ALERT } from '../data/company';
+import { COMPANY, COMPANY_SOURCES } from '../data/company';
 ---
 <Base
   title="Company verification — Peptides API Intelligence"
@@ -49,32 +49,6 @@ import { COMPANY, COMPANY_SOURCES, FDA_IMPORT_ALERT } from '../data/company';
             </table>
           </div>
           <p class="small">Government lists and releases can be updated or removed by the publisher. This page records the title, publisher, date and URL that were checked for this review; a broken or changed link should be reported so the record can be rechecked.</p>
-
-          <section id="fda-import-alert">
-            <h2>FDA Import Alert 66-79</h2>
-            <p>The record below is current as of {FDA_IMPORT_ALERT.verificationDate}. It is a public FDA import-alert listing carrying the operator's exact legal name and is disclosed for transparency, not as a positive recognition.</p>
-            <div class="table-scroll">
-              <table>
-                <caption>FDA Import Alert 66-79 record — verified {FDA_IMPORT_ALERT.verificationDate}</caption>
-                <thead><tr><th scope="col">Field</th><th scope="col">Public record</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Agency</th><td>{FDA_IMPORT_ALERT.agency}</td></tr>
-                  <tr><th scope="row">Import alert</th><td><strong>{FDA_IMPORT_ALERT.alertNumber}</strong> — {FDA_IMPORT_ALERT.title}<br /><span class="small">Type: {FDA_IMPORT_ALERT.alertType}</span></td></tr>
-                  <tr><th scope="row">Entity listed</th><td>{FDA_IMPORT_ALERT.entityListed}<br /><span class="small">Exact legal-name match; probable same-entity match subject to address reconciliation.</span></td></tr>
-                  <tr><th scope="row">Listed date</th><td>{FDA_IMPORT_ALERT.listedDate}</td></tr>
-                  <tr><th scope="row">Address on record</th><td>{FDA_IMPORT_ALERT.addressOnRecord}</td></tr>
-                  <tr><th scope="row">Product categories</th><td>{FDA_IMPORT_ALERT.productCategories.join(', ')}<br /><span class="small">Descriptions: {FDA_IMPORT_ALERT.productDescriptions.join(' / ')}</span></td></tr>
-                  <tr><th scope="row">Current status as of {FDA_IMPORT_ALERT.verificationDate}</th><td>{FDA_IMPORT_ALERT.statusAsOfVerification}</td></tr>
-                  <tr><th scope="row">Official source URL</th><td><a href={FDA_IMPORT_ALERT.url} rel="noopener noreferrer">{FDA_IMPORT_ALERT.url} ↗</a></td></tr>
-                  <tr><th scope="row">Verification date</th><td>{FDA_IMPORT_ALERT.verificationDate}</td></tr>
-                  <tr><th scope="row">Scope and limits</th><td>{FDA_IMPORT_ALERT.scopeLimits}</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p><strong>Import Alert, Red List and DWPE.</strong> An Import Alert is a public FDA notice informing agency staff and the public that specified imported products or firms may be subject to detention or other enforcement action. The Red List is the part of an Import Alert that identifies firms or products subject to detention without physical examination. DWPE is that detention-without-physical-examination mechanism: FDA may detain covered shipments without physically examining them. An import-alert listing is not a product-specific finding that a particular product or lot is defective, a facility inspection result, a GMP certification or a marketing authorization. It does not establish that every product is defective or that every business activity is prohibited.</p>
-            <p>The FDA record gives the address as “{FDA_IMPORT_ALERT.addressOnRecord}”, while the operator address used on this platform is “{FDA_IMPORT_ALERT.platformAddress}”. The legal name matches exactly, but the road (“Road” vs “Avenue”) and district (“Shizhong District” vs “High-tech Zone”) wording differs. We therefore treat this as a probable same-entity match, not a confirmed address match; the discrepancy requires reconciliation.</p>
-            <p class="small">Source metadata: {FDA_IMPORT_ALERT.publisher} · {FDA_IMPORT_ALERT.date} · {FDA_IMPORT_ALERT.type}. {FDA_IMPORT_ALERT.supports}</p>
-          </section>
 
           <h2>What the company says about itself</h2>
           <p>The company's own verification page at <a href={COMPANY.verificationUrl} rel="noopener noreferrer">chinapeptidesapi.com/company-verification/</a> collects the same company-level references with additional company context. It is an operator-controlled page. The external government and industry links above are the primary route for checking a claim.</p>

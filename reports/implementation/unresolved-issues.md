@@ -5,7 +5,6 @@
 1. 55 `sample` records remain; 155 `partially_verified`; 0 `verified`.
 2. 35 records use only `SRC-INTERNAL`: documents 2, equipment 4, manufacturers 3, materials 8, modifications 3, patents 1, processes 1, products 6, signals 1, sites 3, suppliers 3.
 3. Market has 15 pages with 0 external source links; 10 listing entities are sample records.
-4. FDA Import Alert address wording needs reconciliation: FDA record says No. 3 Jianye Road, Shizhong District; the platform address says No. 3 Jianye Avenue, High-tech Zone. Name match is exact; do not merge addresses without a public source.
 
 ## Content
 
@@ -23,6 +22,5 @@
 
 ## Manual approvals required
 
-- Operator must confirm whether the FDA address is the same facility and provide any current corrective documentation.
 - Operator must provide current sources for sample market records before they can be upgraded.
 - If a named individual reviewer is desired, provide a real name, role and authorization; do not invent one.

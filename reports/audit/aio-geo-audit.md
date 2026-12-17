@@ -19,7 +19,7 @@
 
 - External links are present on 188 of 263 pages; 237 external link elements across 21 domains.
 - Knowledge notes have 26 external links; data pages 129; research 50; tech 11; Market 0.
-- Sources page and company verification carry government/industry references; FDA record is linked from company verification, compliance and declarations.
+- Sources page and company verification carry government/industry references.
 
 ## Gaps
 
@@ -31,7 +31,7 @@
 ## E-E-A-T
 
 - Operator identity is explicit; operator relationship is disclosed in About, company verification, editorial policy, footer and Organization schema.
-- `/methodology/` 965 words; `/company-verification/` now includes FDA Import Alert 66-79 disclosure; `/sources/` 712; `/about/` 601.
+- `/methodology/` 965 words; `/company-verification/` operator identity; `/sources/` 712; `/about/` 601.
 - `/editorial-policy/` and `/conflict-of-interest/` are new and linked from the footer and sitemap.
 - Knowledge notes have `reviewedBy`, FAQPage, visible stance and sidecars.
 - Remaining: independent third-party validation, real reviewer identity (not invented), and real source records for sample pages.

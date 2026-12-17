@@ -30,4 +30,3 @@ Where applicable: record ID, record type, primary name, alternative names, sourc
 - Conflicting scientific values are flagged for review; they are not silently overwritten.
 - A duplicate identifier, stale source or broken external URL is a data-quality issue. Record it and resolve it with a source.
 - `sample` records remain clearly labelled until replaced by a reviewed record with a public source.
-- The FDA Import Alert 66-79 disclosure is a public regulatory listing, not a product-specific finding or a blanket prohibition. See `/company-verification/#fda-import-alert`.

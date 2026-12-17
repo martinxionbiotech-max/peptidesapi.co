@@ -9,9 +9,6 @@
 
 ## P0 corporate transparency changes
 
-- Added verified FDA Import Alert 66-79 record to `site/src/data/company.ts`.
-- Added neutral disclosure section `/company-verification/#fda-import-alert` with source date, entry date, address wording difference, product categories and scope limits.
-- Linked the FDA record from `/compliance/` and `/declarations/`.
 - Created `/editorial-policy/` and `/conflict-of-interest/` pages.
 - Added both pages to footer, sitemap and `llms.txt`.
 

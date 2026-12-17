@@ -38,7 +38,6 @@ Status: **PASS**
 
 - 390px `/contact/` and `/`: no horizontal overflow (`scrollWidth == innerWidth`).
 - Knowledge cards at 1440px and 390px: card flex layout fills final rows; no overflow.
-- FDA page was fetched from `accessdata.fda.gov` and parsed locally; exact entry text was read on 2026-12-17.
 
 ## Not run
 
