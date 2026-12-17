@@ -31,9 +31,11 @@ The static build is `site/dist`. Local preview uses path routes (`/data/`, `/res
 - Root directory: `site`
 - Build command: `npm run build`
 - Output directory: `dist`
-- Node version: 22
+- Node version: 22.23.4 (`.nvmrc`, `.node-version` and `engines.node` in `site/package.json`)
 - Add `peptidesapi.co`, `www.peptidesapi.co` and the four subdomains as custom domains on the same Pages project. The Pages Function rewrites subdomain requests; do not create four separate Pages projects unless the architecture changes.
 - Verify `www` redirects to the bare domain (middleware handles this).
+
+**Build fails with `/opt/buildhome/repo/package.json` ENOENT:** the Cloudflare project is building from the repository root instead of `site/`. Set Root directory to `site` (not `/site` and not blank), keep Build command `npm run build`, and keep Output directory `dist`. The repo root intentionally has no `package.json`; adding one would hide the misconfiguration and would also prevent `site/functions/_middleware.js` from being picked up.
 
 ## 3. Database
 
