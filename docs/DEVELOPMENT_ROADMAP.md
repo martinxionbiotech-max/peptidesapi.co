@@ -27,7 +27,7 @@
 - [ ] Manufacturer/site relations with scope.
 - [~] Quality and regulatory record ingestion with human review (sample quality metadata added; review workflow still pending).
 - [~] Document metadata and visibility model (sample metadata added; upload/R2 still pending).
-- [ ] Document upload and R2 permissions.
+- [~] Document upload and R2 permissions (presigned PUT/GET endpoints implemented behind env vars; live bucket credentials still required).
 - [x] Generic draft entity create/edit and revision logging (Phase 1/2 bridge).
 - [ ] Admin CRUD for molecules, products and sources.
 
@@ -54,7 +54,7 @@
 - [ ] Public procurement signal records with source dates.
 - [ ] Market and regulatory intelligence notes.
 - [~] RFQ qualification, spam protection, admin review and CRM status (API endpoints and admin queue present; routing/CRM still pending).
-- [ ] Approved-contact document access.
+- [~] Approved-contact document access (visibility check and signed URL route implemented; contact approval records pending).
 
 ## Phase 6 — Intelligence and automation
 

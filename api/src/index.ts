@@ -5,6 +5,7 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { cors } from 'hono/cors';
 import { pool, query, withTransaction } from './db.js';
 import { hashPassword, hashToken, newSessionToken, verifyPassword } from './auth.js';
+import { presignR2, r2Configured, safeDocumentKey } from './storage.js';
 
 const app = new Hono();
 const PORT = Number(process.env.PORT ?? 8787);
@@ -335,6 +336,44 @@ app.patch('/api/v1/rfqs/:id', async (c) => {
   if (!rows[0]) return c.json({ error: 'not found' }, 404);
   await query('insert into audit_log (actor_user_id, action, target_type, target_id) values ($1,$2,$3,$4)', [user.id, 'rfq.status', 'rfq', c.req.param('id')]);
   return c.json({ rfq: rows[0] });
+});
+
+app.post('/api/v1/documents/:id/upload-url', async (c) => {
+  const user = await requireUser(c, ['editor', 'reviewer', 'admin']);
+  if (user instanceof Response) return user;
+  if (!r2Configured()) return c.json({ error: 'R2 storage is not configured' }, 503);
+  const id = c.req.param('id');
+  const existing = await query('select entity_id, visibility from documents where entity_id = $1', [id]);
+  if (!existing[0]) return c.json({ error: 'document metadata not found' }, 404);
+  const body = await c.req.json<Record<string, any>>().catch(() => ({} as Record<string, any>));
+  const filename = String(body.filename ?? 'document.pdf');
+  const key = safeDocumentKey(id, filename);
+  const uploadUrl = await presignR2('PUT', key, 600);
+  await query('update documents set storage_key = $1 where entity_id = $2', [key, id]);
+  await query(
+    `insert into data_revisions (entity_id, revision_no, changed_by, change_type, field_name, new_value, note)
+     values ($1, coalesce((select max(revision_no) from data_revisions where entity_id = $1),0)+1, $2, 'update', 'document.storage_key', $3, 'presigned upload URL issued')`,
+    [id, user.id, JSON.stringify({ storage_key: key })],
+  );
+  await query('insert into audit_log (actor_user_id, action, target_type, target_id) values ($1,$2,$3,$4)', [user.id, 'document.upload_url', 'document', id]);
+  return c.json({ ok: true, upload_url: uploadUrl, method: 'PUT', expires_in: 600, storage_key: key });
+});
+
+app.get('/api/v1/documents/:id/access', async (c) => {
+  const user = await requireUser(c, ['viewer', 'editor', 'reviewer', 'admin']);
+  if (user instanceof Response) return user;
+  const id = c.req.param('id');
+  const rows = await query<{ storage_key: string | null; visibility: string }>(
+    'select storage_key, visibility from documents where entity_id = $1', [id],
+  );
+  if (!rows[0]) return c.json({ error: 'document not found' }, 404);
+  if (rows[0].visibility === 'approved_contact' && !user.roles.some((role) => role === 'admin' || role === 'reviewer')) {
+    return c.json({ error: 'approved-contact access is required' }, 403);
+  }
+  if (!r2Configured()) return c.json({ error: 'R2 storage is not configured' }, 503);
+  if (!rows[0].storage_key) return c.json({ error: 'no uploaded file for this document' }, 409);
+  const url = await presignR2('GET', rows[0].storage_key, 300);
+  return c.json({ ok: true, url, expires_in: 300, visibility: rows[0].visibility });
 });
 
 app.get('/api/v1/entities/:id', async (c) => {
