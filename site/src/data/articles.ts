@@ -610,6 +610,84 @@ export const ARTICLES: Article[] = [
     "TGT-000015"
   ]
 },
+{
+  "id": "KN-000011",
+  "slug": "antimicrobial-peptides-not-one-api-category",
+  "title": "Antimicrobial peptides are not one API category",
+  "description": "Vancomycin, bacitracin and colistin all look like peptide antibiotics, but their scaffolds, impurity profiles and specifications are not interchangeable.",
+  "portal": "tech",
+  "date": "2026-12-17",
+  "readingTime": "6 min",
+  "summary": "Glycopeptide, polypeptide and cyclic lipopeptide antibiotics are often grouped as peptide antibiotics. That grouping is useful for search, but not for specification or sourcing.",
+  "sections": [
+    {
+      "heading": "Three scaffolds, three supply models",
+      "paragraphs": [
+        "Vancomycin is a glycopeptide with a cross-linked heptapeptide core and sugar residues. Bacitracin is a branched polypeptide mixture. Colistin is a cyclic lipopeptide with a fatty-acyl tail. The word peptide describes a shared chemistry, not a shared manufacturing route or specification.",
+        "Many products in this group are fermentation-derived or semi-synthetic. That matters because the impurity profile can include related congeners and fermentation by-products, not only the usual synthetic-peptide deletion sequences."
+      ]
+    },
+    {
+      "heading": "A single molecular formula is not the whole product",
+      "paragraphs": [
+        "PubChem gives an identity record, often for a major component. A commercial glycopeptide or polypeptide antibiotic may be a mixture of closely related components, and pharmacopoeial monographs may control the component pattern rather than a single pure molecule.",
+        "For a buyer, the useful specification is therefore not only CAS and formula. It includes the component profile, potency assay, related substances, residual solvents, counter-ion form and the applicable monograph or registration."
+      ]
+    },
+    {
+      "heading": "Questions that separate the categories",
+      "paragraphs": [
+        "Ask whether the material is a single entity or a defined mixture. Ask which component is the reference standard, how potency is assigned and whether the specification follows a pharmacopoeial monograph. Ask whether the route is fermentation, semi-synthesis or synthesis, and which site and line are involved.",
+        "These questions matter more than a headline “peptide purity” number. A 98% area-by-area result on one detector may not describe the microbiological potency or the full component profile."
+      ]
+    },
+    {
+      "heading": "Where the category still helps",
+      "paragraphs": [
+        "The category is useful for landscape mapping: it tells you that these products share peptide-like handling, cold-chain or documentation expectations, and that they may sit in a different regulatory and pharmacopoeial world from synthetic GLP-1 analogues.",
+        "It is a poor shortcut for supplier equivalence. Two products with the same peptide label may have different scaffolds, different impurity budgets and different release tests."
+      ]
+    },
+    {
+      "heading": "In our view",
+      "paragraphs": [
+        "In our view, “antimicrobial peptide” is a searchable family label, not a qualification. A buyer should split the family by scaffold and monograph before comparing quotations; otherwise a low price may simply be a different component profile or a different regulatory scope."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "PubChem — Vancomycin (CID 14969)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14969",
+      "note": "Public identity record for vancomycin."
+    },
+    {
+      "label": "PubChem — Bacitracin (CID 439542)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/439542",
+      "note": "Public identity record for bacitracin."
+    },
+    {
+      "label": "PubChem — Colistin (CID 5311054)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5311054",
+      "note": "Public identity record for colistin."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are vancomycin, bacitracin and colistin the same kind of peptide API?",
+      "answer": "No. They are a glycopeptide, a polypeptide mixture and a cyclic lipopeptide respectively. Their scaffolds, impurity profiles and specifications differ."
+    },
+    {
+      "question": "Does a single CAS number fully specify a peptide antibiotic?",
+      "answer": "No. A CAS or PubChem record may describe a major component or family; a commercial product can require a component profile, potency assay and monograph-level release tests."
+    }
+  ],
+  "related": [
+    "MOL-000089",
+    "MOL-000090",
+    "MOL-000091"
+  ]
+},
 ];
 
 export function articleBySlug(slug: string): Article | undefined {
