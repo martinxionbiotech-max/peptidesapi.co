@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
     ...PORTAL_ORDER.flatMap((key) => COLLECTIONS_BY_PORTAL[key].map((collection) => `- ${PORTALS[key].code} / ${collection}: ${SITE.url}/${key}/${collection}/`)),
     '',
     '## Site pages',
-    ...['/', '/about/', '/sources/', '/contact/', '/search/', '/rfq/', '/knowledge/', '/methodology/', '/company-verification/', '/corrections/', '/privacy/', '/terms/', '/cookies/', '/accessibility/', '/disclaimer/', '/compliance/', '/declarations/'].map((path) => `- ${SITE.url}${path}`),
+    ...['/', '/about/', '/sources/', '/contact/', '/search/', '/rfq/', '/knowledge/', '/methodology/', '/company-verification/', '/corrections/', '/privacy/', '/terms/', '/cookies/', '/accessibility/', '/disclaimer/', '/compliance/', '/declarations/', '/editorial-policy/', '/conflict-of-interest/'].map((path) => `- ${SITE.url}${path}`),
     '',
     '## Knowledge notes',
     ...ARTICLES.map((article) => `- ${article.title}: ${SITE.url}/knowledge/${article.slug}/`),
@@ -34,6 +34,8 @@ export const GET: APIRoute = () => {
     '## Editorial policy',
     '- Every record carries a verification label; `sample` records are demonstration records and must not be treated as verified commercial or regulatory facts.',
     `- Source policy: ${SITE.url}/sources/`,
+    `- Editorial policy: ${SITE.url}/editorial-policy/`,
+    `- Conflict of interest: ${SITE.url}/conflict-of-interest/`,
   ];
   return new Response(lines.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };
