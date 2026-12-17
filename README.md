@@ -15,7 +15,7 @@ Phase 1 foundation plus Phase 2 DATA, Phase 3 TECH and Phase 5 MARKET data slice
 
 - ten required architecture/design/operations documents in `docs/`;
 - an Astro 7 public front end in `site/` with root homepage, four portal homepages, collection indexes, record pages, global search, sources/about/contact and an internal admin page;
-- 86 records across all four databases, with cross-database links and explicit `sample` verification state;
+- 110 records across all four databases, with cross-database links and explicit `sample` verification state;
 - nine source-linked editorial knowledge notes in `/knowledge/`;
 - original SVG diagrams and editorial illustrations in `site/public/assets/`;
 - a PostgreSQL schema (46 tables) with migrations 0001–0004 and a deterministic sample seed;

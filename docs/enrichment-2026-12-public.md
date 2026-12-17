@@ -2,11 +2,11 @@
 
 ## Scope
 
-This round added 22 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
+This round added 34 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
 
 ## New molecule records
 
-Added 22 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
+Added 34 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
 
 - `MOL-000007` Octreotide — CAS 83150-76-9 — PubChem CID 448601
 - `MOL-000008` Goserelin — CAS 65807-02-5 — CID 5311128
@@ -32,6 +32,23 @@ Added 22 molecules with identity fields from PubChem (CAS, molecular formula, mo
 - `MOL-000028` Nafarelin — CAS 76932-56-4 — CID 25077405
 
 They are marked `partially_verified`: identity identifiers are supported by the PubChem record; sequence, salt form, grade, specification and regulatory status are explicitly not asserted in this enrichment. `MOL-000016` links to `TGT-000001` (GLP-1 receptor).
+
+- `MOL-000029` Icatibant — CAS 130308-48-4 — CID 6918173
+- `MOL-000030` Bradykinin — CAS 58-82-2 — CID 439201
+- `MOL-000031` Angiotensin II — CAS 4474-91-3 — CID 172198
+- `MOL-000032` Argipressin — CAS 113-79-1 — CID 644077
+- `MOL-000033` Sermorelin — CAS 86168-78-7 — CID 16132413
+- `MOL-000034` Tesamorelin — CAS 218949-48-5 — CID 16137828
+- `MOL-000035` Bremelanotide — CAS 189691-06-3 — CID 9941379
+- `MOL-000036` Melanotan II — CAS 121062-08-6 — CID 92432
+- `MOL-000037` Thymalfasin — CAS 62304-98-7 — CID 16130571
+- `MOL-000038` Thymopentin — CAS 69558-55-0 — CID 451417
+- `MOL-000039` Ipamorelin — CAS 170851-70-4 — CID 9831659
+- `MOL-000040` GHRP-2 — CAS 158861-67-7 — CID 6918245
+
+## Target records
+
+Added 12 targets with UniProt links: GNRHR, SSTR2, AVPR2, CALCR, GCGR, GIPR, F2, BDKRB2, AGTR1, GHRHR, GHSR and MC4R. They connect the new molecules to receptor/protease context; all are `partially_verified` identity records, not clinical claims.
 
 ## New Chinese-source article
 

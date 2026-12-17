@@ -9,10 +9,10 @@ Build: Astro 7.4.14 / Node 22 / PostgreSQL 16.16 / Hono API
 
 ```json
 {
-  "htmlPages": 135,
-  "indexable": 134,
-  "sitemapUrls": 134,
-  "searchRecords": 95,
+  "htmlPages": 159,
+  "indexable": 158,
+  "sitemapUrls": 158,
+  "searchRecords": 119,
   "forms": 4,
   "noindexCount": 1,
   "errors": []
@@ -21,13 +21,13 @@ Build: Astro 7.4.14 / Node 22 / PostgreSQL 16.16 / Hono API
 
 Checked:
 
-- 135 HTML pages built (plus 404); 86 record pages with stable IDs; 9 knowledge articles + hub; 7 legal pages; methodology, company-verification and corrections pages.
+- 159 HTML pages built (plus 404); 110 record pages with stable IDs; 9 knowledge articles + hub; 7 legal pages; methodology, company-verification and corrections pages.
 - 0 title > 60 characters; 0 description outside 140–155 characters; no duplicate titles/descriptions.
 - One H1 per page; canonical present on every indexable page.
 - JSON-LD parses on every page.
 - 0 broken internal links or missing referenced SVG assets.
-- 134 sitemap URLs match 134 indexable pages; `/admin/` is `noindex` and excluded; `/404/` is a noindex error page outside the sitemap.
-- Global search index contains 95 entries (86 records + 9 knowledge notes); the public RFQ form posts to `/api/v1/rfqs`.
+- 158 sitemap URLs match 158 indexable pages; `/admin/` is `noindex` and excluded; `/404/` is a noindex error page outside the sitemap.
+- Global search index contains 119 entries (110 records + 9 knowledge notes); the public RFQ form posts to `/api/v1/rfqs`.
 - Browser check: 0 horizontal page overflow at 1280px on `/`, `/tech/`, `/data/molecules/MOL-000005/`; 0 overflow at 390px on `/`, `/data/`, `/tech/`, `/data/molecules/MOL-000005/`, `/search/`, `/admin/` and all new trust pages.
 - Collection indexes now include per-collection guides; content depth medians increased across DATA/TECH/RESEARCH/MARKET.
 - Search page at 390px returns 6 result rows for `semaglutide` with no overflow.
@@ -40,7 +40,7 @@ Checked:
 
 - 46 tables created.
 - Migration completed without errors on a fresh database.
-- `database/seed.sql` completed: 86 entities, 135 relationships, 28 molecule rows, 6 API product rows, 5 analytical methods, 3 suppliers, 3 sites, 3 quality records, 2 document metadata rows, 3 publications and 4 clinical trials.
+- `database/seed.sql` completed: 110 entities, 164 relationships, 40 molecule rows, 15 target rows, 6 API product rows, 5 analytical methods, 3 suppliers, 3 sites, 3 quality records, 2 document metadata rows, 3 publications and 4 clinical trials.
 
 ## API
 
