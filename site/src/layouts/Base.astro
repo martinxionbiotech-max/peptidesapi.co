@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { PORTALS, PORTAL_ORDER, SITE, type PortalKey } from '../data/site';
+import { COLLECTIONS, PORTALS, PORTAL_ORDER, SITE, type PortalKey } from '../data/site';
 import { ENTITIES } from '../data/entities';
 
 interface Props {
@@ -15,7 +15,37 @@ interface Props {
 
 const { title, description, path, portal, schema = [], image, noindex = false } = Astro.props;
 const canonical = new URL(path, SITE.url).toString();
+const customImage = image ? new URL(image, SITE.url).toString() : null;
+const ogImage = customImage && !customImage.endsWith('.svg') ? customImage : new URL('/assets/brand/og-default.png', SITE.url).toString();
 const fullTitle = title.length <= 60 ? title : title.slice(0, 57).trimEnd() + '...';
+const pathSegments = path.split('/').filter(Boolean);
+const hasBreadcrumbSchema = schema.some((node) => node['@type'] === 'BreadcrumbList');
+const staticLabels: Record<string, string> = {
+  about: 'About', sources: 'Sources', contact: 'Contact', search: 'Search',
+  knowledge: 'Knowledge', rfq: 'RFQ', privacy: 'Privacy notice', terms: 'Terms of use',
+  cookies: 'Cookie notice', accessibility: 'Accessibility', disclaimer: 'Disclaimer',
+  compliance: 'Compliance', declarations: 'Declarations',
+};
+const segmentLabel = (segment: string, index: number) => {
+  if (index === 0 && (PORTAL_ORDER as readonly string[]).includes(segment)) return PORTALS[segment as PortalKey].code;
+  const collection = COLLECTIONS[segment as keyof typeof COLLECTIONS];
+  if (collection) return collection.label;
+  return staticLabels[segment] ?? segment.replace(/-/g, ' ').replace(/^./, (char) => char.toUpperCase());
+};
+const autoBreadcrumb = !hasBreadcrumbSchema
+  ? {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+        ...pathSegments.map((segment, index) => ({
+          '@type': 'ListItem',
+          position: index + 2,
+          name: segmentLabel(segment, index),
+          item: `${SITE.url}/${pathSegments.slice(0, index + 1).join('/')}/`,
+        })),
+      ],
+    }
+  : null;
 const graph = [
   {
     '@type': 'Organization',
@@ -24,6 +54,12 @@ const graph = [
     url: SITE.url,
     description: SITE.description,
     email: SITE.email,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE.url}/assets/brand/logo.png`,
+      width: 512,
+      height: 512,
+    },
   },
   {
     '@type': 'WebSite',
@@ -43,6 +79,7 @@ const graph = [
     about: portal ? { '@id': `${SITE.url}/#organization` } : undefined,
   },
   ...schema,
+  ...(autoBreadcrumb ? [autoBreadcrumb] : []),
 ];
 const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 const portalData = portal ? PORTALS[portal] : null;
@@ -61,8 +98,12 @@ const portalData = portal ? PORTALS[portal] : null;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {image && <meta property="og:image" content={new URL(image, SITE.url).toString()} />}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${SITE.name} — ${fullTitle}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#0b1b2a" />
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
@@ -150,6 +191,13 @@ const portalData = portal ? PORTALS[portal] : null;
             <h2>Data policy</h2>
             <a href="/sources/">Evidence and verification</a>
             <a href="/about/#boundaries">Scope and boundaries</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+            <a href="/cookies/">Cookies</a>
+            <a href="/accessibility/">Accessibility</a>
+            <a href="/disclaimer/">Disclaimer</a>
+            <a href="/compliance/">Compliance</a>
+            <a href="/declarations/">Declarations</a>
             <p class="mono">Updated {SITE.updated}</p>
           </div>
         </div>

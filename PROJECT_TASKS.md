@@ -25,7 +25,9 @@
 - [x] Admin page for authenticated record status/review changes.
 - [x] Admin create draft endpoint and name/summary editing (`POST /api/v1/entities` + PATCH).
 - [x] Build and verification scripts.
-- [ ] Production DNS, managed PostgreSQL, R2 bucket and secrets (requires owner authorization).
+- [~] Production DNS, managed PostgreSQL, R2 bucket and secrets (requires owner authorization).
+- [x] Legal/trust suite: privacy, terms, cookies, accessibility, disclaimer, compliance, declarations.
+- [x] 404 page, default OG image, Organization logo, automatic BreadcrumbList and complete llms.txt coverage.
 - [ ] Replace sample records with reviewed public records.
 
 ## Next phase (Phase 2 — DATA)

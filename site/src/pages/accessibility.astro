@@ -1,0 +1,30 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+---
+<LegalPage
+  title="Accessibility statement"
+  description="How peptidesapi.co approaches keyboard access, readable contrast, responsive layout and feedback for accessibility barriers across public pages."
+  path="/accessibility/"
+  intro="We want the public database and the administration workflow to be usable by people with different access needs. This statement describes our target, what we have checked and how to tell us about a barrier."
+>
+  <h2>1. Target</h2>
+  <p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA for the public site. The target covers keyboard navigation, visible focus, meaningful link text, form labels, colour contrast, responsive reflow and semantic headings. It is a goal, not a claim that every page has been independently audited.</p>
+
+  <h2>2. What is implemented</h2>
+  <ul>
+    <li>A skip link to the main content and a consistent page structure with one H1.</li>
+    <li>Labels for public search and RFQ form controls, with native validation messages.</li>
+    <li>Text and interface colours chosen for contrast; the site remains usable at narrow widths without horizontal scrolling on the main public templates we checked.</li>
+    <li>Responsive layouts tested at desktop and mobile widths; tables can scroll inside their container rather than forcing the whole page to overflow.</li>
+    <li>No autoplay video, no advertising iframe and no essential information presented only through an image.</li>
+  </ul>
+
+  <h2>3. Known limitations</h2>
+  <p>Some source PDFs and third-party databases linked from records are outside our control and may have their own accessibility limitations. Highly complex data tables can still be difficult with a screen reader; if a table blocks a task, contact us and we will provide the relevant fields in a simpler format where the data is ours to share. The administration interface is an internal tool and has had less assistive-technology testing than the public pages.</p>
+
+  <h2>4. Feedback</h2>
+  <p>If a page blocks you, tell us the URL, the task you were trying to complete, the browser or assistive technology you used and what happened. Send it to <a href="mailto:hello@peptidesapi.co">hello@peptidesapi.co</a>. We will acknowledge the report, investigate and tell you whether we can fix it or provide an alternative. We do not promise a specific response time, but accessibility reports are reviewed with the same care as source corrections.</p>
+
+  <h2>5. Review</h2>
+  <p>This statement was last reviewed on 2026-12-17. We will update it when we add new interactive features or complete a further accessibility review.</p>
+</LegalPage>

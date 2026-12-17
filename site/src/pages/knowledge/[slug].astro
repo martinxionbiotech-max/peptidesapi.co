@@ -21,6 +21,11 @@ const title = fitTitle(`${article.title} — Knowledge`, 60);
 const description = fitDescription(article.description);
 const related = article.related.map((id) => ({ id, entity: ENTITY_BY_ID.get(id) })).filter((item) => item.entity);
 
+const faqSchema = article.faq?.length ? {
+  '@type': 'FAQPage',
+  mainEntity: article.faq.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+} : null;
+
 const schema = [
   {
     '@type': 'Article',
@@ -44,6 +49,7 @@ const schema = [
       { '@type': 'ListItem', position: 3, name: article.title, item: `${SITE.url}${path}` },
     ],
   },
+  ...(faqSchema ? [faqSchema] : []),
 ];
 ---
 <Base
@@ -81,6 +87,17 @@ const schema = [
             )}
           </section>
         ))}
+        {article.faq && (
+          <section class="faq-block">
+            <h2>Questions buyers ask</h2>
+            {article.faq.map((item) => (
+              <div>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+              </div>
+            ))}
+          </section>
+        )}
         <div class="record-nav">
           <a class="btn btn-outline" href="/knowledge/">All knowledge notes</a>
           <a class="btn" href={`/${article.portal}/`}>Open {portal.code}</a>

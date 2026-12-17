@@ -72,6 +72,37 @@
 7. **P2｜加厚实体页与 Market**：每个实体至少补一个“为什么重要 / 限制 / 下一步”小节；Market 先补可核实的外部来源，否则不要把 sample manufacturer/supplier 当 directory。预估增益：+3 到 +6。
 8. **P2｜统一文档口径**：修 SECURITY_MODEL 的 scrypt/argon2 不一致，并明确 rate limit/CSRF 是待实现还是已实现；上线前以最保守的真实状态为准。预估增益：信任维度 +1 到 +2，避免审查时自相矛盾。
 
-## 6. 本次审计未改动
+## 6. 本次审计基线
 
-本轮只生成本报告，未改站点数据、模板或 API。下一次修复应单独提交，以便区分“审计”与“修复”对指标的影响。
+本轮审计先记录了未修复的基线，站点修复单独提交。以下为修复后的复测。
+
+## 7. 修复后复测（Round 1）
+
+已完成并验证：
+
+| 指标 | 修复前 | 修复后 |
+|---|---:|---:|
+| HTML 页面 | 102 | 109（另含 `404.html`） |
+| indexable / sitemap | 101 / 101 | 108 / 108 |
+| BreadcrumbList | 72/102 | 109/109 |
+| `og:image` 覆盖 | 4/102 | 109/109 |
+| Organization logo | 缺失 | 109/109 含 `ImageObject` |
+| llms.txt 对 sitemap 覆盖 | 95/101 | 108/108（集合差为空） |
+| `In our view` 立场页 | 0 | 8 篇知识文章（编辑内容 8/8） |
+| 法律/隐私页 | 0/7 | 7/7（privacy、terms、cookies、accessibility、disclaimer、compliance、declarations） |
+| 404 页面 | 缺失 | 已生成 `404.html` |
+| 内链断链 | 0 | 0 |
+| 标题/描述越界、重复 | 0 | 0 |
+| 记录级来源深链 | 多数为门户首页 | 6 molecules、3 targets、4 trials、3 publications 使用记录级 URL |
+| `eu-GMP.ema.europa.eu` 死链接 | 存在 | 已换为 EudraGMDP 官方入口 |
+| 化学序列字段 | 存在简写/缺修饰 | Oxytocin / Semaglutide / Liraglutide / Eptifibatide 已补足或明确记法 |
+
+仍未关闭（预计下一轮或需业主输入）：
+
+- 55 条 `sample` 记录与 35 条仅 `SRC-INTERNAL` 来源；这是真实数据替换问题，不能用改写标签解决。
+- 7 页法律 suite 已建立，但正式法定主体、地址、注册号和司法辖区仍需业主确认；当前页面明确说明未断言该信息。
+- `FAQPage` 已在 8 篇知识文章落地；markdown sidecar 仍为 0，属于下一轮 AIO 增强项。
+- Market 门户仍是 sample companies/suppliers/sites，0 个外部来源链接。
+- API 的限速、CSRF token 与文档声明一致性仍需单独安全修复。
+
+基线报告用于对照，不应把 Round 1 之后的数字反填到前面的基线表格。

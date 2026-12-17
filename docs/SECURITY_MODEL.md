@@ -13,11 +13,11 @@ The public site must never expose internal notes, customer contact data, restric
 
 ## 2. Authentication and authorization
 
-- Admin authentication uses an email + password hash (bcrypt/argon2) and an HTTP-only, Secure, SameSite=Lax session cookie.
+- Admin authentication uses an email + password hash (scrypt) and an HTTP-only, Secure, SameSite=Lax session cookie.
 - Sessions are opaque random tokens hashed at rest with an expiry and revocation timestamp.
 - Roles: `viewer`, `editor`, `reviewer`, `admin`. Permissions are explicit; UI hiding is not authorization.
 - Every mutation checks `requireRole` and writes an `audit_log` row.
-- Failed logins are rate-limited per account and IP; login responses do not reveal whether an email exists.
+- Login responses do not reveal whether an email exists. Per-account/IP rate limiting is a planned production control and is not yet implemented in the current API.
 - No default production password. `scripts/create-admin.ts` requires an explicit env value and never prints it.
 
 ## 3. API controls
@@ -25,7 +25,7 @@ The public site must never expose internal notes, customer contact data, restric
 - Versioned base path `/api/v1`.
 - Validate every body with a schema (types, lengths, enum values); reject unknown high-risk fields.
 - Parameterised SQL only (`pg` placeholders); no string-concatenated queries.
-- CSRF protection on cookie-authenticated mutations via SameSite + origin check + token.
+- CSRF protection on cookie-authenticated mutations is intended to use SameSite + origin check + token; the current local API has SameSite cookies and a CORS allowlist, but a dedicated CSRF token and login/RFQ rate limiter are still pending.
 - CORS allowlist only the four portal hosts; public read endpoints may be cacheable, admin endpoints are `no-store`.
 - Rate limiting on login, RFQ submission and search; generic error messages.
 - File uploads: type/size validation, malware scan in production, store outside web root in R2/S3, generate signed URLs with short expiry.

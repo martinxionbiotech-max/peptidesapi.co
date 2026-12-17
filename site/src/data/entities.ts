@@ -99,6 +99,8 @@ export const SOURCES: Record<string, SourceRef> = {
   },
 };
 
+const at = (source: SourceRef, url: string): SourceRef => ({ ...source, url });
+
 const sampleNote = 'Sample record for the Phase 1 foundation; verify before publication.';
 
 export const ENTITIES: Entity[] = [
@@ -120,13 +122,13 @@ export const ENTITIES: Entity[] = [
       { label: 'DrugBank', value: 'DB00107' },
     ],
     fields: [
-      { label: 'Sequence', value: 'CYIQNCPLG' },
+      { label: 'Sequence', value: 'CYIQNCPLG-NH2 (disulfide Cys1–Cys6)' },
       { label: 'Peptide class', value: 'Cyclic nonapeptide; disulfide-linked' },
       { label: 'Record status', value: sampleNote },
     ],
     verification: 'sample',
     updated: '2026-12-15',
-    sources: [SOURCES.pubchem, SOURCES.chembl, SOURCES.drugbank],
+    sources: [at(SOURCES.pubchem, 'https://pubchem.ncbi.nlm.nih.gov/compound/439302'), at(SOURCES.chembl, 'https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL395429'), at(SOURCES.drugbank, 'https://go.drugbank.com/drugs/DB00107')],
     related: [
       { id: 'API-000001', label: 'Oxytocin API — sample product record' },
       { id: 'TGT-000002', label: 'Oxytocin receptor (OXTR)' },
@@ -156,7 +158,7 @@ export const ENTITIES: Entity[] = [
     ],
     verification: 'sample',
     updated: '2026-12-15',
-    sources: [SOURCES.pubchem, SOURCES.chembl, SOURCES.drugbank],
+    sources: [at(SOURCES.pubchem, 'https://pubchem.ncbi.nlm.nih.gov/compound/16133850'), at(SOURCES.chembl, 'https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL525610'), at(SOURCES.drugbank, 'https://go.drugbank.com/drugs/DB06285')],
     related: [
       { id: 'API-000002', label: 'Teriparatide API — sample product record' },
       { id: 'TGT-000003', label: 'PTH1 receptor (PTH1R)' },
@@ -183,7 +185,7 @@ export const ENTITIES: Entity[] = [
     ],
     verification: 'sample',
     updated: '2026-12-15',
-    sources: [SOURCES.pubchem],
+    sources: [at(SOURCES.pubchem, 'https://pubchem.ncbi.nlm.nih.gov/compound/56927919')],
     related: [
       { id: 'API-000003', label: 'Exendin-4 API — sample product record' },
       { id: 'TGT-000001', label: 'GLP-1 receptor (GLP1R)' },
@@ -207,13 +209,13 @@ export const ENTITIES: Entity[] = [
       { label: 'DrugBank', value: 'DB06655' },
     ],
     fields: [
-      { label: 'Sequence notation', value: 'H-His-Ala-Glu-Gly-Thr-Phe-Thr-Ser-Asp-Val-Ser-Ser-Tyr-Leu-Glu-Gly-Gln-Ala-Ala-Lys(1)-Glu-Phe-Ile-Ala-Trp-Leu-Val-Arg-Gly-Arg-Gly-OH.palmitoyl-Glu(1)-OH' },
+      { label: 'Sequence notation', value: 'H-His-Ala-Glu-Gly-Thr-Phe-Thr-Ser-Asp-Val-Ser-Ser-Tyr-Leu-Glu-Gly-Gln-Ala-Ala-Lys(palmitoyl-γGlu)-Glu-Phe-Ile-Ala-Trp-Leu-Val-Arg-Gly-Arg-Gly-OH' },
       { label: 'Peptide class', value: 'Acylated GLP-1 analogue; 31-residue peptide' },
       { label: 'Record status', value: sampleNote },
     ],
     verification: 'sample',
     updated: '2026-12-15',
-    sources: [SOURCES.pubchem, SOURCES.chembl, SOURCES.drugbank],
+    sources: [at(SOURCES.pubchem, 'https://pubchem.ncbi.nlm.nih.gov/compound/16134956'), at(SOURCES.chembl, 'https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL4084119'), at(SOURCES.drugbank, 'https://go.drugbank.com/drugs/DB06655')],
     related: [
       { id: 'API-000004', label: 'Liraglutide API — sample product record' },
       { id: 'TGT-000001', label: 'GLP-1 receptor (GLP1R)' },
@@ -238,13 +240,13 @@ export const ENTITIES: Entity[] = [
       { label: 'DrugBank', value: 'DB13928' },
     ],
     fields: [
-      { label: 'Sequence', value: 'HEGTFTSDVSESYLEGQAAKEFIAWLVRGRG' },
+      { label: 'Sequence', value: 'H-His-Aib-Glu-Gly-Thr-Phe-Thr-Ser-Asp-Val-Ser-Ser-Tyr-Leu-Glu-Gly-Gln-Ala-Ala-Lys(AEEA-AEEA-γGlu-C18 diacid)-Glu-Phe-Ile-Ala-Trp-Leu-Val-Arg-Gly-Arg-Gly-OH' },
       { label: 'Peptide class', value: 'Lipidated GLP-1 analogue; 31-residue peptide' },
       { label: 'Record status', value: sampleNote },
     ],
     verification: 'sample',
     updated: '2026-12-15',
-    sources: [SOURCES.pubchem, SOURCES.chembl, SOURCES.drugbank],
+    sources: [at(SOURCES.pubchem, 'https://pubchem.ncbi.nlm.nih.gov/compound/56843331'), at(SOURCES.chembl, 'https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2108724'), at(SOURCES.drugbank, 'https://go.drugbank.com/drugs/DB13928')],
     related: [
       { id: 'API-000005', label: 'Semaglutide API — sample product record' },
       { id: 'TGT-000001', label: 'GLP-1 receptor (GLP1R)' },
@@ -272,13 +274,13 @@ export const ENTITIES: Entity[] = [
       { label: 'DrugBank', value: 'DB00063' },
     ],
     fields: [
-      { label: 'Sequence', value: 'CXGDWPC' },
+      { label: 'Sequence', value: 'Mpr-Har-Gly-Asp-Trp-Pro-Cys-NH2 (cyclic)' },
       { label: 'Peptide class', value: 'Cyclic heptapeptide; disulfide-constrained' },
       { label: 'Record status', value: sampleNote },
     ],
     verification: 'sample',
     updated: '2026-12-15',
-    sources: [SOURCES.pubchem, SOURCES.chembl, SOURCES.drugbank],
+    sources: [at(SOURCES.pubchem, 'https://pubchem.ncbi.nlm.nih.gov/compound/448812'), at(SOURCES.chembl, 'https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1174'), at(SOURCES.drugbank, 'https://go.drugbank.com/drugs/DB00063')],
     related: [
       { id: 'API-000006', label: 'Eptifibatide API — sample product record' },
       { id: 'PROC-000001', label: 'Solid-phase peptide synthesis' },
@@ -724,7 +726,7 @@ export const ENTITIES: Entity[] = [
     ],
     verification: 'sample',
     updated: '2026-12-15',
-    sources: [SOURCES.uniprot],
+    sources: [at(SOURCES.uniprot, 'https://www.uniprot.org/uniprotkb/P43220')],
     related: [
       { id: 'MOL-000003', label: 'Exendin-4' },
       { id: 'MOL-000004', label: 'Liraglutide' },
@@ -749,7 +751,7 @@ export const ENTITIES: Entity[] = [
     ],
     verification: 'sample',
     updated: '2026-12-15',
-    sources: [SOURCES.uniprot],
+    sources: [at(SOURCES.uniprot, 'https://www.uniprot.org/uniprotkb/P30559')],
     related: [{ id: 'MOL-000001', label: 'Oxytocin' }],
   },
   {
@@ -771,7 +773,7 @@ export const ENTITIES: Entity[] = [
     ],
     verification: 'sample',
     updated: '2026-12-15',
-    sources: [SOURCES.uniprot],
+    sources: [at(SOURCES.uniprot, 'https://www.uniprot.org/uniprotkb/Q03431')],
     related: [{ id: 'MOL-000002', label: 'Teriparatide' }],
   },
 
@@ -797,7 +799,7 @@ export const ENTITIES: Entity[] = [
     ],
     verification: 'partially_verified',
     updated: '2026-12-15',
-    sources: [SOURCES.pubmed],
+    sources: [at(SOURCES.pubmed, 'https://pubmed.ncbi.nlm.nih.gov/43197738/')],
     related: [{ id: 'MOL-000005', label: 'Semaglutide' }],
   },
   {
@@ -821,7 +823,7 @@ export const ENTITIES: Entity[] = [
     ],
     verification: 'partially_verified',
     updated: '2026-12-15',
-    sources: [SOURCES.pubmed],
+    sources: [at(SOURCES.pubmed, 'https://pubmed.ncbi.nlm.nih.gov/43170830/')],
     related: [
       { id: 'MOL-000005', label: 'Semaglutide' },
       { id: 'MOL-000004', label: 'Liraglutide' },
@@ -850,7 +852,7 @@ export const ENTITIES: Entity[] = [
     ],
     verification: 'partially_verified',
     updated: '2026-12-15',
-    sources: [SOURCES.clinicaltrials],
+    sources: [at(SOURCES.clinicaltrials, 'https://clinicaltrials.gov/study/NCT03548935')],
     related: [{ id: 'MOL-000005', label: 'Semaglutide' }],
   },
   {
@@ -874,7 +876,7 @@ export const ENTITIES: Entity[] = [
     ],
     verification: 'partially_verified',
     updated: '2026-12-15',
-    sources: [SOURCES.clinicaltrials],
+    sources: [at(SOURCES.clinicaltrials, 'https://clinicaltrials.gov/study/NCT03987919')],
     related: [
       { id: 'MOL-000005', label: 'Semaglutide' },
       { id: 'MOL-000004', label: 'Liraglutide' },
@@ -1550,7 +1552,7 @@ export const ENTITIES: Entity[] = [
     ],
     verification: 'partially_verified',
     updated: '2026-12-17',
-    sources: [SOURCES.clinicaltrials],
+    sources: [at(SOURCES.clinicaltrials, 'https://clinicaltrials.gov/study/NCT03574597')],
     related: [{ id: 'MOL-000005', label: 'Semaglutide' }],
   },
   {
@@ -1574,7 +1576,7 @@ export const ENTITIES: Entity[] = [
     ],
     verification: 'partially_verified',
     updated: '2026-12-17',
-    sources: [SOURCES.clinicaltrials],
+    sources: [at(SOURCES.clinicaltrials, 'https://clinicaltrials.gov/study/NCT01720446')],
     related: [{ id: 'MOL-000005', label: 'Semaglutide' }],
   },
   {
@@ -1598,7 +1600,7 @@ export const ENTITIES: Entity[] = [
     ],
     verification: 'partially_verified',
     updated: '2026-12-17',
-    sources: [SOURCES.pubmed],
+    sources: [at(SOURCES.pubmed, 'https://pubmed.ncbi.nlm.nih.gov/33567185/')],
     related: [
       { id: 'MOL-000005', label: 'Semaglutide' },
       { id: 'TRIAL-000001', label: 'STEP 1 — semaglutide in overweight or obesity' },

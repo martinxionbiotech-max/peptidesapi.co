@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Page not found — Peptides API Intelligence"
+  description="The requested page is not part of the peptidesapi.co index. Use the global search or return to one of the four connected databases."
+  path="/404/"
+  noindex={true}
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">404 / record not found</p>
+      <h1>That page is not in the index.</h1>
+      <p class="lede">A record may have moved, a sample URL may be incomplete, or the page may never have existed. Use the global search or start from a portal; do not rely on a guessed URL.</p>
+      <p><a class="btn" href="/">Return to the platform</a> <a class="btn btn-outline" href="/search/">Search records</a></p>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container">
+      <div class="two-col">
+        <div class="prose">
+          <h2>Common entry points</h2>
+          <ul>
+            <li><a href="/data/">DATA — molecules, products, quality and documents</a></li>
+            <li><a href="/research/">RESEARCH — targets, publications, trials and patents</a></li>
+            <li><a href="/tech/">TECH — processes, materials, equipment and methods</a></li>
+            <li><a href="/market/">MARKET — manufacturers, sites, suppliers and signals</a></li>
+            <li><a href="/knowledge/">Knowledge notes</a> and <a href="/sources/">source policy</a></li>
+          </ul>
+        </div>
+        <div class="note">
+          <strong>Report a broken link.</strong> If a source link on a record is wrong, send the record ID and the URL to <a href="mailto:hello@peptidesapi.co">hello@peptidesapi.co</a>.
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

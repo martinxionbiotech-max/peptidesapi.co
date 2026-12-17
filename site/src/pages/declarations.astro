@@ -1,0 +1,34 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+---
+<LegalPage
+  title="Declarations and evidence"
+  description="A claim-by-claim matrix of what peptidesapi.co asserts, the evidence behind it and the boundary that still needs to be checked by every reader."
+  path="/declarations/"
+  intro="A declaration is only useful if its limit is visible. This matrix maps the main claims on the platform to their evidence and to what they do not establish."
+>
+  <div class="table-scroll">
+    <table>
+      <caption>Declaration / evidence / boundary</caption>
+      <thead><tr><th>Declaration</th><th>Evidence used</th><th>What it does not establish</th></tr></thead>
+      <tbody>
+        <tr><td>This is a sample record</td><td>Explicit <code>sample</code> verification label and the platform's editorial policy</td><td>A commercial offer, a batch result or a verified supplier capability</td></tr>
+        <tr><td>A molecule has a CAS number and a sequence</td><td>Chemical registry and public database identifiers</td><td>Salt form, stereochemistry, impurity profile, legal status or a release specification</td></tr>
+        <tr><td>A product has a catalogue purity display</td><td>Product record field, where present</td><td>A batch COA result, a testing method or a specification for future lots</td></tr>
+        <tr><td>A quality record is a specification</td><td>Record kind plus a guidance/source reference</td><td>A measured result for any lot; the acceptance criterion must be confirmed</td></tr>
+        <tr><td>A regulatory record is guidance</td><td>Official authority page or guidance document</td><td>Approval, marketing authorisation or certification of a company or product</td></tr>
+        <tr><td>A clinical trial is registered</td><td>ClinicalTrials.gov record and registry ID</td><td>Efficacy, safety, comparative superiority or a treatment recommendation</td></tr>
+        <tr><td>A publication is indexed</td><td>PubMed record, PMID and DOI</td><td>That the platform endorses its conclusion or that it applies to every population</td></tr>
+        <tr><td>A patent record is a publication</td><td>Patent database record, where present</td><td>Legal status, scope, validity or freedom to operate</td></tr>
+        <tr><td>A site is a manufacturing site</td><td>Company/site record and source metadata</td><td>GMP scope, product qualification, capacity or current inspection status</td></tr>
+        <tr><td>An RFQ has been received</td><td>Submission record and reference</td><td>A quotation, acceptance, supplier routing or delivery commitment</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How to challenge a record</h2>
+  <p>Send the record ID, the field that is wrong, the proposed value and a public source to <a href="mailto:hello@peptidesapi.co">hello@peptidesapi.co</a>. We review the source and record a revision rather than silently changing history. If a record is marked <code>verified</code> but you cannot reproduce the underlying source, report it; verification is a claim we must be able to defend.</p>
+
+  <h2>What the platform does not declare</h2>
+  <p>We do not declare that a product is approved in any jurisdiction, that a supplier is qualified, that a batch meets a specification, that a clinical trial succeeded or that a patent is enforceable. Those are determinations for the responsible regulator, quality function, clinician or legal adviser with the full documentation.</p>
+</LegalPage>
