@@ -25,8 +25,9 @@
 - [ ] API product and specification records.
 - [ ] Modification records.
 - [ ] Manufacturer/site relations with scope.
-- [ ] Quality and regulatory record ingestion with human review.
-- [ ] Document upload and visibility permissions.
+- [~] Quality and regulatory record ingestion with human review (sample quality metadata added; review workflow still pending).
+- [~] Document metadata and visibility model (sample metadata added; upload/R2 still pending).
+- [ ] Document upload and R2 permissions.
 - [x] Generic draft entity create/edit and revision logging (Phase 1/2 bridge).
 - [ ] Admin CRUD for molecules, products and sources.
 

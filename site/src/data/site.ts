@@ -14,6 +14,8 @@ export type CollectionKey =
   | 'molecules'
   | 'products'
   | 'modifications'
+  | 'quality'
+  | 'documents'
   | 'regulatory'
   | 'targets'
   | 'publications'
@@ -52,7 +54,7 @@ export const PORTALS: Record<PortalKey, PortalDefinition> = {
       'A structured reference layer for peptide molecules, commercial API entries, quality attributes and public regulatory signals. Identity is separated from specification, and specification from batch evidence.',
     metaDescription:
       'Molecule identity, API product records, modifications and regulatory references — separated from specifications and batch evidence.',
-    collections: ['molecules', 'products', 'modifications', 'regulatory'],
+    collections: ['molecules', 'products', 'modifications', 'quality', 'documents', 'regulatory'],
     illustration: '/assets/illustrations/data/molecular-record.svg',
   },
   research: {
@@ -128,6 +130,20 @@ export const COLLECTIONS: Record<
     singular: 'Modification',
     prefix: 'MOD-',
     description: 'Documented chemical modifications and their structural purpose.',
+  },
+  quality: {
+    portal: 'data',
+    label: 'Quality records',
+    singular: 'Quality record',
+    prefix: 'QAL-',
+    description: 'Specification, analytical and batch-result records with a record kind; a catalogue value is not a batch COA.',
+  },
+  documents: {
+    portal: 'data',
+    label: 'Documents',
+    singular: 'Document',
+    prefix: 'DOC-',
+    description: 'Document metadata and visibility states. Restricted files are not exposed as public downloads.',
   },
   regulatory: {
     portal: 'data',

@@ -113,6 +113,8 @@ const collectionPortal: Record<string, { portal: string; entityType: string }> =
   molecules: { portal: 'data', entityType: 'molecule' },
   products: { portal: 'data', entityType: 'api_product' },
   modifications: { portal: 'data', entityType: 'modification' },
+  quality: { portal: 'data', entityType: 'quality_record' },
+  documents: { portal: 'data', entityType: 'document' },
   regulatory: { portal: 'data', entityType: 'regulatory_record' },
   targets: { portal: 'research', entityType: 'target' },
   publications: { portal: 'research', entityType: 'publication' },

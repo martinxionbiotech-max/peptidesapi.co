@@ -515,6 +515,140 @@ export const ENTITIES: Entity[] = [
     ],
   },
 
+  // ── DATA: quality records ────────────────────────────────────────────────
+  {
+    id: 'QAL-000001',
+    collection: 'quality',
+    portal: 'data',
+    name: 'Related substances specification — Semaglutide API sample',
+    kicker: 'Quality record / specification',
+    summary:
+      'A sample specification record for related substances and purity, illustrating how a manufacturer criterion is kept separate from a reported batch result.',
+    identifiers: [
+      { label: 'Record ID', value: 'QAL-000001' },
+      { label: 'Product', value: 'API-000005' },
+      { label: 'Record kind', value: 'Manufacturer specification (sample)' },
+    ],
+    fields: [
+      { label: 'Test', value: 'Related substances / purity' },
+      { label: 'Method', value: 'Reversed-phase HPLC (method to be confirmed in a real specification)' },
+      { label: 'Specification criterion', value: 'Sample criterion — not a batch result' },
+      { label: 'Batch result', value: 'Not entered: a specification record cannot substitute for a lot COA' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-15',
+    sources: [SOURCES.emaPeptide, SOURCES.ichQ7],
+    related: [
+      { id: 'API-000005', label: 'Semaglutide API — sample product record' },
+      { id: 'MOL-000005', label: 'Semaglutide' },
+      { id: 'DOC-000001', label: 'Sample COA — restricted document record' },
+    ],
+  },
+  {
+    id: 'QAL-000002',
+    collection: 'quality',
+    portal: 'data',
+    name: 'Water content specification — Semaglutide API sample',
+    kicker: 'Quality record / specification',
+    summary:
+      'A sample quality record for water determination by Karl Fischer titration; the acceptance criterion and method must be confirmed for a real product.',
+    identifiers: [
+      { label: 'Record ID', value: 'QAL-000002' },
+      { label: 'Product', value: 'API-000005' },
+      { label: 'Record kind', value: 'Manufacturer specification (sample)' },
+    ],
+    fields: [
+      { label: 'Test', value: 'Water content' },
+      { label: 'Method', value: 'Karl Fischer titration' },
+      { label: 'Specification criterion', value: 'Sample criterion — not a batch result' },
+      { label: 'Batch result', value: 'Not entered: no lot-specific COA is attached' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-15',
+    sources: [SOURCES.ichQ7],
+    related: [
+      { id: 'API-000005', label: 'Semaglutide API — sample product record' },
+      { id: 'MOL-000005', label: 'Semaglutide' },
+    ],
+  },
+  {
+    id: 'QAL-000003',
+    collection: 'quality',
+    portal: 'data',
+    name: 'Residual solvents specification — Semaglutide API sample',
+    kicker: 'Quality record / specification',
+    summary:
+      'A sample quality record showing the residual-solvent category as a specification item. The solvent list, limits and method are product- and process-specific.',
+    identifiers: [
+      { label: 'Record ID', value: 'QAL-000003' },
+      { label: 'Product', value: 'API-000005' },
+      { label: 'Record kind', value: 'Manufacturer specification (sample)' },
+    ],
+    fields: [
+      { label: 'Test', value: 'Residual solvents' },
+      { label: 'Method', value: 'Gas chromatography (method to be confirmed)' },
+      { label: 'Specification criterion', value: 'Sample criterion — not a batch result' },
+      { label: 'Batch result', value: 'Not entered: no lot-specific COA is attached' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-15',
+    sources: [SOURCES.ichQ7],
+    related: [
+      { id: 'API-000005', label: 'Semaglutide API — sample product record' },
+      { id: 'MOL-000005', label: 'Semaglutide' },
+    ],
+  },
+
+  // ── DATA: document metadata ─────────────────────────────────────────────
+  {
+    id: 'DOC-000001',
+    collection: 'documents',
+    portal: 'data',
+    name: 'Sample COA record — Semaglutide API (restricted)',
+    kicker: 'Document metadata / restricted',
+    summary:
+      'A document-metadata record showing a restricted certificate of analysis. The file is not exposed publicly; the page demonstrates visibility and permission state.',
+    identifiers: [
+      { label: 'Document ID', value: 'DOC-000001' },
+      { label: 'Document type', value: 'Certificate of analysis (COA)' },
+    ],
+    fields: [
+      { label: 'Visibility', value: 'Restricted: approved business contact only' },
+      { label: 'Document status', value: 'Sample metadata — no file attached' },
+      { label: 'Related product', value: 'API-000005' },
+      { label: 'Storage', value: 'Controlled document store (not public web root)' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-15',
+    sources: [SOURCES.internal],
+    related: [
+      { id: 'API-000005', label: 'Semaglutide API — sample product record' },
+      { id: 'QAL-000001', label: 'Related substances specification — sample' },
+    ],
+  },
+  {
+    id: 'DOC-000002',
+    collection: 'documents',
+    portal: 'data',
+    name: 'Sample SDS record — DMF',
+    kicker: 'Document metadata / safety',
+    summary:
+      'A sample safety-data-sheet metadata record for DMF. It shows the document type and visibility without publishing a controlled file or inventing safety content.',
+    identifiers: [
+      { label: 'Document ID', value: 'DOC-000002' },
+      { label: 'Document type', value: 'Safety data sheet (SDS)' },
+    ],
+    fields: [
+      { label: 'Visibility', value: 'Public metadata only — obtain the controlled SDS from the supplier' },
+      { label: 'Document status', value: 'Sample metadata — no file attached' },
+      { label: 'Related material', value: 'MAT-000004' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-15',
+    sources: [SOURCES.internal],
+    related: [{ id: 'MAT-000004', label: 'DMF (N,N-dimethylformamide)' }],
+  },
+
   // ── DATA: regulatory ─────────────────────────────────────────────────────
   {
     id: 'REG-000001',

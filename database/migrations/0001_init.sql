@@ -104,7 +104,7 @@ create table if not exists entity_relationships (
   relation text not null check (relation in (
     'has_api_product','has_modification','synthesised_by','uses_material','uses_equipment',
     'produced_at','manufactured_by','studied_in','targets','claimed_in','regulated_by',
-    'mentions','related_molecule','has_site','has_signal'
+    'mentions','related_molecule','has_site','has_signal','has_quality_record','has_document'
   )),
   note text,
   confidence text not null default 'unverified' check (confidence in ('high','medium','low','unverified')),
