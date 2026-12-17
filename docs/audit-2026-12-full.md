@@ -44,7 +44,7 @@
 - **成立年份**：2015
 - **页面层**：页脚 112/112 页显示 `Operated by ... · USCC ...`；所有法律页有运营主体；About 有公司块；Contact 有 Operator 块。
 - **Schema**：Organization 含 `legalName`、`alternateName`、`identifier`、`address`、`foundingDate`、`logo`、`sameAs`（chinapeptidesapi.com 与 company-verification）。
-- **信任页**：privacy / terms / cookies / accessibility / disclaimer / compliance / declarations 7/7；`/methodology/` 837 词；`/company-verification/` 866 词；`/corrections/` 311 词；About 601 词。
+- **信任页**：privacy / terms / cookies / accessibility / disclaimer / compliance / declarations 7/7；`/methodology/` 965 词；`/company-verification/` 1,199 词；`/corrections/` 311 词；About 601 词；`/sources/` 712 词。
 - **署名**：8 篇知识文章有 `reviewedBy: Sichuan Jisheng Technical Team`，可见 byline 与 schema 同源；Article `author` 指向 Organization。
 - **公司核验**：新增 `/company-verification/`，列出 jisheng 的 10 条公司级来源（政府许可、政府名单、新闻稿、行业数据库），并明确是 company-level，不是产品批准或 site GMP 范围。
 
@@ -52,8 +52,7 @@
 
 1. **真实数据仍是核心短板**：55 条 sample + 9 条 partially_verified，0 条 verified；35 条仅引用无 URL 的 `SRC-INTERNAL`。这不影响公司主体可信度，但直接影响资料库可信度。
 2. **Market 门户 15 页 0 个外部来源链接**；制造商、供应商和 sites 仍是 sample 记录。
-3. **方法页 837 词、公司核验 866 词**：低于 skill 建议的 900–1,200 / 1,200–2,000 目标；不是阻断项，但可继续加厚。
-4. **`sources` 页 289 词**：仍偏短；它是信任页而不是只有链接列表，建议补来源分级、冲突处理、核验步骤的完整解释（或把方法页内容链接得更明显）。
+3. **方法页 965 词、公司核验 1,199 词、Sources 712 词**：均已补齐到 E-E-A-T 适用区间；公司核验仍在 1,200 词目标边界。
 5. **未提供个人审核人**：没有编造 Person；目前使用团队组织 `Sichuan Jisheng Technical Team`。如果业主要求个人署名，需要真实姓名、职务和授权。
 6. **无第三方独立审计/认证**：平台目前有的都是公司自述 + 政府公开记录；不应把 company verification 说成第三方认证。
 7. **无生产联系方式验证**：`hello@peptidesapi.co` 仍是平台邮箱；`aaron@chinapeptidesapi.com` 等 jisheng 邮箱未迁移到平台。若要求全站统一公司联系方式，需要邮箱路由确认后替换。

@@ -39,6 +39,23 @@ import { ENTITIES, SOURCES } from '../data/entities';
             <li>Patent publication from legal status or freedom to operate.</li>
             <li>Public demand from inferred opportunity.</li>
           </ul>
+          <h2>What a source entry means</h2>
+          <p>A source entry identifies the publisher, the source type and the access date. For a scientific database, the entry should point to the record (a PubChem CID, ChEMBL ID, PMID, NCT identifier or UniProt accession) rather than only a portal home page. For a government or company document, it should point to the specific notice, list or controlled file where the field can be checked.</p>
+          <p>A source link supports the field it is attached to. It does not support every other field on the page, and it does not convert a sample record into a verified one. Where a record has several fields supported by different sources, the record should say which field the source carries and which fields remain gaps.</p>
+          <h2>How to read a source link</h2>
+          <ol>
+            <li>Check the publisher: is it the regulator, the company, a registry, a journal or a third-party database?</li>
+            <li>Check the date and version: a guidance page may have changed since it was accessed, and a search result is not a versioned record.</li>
+            <li>Check the object: a company-level record does not establish a site scope; a site certificate does not establish a product approval; a trial registration does not establish efficacy.</li>
+            <li>Check the locator: a home page is weaker than a record-level URL or a named table, section or document number.</li>
+            <li>If the link is broken or blocked for your browser, report the record ID and URL rather than assuming the absence of a page proves a fact.</li>
+          </ol>
+          <h2>Conflicts and gaps</h2>
+          <p>Sources sometimes disagree because they use different dates, scopes or definitions. The platform does not silently choose the more convenient value. A record should show the conflicting readings, identify the source type of each and state that the field needs review.</p>
+          <p>An empty field is a finding, not a failure to be filled by a plausible number. Where a record has no record-level source, the page should say so. The current dataset contains many <code>sample</code> and <code>SRC-INTERNAL</code> records; they demonstrate structure and must not be presented as verified commercial or regulatory facts.</p>
+          <h2>Corrections and operator disclosure</h2>
+          <p>If a source is wrong or incomplete, send the record ID, field, proposed value and public URL to <a href="mailto:hello@peptidesapi.co">hello@peptidesapi.co</a>. The <a href="/corrections/">corrections policy</a> explains the revision route; the <a href="/methodology/">methodology page</a> explains the full evidence model.</p>
+          <p>peptidesapi.co is operated by Sichuan Jisheng Biopharmaceutical Co., Ltd. The operator relationship is disclosed on the <a href="/company-verification/">company verification page</a>, in the footer and in the Organization schema. A company-level recognition is not a product approval or a site-specific GMP scope.</p>
         </div>
         <aside>
           <div class="side-block">
