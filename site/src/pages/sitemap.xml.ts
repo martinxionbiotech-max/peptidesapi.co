@@ -11,6 +11,7 @@ export const GET: APIRoute = () => {
     '/contact/',
     '/search/',
     '/knowledge/',
+    '/rfq/',
     ...PORTAL_ORDER.map((portal) => `/${portal}/`),
     ...PORTAL_ORDER.flatMap((portal) => COLLECTIONS_BY_PORTAL[portal].map((collection) => `/${portal}/${collection}/`)),
     ...ENTITIES.map((entity) => recordPath(entity.portal, entity.collection, entity.id)),

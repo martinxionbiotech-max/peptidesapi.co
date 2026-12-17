@@ -9,11 +9,11 @@ Build: Astro 7.4.14 / Node 22 / PostgreSQL 16.16 / Hono API
 
 ```json
 {
-  "htmlPages": 97,
-  "indexable": 96,
-  "sitemapUrls": 96,
+  "htmlPages": 98,
+  "indexable": 97,
+  "sitemapUrls": 97,
   "searchRecords": 69,
-  "forms": 3,
+  "forms": 4,
   "noindexCount": 1,
   "errors": []
 }
@@ -21,13 +21,13 @@ Build: Astro 7.4.14 / Node 22 / PostgreSQL 16.16 / Hono API
 
 Checked:
 
-- 97 HTML pages built; 61 record pages with stable IDs; 8 knowledge articles + hub.
+- 98 HTML pages built; 61 record pages with stable IDs; 8 knowledge articles + hub.
 - 0 title > 60 characters; 0 description outside 140–155 characters; no duplicate titles/descriptions.
 - One H1 per page; canonical present on every indexable page.
 - JSON-LD parses on every page.
 - 0 broken internal links or missing referenced SVG assets.
-- 96 sitemap URLs match 96 indexable pages; `/admin/` is `noindex` and excluded.
-- Global search index contains 69 entries (61 records + 8 knowledge notes); searching `semaglutide` returns 6 records.
+- 97 sitemap URLs match 97 indexable pages; `/admin/` is `noindex` and excluded.
+- Global search index contains 69 entries (61 records + 8 knowledge notes); the public RFQ form posts to `/api/v1/rfqs`.
 - Browser check: 0 horizontal page overflow at 1280px on `/`, `/tech/`, `/data/molecules/MOL-000005/`; 0 overflow at 390px on `/`, `/data/`, `/tech/`, `/data/molecules/MOL-000005/`, `/search/`, `/admin/`.
 - Search page at 390px returns 6 result rows for `semaglutide` with no overflow.
 - No CJK characters in the English public HTML build.

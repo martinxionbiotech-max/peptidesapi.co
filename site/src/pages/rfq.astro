@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
+---
+<Base
+  title="Structured RFQ — Peptides API Intelligence"
+  description="Send a structured B2B peptide inquiry with molecule, specification, quantity range, destination market and required documents for human review."
+  path="/rfq/"
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Market / structured inquiry</p>
+      <h1>Describe the requirement before asking for a price.</h1>
+      <p class="lede">This is an intake form, not a quotation. A record or inquiry does not confirm availability, regulatory scope, product suitability or a supply commitment. A reviewer reads every submission.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container" style="max-width:860px">
+      <form id="rfq-form" class="admin-form" style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+        <label>Molecule or record ID <input name="molecule" type="text" placeholder="MOL-000005 / semaglutide" required /></label>
+        <label>Company <input name="company_name" type="text" autocomplete="organization" /></label>
+        <label>Contact name <input name="contact_name" type="text" autocomplete="name" /></label>
+        <label>Business email <input name="contact_email" type="email" autocomplete="email" required /></label>
+        <label>Specification / grade <input name="required_specification" type="text" placeholder="Purity, salt, document requirements" /></label>
+        <label>Quantity range <input name="quantity_range" type="text" placeholder="e.g. 100 g / 1 kg" /></label>
+        <label>Intended application <input name="intended_application" type="text" placeholder="Research, development, manufacturing" /></label>
+        <label>Destination market <input name="destination_market" type="text" placeholder="Country / region" /></label>
+        <label>Required documents <input name="required_documents" type="text" placeholder="COA, DMF reference, SDS" /></label>
+        <label>Target delivery <input name="target_delivery" type="text" placeholder="Date or window" /></label>
+        <label style="grid-column:1/-1;position:absolute;left:-9999px" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+        <div style="grid-column:1/-1;display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+          <button class="btn" type="submit">Submit for review</button>
+          <p class="small" id="rfq-status" role="status" style="margin:0"></p>
+        </div>
+      </form>
+      <div class="note" style="margin-top:1.5rem">
+        <strong>What happens next.</strong> The platform records the inquiry for reviewer triage. It does not automatically send the inquiry to a manufacturer, issue a quotation or promise a response time. Do not send confidential batch records or personal data through this form.
+      </div>
+      <p class="small">Prefer email? Write to <a href="mailto:hello@peptidesapi.co">hello@peptidesapi.co</a>.</p>
+    </div>
+  </section>
+</Base>
+<script is:inline define:vars={{ apiBase }}>
+  (() => {
+    const form = document.getElementById('rfq-form');
+    const status = document.getElementById('rfq-status');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = 'Submitting…';
+      const data = Object.fromEntries(new FormData(form).entries());
+      try {
+        const response = await fetch(apiBase + '/rfqs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(payload.error || `HTTP ${response.status}`);
+        status.textContent = `Received ${payload.reference}. A reviewer will triage it; this is not a quotation.`;
+        form.reset();
+      } catch (error) { status.textContent = error.message; }
+    });
+  })();
+</script>
