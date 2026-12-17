@@ -32,6 +32,6 @@
 
 - [ ] Expand reviewed molecule records and link validated PubChem/ChEMBL identifiers.
 - [~] Add product/specification and quality record admin CRUD (generic create/patch + metadata JSON edit + source/relationship API; no hard delete).
-- [~] Add document metadata/visibility fields; file upload and R2 signing require owner credentials.
+- [~] Add document metadata/visibility fields; admin presigned upload flow is implemented, live R2 bucket credentials are still required.
 - [~] Add source ingestion and duplicate detection workflow (source-link API and trigram candidate API; merge approval pending).
 - [ ] Split sitemaps by portal once record count grows.

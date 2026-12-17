@@ -56,6 +56,7 @@ Tested against local PostgreSQL with a temporary local role (not committed):
 - `GET /api/v1/entities/:id/revisions`, `GET /api/v1/entities/:id/sources` and `POST /api/v1/entities/:id/sources` return authenticated data; a source link produces a revision and audit entry.
 - RFQ smoke test: public create returns 201 with `id` and reference; admin `PATCH` changes status to `review`; admin queue is available at `/admin/`.
 - R2 abstraction smoke test (dummy credentials): `POST /api/v1/documents/DOC-000001/upload-url` returned a signed PUT URL and `GET .../access` returned a signed GET URL; both require R2 env variables in production.
+- Admin page now includes source-link, relationship, duplicate-check and document-upload controls; creating a document entity also creates its `documents` metadata row.
 - `npx tsc --noEmit` passes for the API.
 
 ## Known limitations / not yet production

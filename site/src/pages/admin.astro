@@ -133,6 +133,13 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
           <button class="btn btn-outline" type="submit">Check</button>
           <div id="duplicate-results" class="small"></div>
         </form>
+        <form id="upload-form" class="admin-form" style="margin-top:1.2rem">
+          <h2 style="font-size:1rem">Upload document file</h2>
+          <p class="small">Selected record must be a DOC entity with document metadata. Uses a short-lived R2 signed PUT URL; the API never proxies the file.</p>
+          <label>File <input name="file" type="file" required /></label>
+          <button class="btn" type="submit">Upload to R2</button>
+          <p class="small" id="upload-status" role="status"></p>
+        </form>
         <div id="revision-panel" style="margin-top:1.2rem"></div>
       </div>
       <div class="side-block" id="rfq-panel" hidden>
@@ -269,6 +276,20 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
       try {
         await api(`/entities/${select.value}/relationships`, { method: 'POST', body: JSON.stringify({ to_id: field(relationForm, 'to_id').value, relation: field(relationForm, 'relation').value, confidence: field(relationForm, 'confidence').value }) });
         statusEl.textContent = 'Relationship added; revision and audit entry recorded.';
+      } catch (error) { statusEl.textContent = error.message; }
+    });
+    const uploadForm = document.getElementById('upload-form');
+    uploadForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const statusEl = document.getElementById('upload-status');
+      const file = field(uploadForm, 'file').files[0];
+      if (!file) { statusEl.textContent = 'Choose a file first.'; return; }
+      statusEl.textContent = 'Requesting signed URL…';
+      try {
+        const payload = await api(`/documents/${select.value}/upload-url`, { method: 'POST', body: JSON.stringify({ filename: file.name, content_type: file.type }) });
+        const put = await fetch(payload.upload_url, { method: 'PUT', body: file, headers: { 'Content-Type': file.type || 'application/octet-stream' } });
+        if (!put.ok) throw new Error(`R2 upload failed (${put.status})`);
+        statusEl.textContent = 'Uploaded. Storage key recorded.';
       } catch (error) { statusEl.textContent = error.message; }
     });
     const duplicateForm = document.getElementById('duplicate-form');

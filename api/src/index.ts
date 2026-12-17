@@ -150,6 +150,13 @@ app.post('/api/v1/entities', async (c) => {
          values ($1,$2,$3,$4,$5,$6,$7,'sample','draft')`,
         [id, meta.entityType, meta.portal, collection, id.toLowerCase(), name, summary],
       );
+      if (collection === 'documents') {
+        await client.query(
+          `insert into documents (entity_id, document_type, title, visibility)
+           values ($1, 'OTHER', $2, 'internal') on conflict (entity_id) do nothing`,
+          [id, name],
+        );
+      }
       await client.query(
         `insert into data_revisions (entity_id, revision_no, changed_by, change_type, new_value, note)
          values ($1,1,$2,'create',$3,'admin create')`,
