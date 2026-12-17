@@ -191,7 +191,8 @@ hero { display: block; }
 .section-head .eyebrow { margin-bottom: 0.55rem; }
 
 /* Record cards */
-.record-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.record-grid { display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.record-grid > * { flex: 1 1 300px; min-width: 0; }
 .record-card { display: flex; flex-direction: column; min-height: 220px; padding: 1.25rem; background: var(--paper-2); text-decoration: none; color: var(--ink); transition: background 160ms ease; }
 .record-card:hover { background: var(--white); color: var(--ink); }
 .record-card h3 { margin: 0.6rem 0 0.4rem; font-family: var(--serif); font-size: 1.32rem; font-weight: 500; }
@@ -350,7 +351,6 @@ tr:hover td { background: var(--paper-2); }
 
 @media (max-width: 980px) {
   .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .record-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-grid, .home-hero-grid, .portal-intro-grid, .record-layout { grid-template-columns: 1fr; }
   .hero-figure { max-width: 520px; }
   .home-index { border-left: 0; border-top: 1px solid rgba(255,255,255,0.2); padding: 1.2rem 0 0; }
@@ -363,7 +363,8 @@ tr:hover td { background: var(--paper-2); }
   .portal-tabs { display: none; }
   .mobile-toggle { display: inline-flex; }
   .mobile-panel[aria-hidden="false"] { display: block; }
-  .portal-grid, .record-grid, .two-col { grid-template-columns: 1fr; }
+  .portal-grid, .two-col { grid-template-columns: 1fr; }
+  .record-grid > * { flex-basis: 100%; }
   .portal-card { min-height: 220px; }
   .portal-card h2 { margin-top: 1.4rem; }
   .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
