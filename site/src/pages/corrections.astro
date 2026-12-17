@@ -22,6 +22,19 @@ import LegalPage from '../components/LegalPage.astro';
   <p>We check the source and the record history, then either correct the field, narrow the claim, mark the record for review or withdraw it. The editorial workflow records a revision and an audit entry where the change is made through the administration system. We do not silently overwrite a previously published value.</p>
   <p>This page does not promise a fixed response time. It does promise that a source-backed report will be reviewed and that the outcome will be recorded in the revision history.</p>
 
-  <h2>4. No correction log is published yet</h2>
-  <p>The platform is still in its sample-data phase. No public correction log is asserted on this page until the first production records are reviewed. The sample records are marked <code>sample</code> and must not be treated as verified facts.</p>
+  <h2>4. Public correction log</h2>
+  <p>We record material corrections that change how a public record or page should be read. The log below covers platform-level corrections made during the current review; record-level revisions remain in the audit history.</p>
+  <div class="table-scroll">
+    <table>
+      <caption>Public correction log</caption>
+      <thead><tr><th scope="col">Date</th><th scope="col">Scope</th><th scope="col">Change</th></tr></thead>
+      <tbody>
+        <tr><td>2026-12-17</td><td>Verification labels</td><td>Corrected sample-only boundary text and badges on 155 <code>partially_verified</code> entity pages; a verification state now controls the displayed label and boundary.</td></tr>
+        <tr><td>2026-12-17</td><td>Entity records</td><td>Removed a duplicate Teriparatide record after a CAS/PubChem CID collision; the original record remains.</td></tr>
+        <tr><td>2026-12-17</td><td>Indexation</td><td>Marked 55 <code>sample</code> entity pages <code>noindex</code> and excluded them from the sitemap and record index until they are replaced by source-backed records.</td></tr>
+        <tr><td>2026-12-17</td><td>Machine-readable index</td><td>Renamed the <code>llms.txt</code> record section from “Sample records” to “Record index” so partially verified records are not mislabelled.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The platform remains in a sample-data phase. Corrections are recorded as revisions rather than silent overwrites; records marked <code>sample</code> must not be treated as verified facts.</p>
 </LegalPage>
