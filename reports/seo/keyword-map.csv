@@ -1,0 +1,33 @@
+Keyword / theme,Search intent,Existing page,Current coverage,Recommended action
+peptide api database,commercial investigation,/data/molecules/,existing collection index,keep; add more source-backed records
+peptide sequence database,technical reference,/data/molecules/,partial,add sequence field only where a public source confirms; do not infer
+peptide molecular weight,identity lookup,/data/molecules/,existing fields,keep PubChem-linked MW; add calculator/explainer if scope allows
+peptide CAS number,identity lookup,/data/molecules/,existing fields,keep CAS source links; flag conflicting identifiers
+peptide API specifications,buyer research,/data/products/,sample-only,replace sample product records before promotion
+peptide impurities,technical research,/knowledge/peptide-api-specification-vs-coa/,existing article,expand impurity-profile section with source examples
+peptide quality control,technical research,/data/quality/,sample-only,replace quality metadata; add analytical method links
+peptide research database,research discovery,/research/,existing portal,keep; add source-backed target/trial links
+peptide clinical trials,research discovery,/research/trials/,partial,expand trial metadata and registry links
+peptide scientific publications,research discovery,/research/publications/,partial,expand PubMed/DOI records
+peptide biological targets,research discovery,/research/targets/,partial,keep UniProt links; add target-family explainers
+peptide patents,research discovery,/research/patents/,sample-only,replace sample patent with a verified public record
+peptide manufacturing process,technical research,/tech/processes/,sample-only,replace sample process records; keep conceptual boundary
+solid phase peptide synthesis,technical research,/tech/processes/,sample-only,add SPPS detail page with primary references
+liquid phase peptide synthesis,technical research,/tech/processes/,missing,create article after source review
+peptide purification,technical research,/tech/processes/,sample-only,link RP-HPLC workflow; add preparative purification note
+peptide raw materials,technical research,/tech/materials/,sample-only,replace sample material records
+peptide analytical methods,technical research,/tech/methods/,sample-only,add method scope/validation notes
+peptide API manufacturers,commercial research,/market/manufacturers/,sample-only,replace sample manufacturers with official sources
+peptide CDMO,commercial research,/market/manufacturers/,missing/partial,add CDMO category only with source-backed records
+peptide manufacturing companies,commercial research,/market/manufacturers/,sample-only,replace sample company records
+peptide API suppliers,commercial research,/market/suppliers/,sample-only,replace sample supplier records or noindex
+peptide industry intelligence,market research,/market/,sample-only,add source-backed signals; keep no paid ranking
+peptide API specification,buyer education,/knowledge/peptide-api-specification-vs-coa/,existing article,keep; add updated source date
+COA interpretation,buyer education,/knowledge/peptide-api-specification-vs-coa/,existing article,expand batch-release boundary
+peptide identity CAS sequence formula,identity reference,/knowledge/peptide-identity-cas-sequence-formula/,existing article,keep; cross-link molecule records
+DMF filing regulatory role,regulatory education,/knowledge/dmf-filing-is-not-approval/,existing article,keep; link official guidance
+peptide manufacturer qualification,procurement,/knowledge/reading-peptide-manufacturer-record/,existing article,expand site/product/batch document checklist
+peptide sourcing decision,procurement,/knowledge/four-questions-peptide-sourcing/,existing article,keep; add RFQ workflow link
+antimicrobial peptide API category,technical education,/knowledge/antimicrobial-peptides-not-one-api-category/,existing article,keep; add source-backed examples
+peptide target cross-links,research education,/knowledge/peptide-target-links-family-map/,existing article,keep; add family map updates
+GLP-1 peptide capacity claims,market education,/knowledge/china-glp1-peptide-capacity-claims/,existing article,keep; add source-date review

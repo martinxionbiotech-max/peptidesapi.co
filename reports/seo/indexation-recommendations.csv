@@ -1,0 +1,13 @@
+Page family,Count,Recommendation,Rationale
+home,1,index,Primary navigation and entity overview
+portal index,4,index,Database entry points
+collection index,18,index,Collection guides with source/internal boundaries
+entity detail - verified,0,index,No verified records yet
+entity detail - partially_verified,155,index,Keep indexable; source-linked identity/relationship records
+entity detail - sample,55,index with sample label; review for noindex,Sample records must not be mistaken for commercial facts; current label is visible
+knowledge notes,11,index,Original editorial notes with sources and boundaries
+knowledge hub,1,index,Editorial index
+legal / trust pages,17,index,"Operator, methodology, compliance and policy pages"
+search utility,1,review,93 words; consider noindex or expand
+admin,1,noindex,Internal only; excluded from sitemap
+404,1,noindex,Error page; not in sitemap

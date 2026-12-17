@@ -9,9 +9,9 @@ Build: Astro 7.4.14 / Node 22 / PostgreSQL 16.16 / Hono API
 
 ```json
 {
-  "htmlPages": 261,
-  "indexable": 260,
-  "sitemapUrls": 260,
+  "htmlPages": 263,
+  "indexable": 262,
+  "sitemapUrls": 262,
   "searchRecords": 221,
   "forms": 4,
   "noindexCount": 1,
@@ -21,12 +21,12 @@ Build: Astro 7.4.14 / Node 22 / PostgreSQL 16.16 / Hono API
 
 Checked:
 
-- 261 HTML pages built (plus 404); 210 record pages with stable IDs; 11 knowledge articles + hub; 7 legal pages; methodology, company-verification and corrections pages.
+- 263 HTML pages built (plus 404); 210 record pages with stable IDs; 11 knowledge articles + hub; 7 legal pages; methodology, company-verification, editorial policy, conflict-of-interest and corrections pages.
 - 0 title > 60 characters; 0 description outside 140–155 characters; no duplicate titles/descriptions.
 - One H1 per page; canonical present on every indexable page.
 - JSON-LD parses on every page.
 - 0 broken internal links or missing referenced SVG assets.
-- 260 sitemap URLs match 260 indexable pages; `/admin/` is `noindex` and excluded; `/404/` is a noindex error page outside the sitemap.
+- 262 sitemap URLs match 262 indexable pages; `/admin/` is `noindex` and excluded; `/404/` is a noindex error page outside the sitemap.
 - Global search index contains 221 entries (210 records + 11 knowledge notes); the public RFQ form posts to `/api/v1/rfqs`.
 - Browser check: 0 horizontal page overflow at 1280px on `/`, `/tech/`, `/data/molecules/MOL-000005/`; 0 overflow at 390px on `/`, `/data/`, `/tech/`, `/data/molecules/MOL-000005/`, `/search/`, `/admin/` and all new trust pages.
 - Collection indexes now include per-collection guides; content depth medians increased across DATA/TECH/RESEARCH/MARKET.
