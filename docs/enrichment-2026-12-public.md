@@ -2,11 +2,11 @@
 
 ## Scope
 
-This round added a first public-data batch to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
+This round added 22 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
 
 ## New molecule records
 
-Added 10 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
+Added 22 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
 
 - `MOL-000007` Octreotide — CAS 83150-76-9 — PubChem CID 448601
 - `MOL-000008` Goserelin — CAS 65807-02-5 — CID 5311128
@@ -18,6 +18,18 @@ Added 10 molecules with identity fields from PubChem (CAS, molecular formula, mo
 - `MOL-000014` Glucagon — CAS 9007-92-5 — CID 16132283
 - `MOL-000015` Somatostatin — CAS 38916-34-6 — CID 16129706
 - `MOL-000016` Tirzepatide — CAS 2023788-19-2 — CID 166567236
+- `MOL-000017` Cetrorelix — CAS 120287-85-6 — CID 25074887
+- `MOL-000018` Degarelix — CAS 214766-78-6 — CID 16136245
+- `MOL-000019` Abarelix — CAS 183552-38-7 — CID 16131215
+- `MOL-000020` Lanreotide — CAS 108736-35-2 — CID 6918011
+- `MOL-000021` Pasireotide — CAS 396091-73-9 — CID 9941444
+- `MOL-000022` Terlipressin — CAS 14636-12-5 — CID 72081
+- `MOL-000023` Atosiban — CAS 90779-69-4 — CID 5311010
+- `MOL-000024` Carbetocin — CAS 37025-55-1 — CID 16681432
+- `MOL-000025` Gonadorelin — CAS 33515-09-2 — CID 638793
+- `MOL-000026` Protirelin — CAS 24305-27-9 — CID 638678
+- `MOL-000027` Buserelin — CAS 57982-77-1 — CID 50225
+- `MOL-000028` Nafarelin — CAS 76932-56-4 — CID 25077405
 
 They are marked `partially_verified`: identity identifiers are supported by the PubChem record; sequence, salt form, grade, specification and regulatory status are explicitly not asserted in this enrichment. `MOL-000016` links to `TGT-000001` (GLP-1 receptor).
 
