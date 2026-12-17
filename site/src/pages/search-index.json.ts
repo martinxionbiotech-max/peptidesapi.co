@@ -33,7 +33,7 @@ export const GET: APIRoute = () => {
     href: `/knowledge/${article.slug}/`,
     identifiers: [],
     fields: [],
-    related: [],
+    related: article.related.map((id) => ({ id, label: ENTITIES.find((entity) => entity.id === id)?.name ?? id })),
     sources: article.sources,
   }));
   return new Response(JSON.stringify([...entityPayload, ...articlePayload]), {

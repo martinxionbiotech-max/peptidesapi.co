@@ -54,6 +54,7 @@ export type CollectionKey =
   | 'equipment'
   | 'methods'
   | 'manufacturers'
+  | 'sites'
   | 'signals'
   | 'suppliers';
 

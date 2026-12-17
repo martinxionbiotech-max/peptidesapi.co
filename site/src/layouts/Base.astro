@@ -100,7 +100,7 @@ const graph = [
     name: fullTitle,
     description,
     isPartOf: { '@id': `${SITE.url}/#website` },
-    about: portal ? { '@id': `${SITE.url}/#organization` } : undefined,
+    about: portal ? { '@id': `${SITE.url}/${portal}/#collection` } : undefined,
   },
   ...schema,
   ...(autoBreadcrumb ? [autoBreadcrumb] : []),
