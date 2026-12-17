@@ -2,11 +2,11 @@
 
 ## Scope
 
-This round added 43 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
+This round added 52 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
 
 ## New molecule records
 
-Added 43 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
+Added 52 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
 
 - `MOL-000007` Octreotide — CAS 83150-76-9 — PubChem CID 448601
 - `MOL-000008` Goserelin — CAS 65807-02-5 — CID 5311128
@@ -56,9 +56,19 @@ They are marked `partially_verified`: identity identifiers are supported by the 
 - `MOL-000048` Afamelanotide — CAS 75921-69-6 — CID 16197727
 - `MOL-000049` CJC-1295 — CAS 446262-90-4 — CID 91971820
 
+- `MOL-000050` Teriparatide — CAS 52232-67-4 — CID 16133850
+- `MOL-000051` Abaloparatide — CAS 247062-33-5 — CID 76943386
+- `MOL-000052` Histrelin — CAS 76712-82-8 — CID 25077993
+- `MOL-000053` Deslorelin — CAS 57773-65-6 — CID 25077495
+- `MOL-000054` Oxyntomodulin — CAS 62340-29-8 — CID 16144019
+- `MOL-000055` Cagrilintide — CAS 1415456-99-3 — CID 171397054
+- `MOL-000056` Ecallantide — CAS 460738-38-9 — CID 44152182
+- `MOL-000057` BPC-157 — CAS 137525-51-0 — CID 9941957
+- `MOL-000058` Epitalon — CAS 307297-39-8 — CID 219042
+
 ## Target records
 
-Added 12 targets with UniProt links: GNRHR, SSTR2, AVPR2, CALCR, GCGR, GIPR, F2, BDKRB2, AGTR1, GHRHR, GHSR, MC4R, GLP2R, MC1R, CACNA1B, CRHR1 and MC2R. They connect the new molecules to receptor/protease context; all are `partially_verified` identity records, not clinical claims.
+Added 12 targets with UniProt links: GNRHR, SSTR2, AVPR2, CALCR, GCGR, GIPR, F2, BDKRB2, AGTR1, GHRHR, GHSR, MC4R, GLP2R, MC1R, CACNA1B, CRHR1, MC2R and KLKB1. They connect the new molecules to receptor/protease context; all are `partially_verified` identity records, not clinical claims.
 
 ## New Chinese-source article
 

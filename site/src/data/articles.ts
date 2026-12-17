@@ -524,6 +524,92 @@ export const ARTICLES: Article[] = [
     "MFR-000001"
   ]
 },
+{
+  "id": "KN-000010",
+  "slug": "peptide-target-links-family-map",
+  "title": "Peptide family links: what a target cross-link proves",
+  "description": "How to use receptor cross-links in a peptide database without turning a molecular identity record into an efficacy, safety or regulatory claim.",
+  "portal": "research",
+  "date": "2026-12-17",
+  "readingTime": "6 min",
+  "summary": "Receptor cross-links are a map of biological context, not a claim that a peptide treats a disease. This note explains how to read three kinds of links and where the limits sit.",
+  "sections": [
+    {
+      "heading": "Why the cross-link exists",
+      "paragraphs": [
+        "A peptide identity record answers a narrow question: which molecular entity is this? A target link answers another: which receptor or protease is this peptide used to study? Together they make a family map, but neither record is a clinical claim.",
+        "The links in this database are deliberately coarse. They show a molecular family and a plausible receptor context. They do not establish potency, selectivity, signalling bias or a therapeutic indication."
+      ]
+    },
+    {
+      "heading": "Three kinds of target links",
+      "paragraphs": [
+        "First, a direct receptor link: a GnRH analogue and the GnRH receptor, or a melanocortin analogue and MC4R. This is the easiest link to read because the receptor family is part of the peptide class.",
+        "Second, a family link: a somatostatin analogue and SSTR2. The peptide may bind several somatostatin receptor subtypes, so a single SSTR2 page is a useful anchor, not a complete selectivity profile.",
+        "Third, a protease or channel link: bivalirudin and thrombin, or ziconotide and the N-type calcium channel. These links describe an mechanistic context, not a receptor agonist relationship."
+      ]
+    },
+    {
+      "heading": "A small worked map",
+      "paragraphs": [
+        "The GLP-1/GIP family shows why one peptide can sit beside more than one target. Tirzepatide is linked to GLP1R and GIPR because its public class is a dual GIP/GLP-1 receptor agonist. That does not mean the two links are interchangeable, and it does not establish a clinical advantage.",
+        "The GnRH family is an agonist/antagonist cluster: goserelin, leuprolide, triptorelin, histrelin and deslorelin sit on the agonist side, while cetrorelix, degarelix and abarelix sit on the antagonist side. The shared target tells you where to look; the record notes tell you which side of the pharmacology you are reading.",
+        "The melanocortin family is another useful cluster: setmelanotide, bremelanotide, melanotan II and afamelanotide reach different melanocortin receptors. A shared MC4R link should not erase those differences."
+      ]
+    },
+    {
+      "heading": "How to use a link without overreading it",
+      "paragraphs": [
+        "Use the link to find a family, then read the record notes and source. Check whether the source is a public identifier record, a company statement or a clinical registry entry. If the link has no source beyond an internal note, treat it as a research lead rather than a finding.",
+        "Do not infer affinity, selectivity, dose or safety from a link. If a decision depends on those properties, ask for a primary pharmacology source, a specification and the relevant regulatory document."
+      ]
+    },
+    {
+      "heading": "In our view",
+      "paragraphs": [
+        "In our view, a receptor link is most valuable when it makes a family legible and least valuable when it is used as a shortcut to a conclusion. The map should help a buyer ask a better question about selectivity or site qualification; it should not answer that question on its own."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "UniProt — GLP1R",
+      "url": "https://www.uniprot.org/uniprotkb/P43220",
+      "note": "Public target identity record."
+    },
+    {
+      "label": "UniProt — GNRHR",
+      "url": "https://www.uniprot.org/uniprotkb/P30968",
+      "note": "Public target identity record."
+    },
+    {
+      "label": "UniProt — SSTR2",
+      "url": "https://www.uniprot.org/uniprotkb/P30874",
+      "note": "Public target identity record."
+    },
+    {
+      "label": "UniProt — MC4R",
+      "url": "https://www.uniprot.org/uniprotkb/P32245",
+      "note": "Public target identity record."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a target cross-link mean the peptide is approved for that receptor?",
+      "answer": "No. A cross-link is a research-context link between a molecular record and a target record. It is not an approval, a clinical claim or a selectivity statement."
+    },
+    {
+      "question": "Can one peptide link to more than one target?",
+      "answer": "Yes. Tirzepatide, for example, is linked to GLP1R and GIPR because its public class is a dual GIP/GLP-1 receptor agonist. Each link still needs its own evidence review."
+    }
+  ],
+  "related": [
+    "TGT-000001",
+    "TGT-000004",
+    "TGT-000005",
+    "TGT-000015"
+  ]
+},
 ];
 
 export function articleBySlug(slug: string): Article | undefined {
