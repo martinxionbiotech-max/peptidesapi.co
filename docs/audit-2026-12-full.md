@@ -30,7 +30,7 @@
 | markdown sidecar | 8 | 仅 8 篇知识文章 |
 | 外部链接（剔除自有域） | 76 元素 / 47 URL / 16 域名 / 39 页 | 含公司核验的政府来源 |
 | 近重复 5-gram 超过 0.12 | 1 对（0.123） | `/data/` 与 `/knowledge/` |
-| 内容深度 | knowledge 725 中位；data 190；tech 178；research 159；market 170 | 实体页仍偏薄 |
+| 内容深度 | knowledge 725 中位；data 192；tech 183；research 164；market 176 | 已给 18 个 collection index 加指南；实体页仍偏薄 |
 | 实体 / 关系 | 64 / 134 | 重名 0、重复标识符 0、悬空 related 0 |
 | sample / partially_verified / verified | 55 / 9 / 0 | 85.9% 仍为 sample |
 
@@ -88,7 +88,7 @@
 1. **P0｜替换 55 条 sample**：至少先处理 35 条只有 `SRC-INTERNAL` 的记录；保留 `sample` 标签直到有记录级来源。
 2. **P0｜Market 真实化**：15 页目前没有外部来源，不应作为可采购 directory 发布。
 3. **P1｜公司主体与产品边界**：company-verification 只支持公司级事实；每个产品/站点仍需独立批准、GMP 范围、批次和规格证据。
-4. **P1｜补厚信任页**：`/methodology/`、`/company-verification/`、`/sources/` 继续补到目标长度；增加真实审核人（若业主提供）。
+4. **P1｜信任页已补厚**：methodology / company-verification / sources 已达到目标区间；如业主提供真实个人审核人，再补 Person 署名。
 5. **P1｜生产联系方式**：确认 `hello@peptidesapi.co` 是否能收信；如要统一公司邮箱，迁移到可收信的公司域名别名，不能直接改成未验证地址。
 6. **P2｜AIO 扩展**：为其余页面生成 markdown sidecar；视需要扩 FAQ/TechArticle。
 7. **P2｜生产安全**：CSRF token、共享限速、secret 管理、R2 签名访问的真实 bucket 测试。

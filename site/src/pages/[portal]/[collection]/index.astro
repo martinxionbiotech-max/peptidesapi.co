@@ -5,6 +5,7 @@ import RecordCard from '../../../components/RecordCard.astro';
 import { COLLECTIONS, COLLECTIONS_BY_PORTAL, PORTALS, PORTAL_ORDER, collectionPath, type CollectionKey, type PortalKey } from '../../../data/site';
 import { entitiesForCollection } from '../../../data/entities';
 import { fitDescription } from '../../../lib/text';
+import { COLLECTION_GUIDES } from '../../../data/collectionGuides';
 
 export function getStaticPaths() {
   return PORTAL_ORDER.flatMap((portal) =>
@@ -21,6 +22,7 @@ const portal = PORTALS[portalKey];
 const meta = COLLECTIONS[collection];
 const entities = entitiesForCollection(collection);
 const description = fitDescription(`${meta.description} Browse sample records with entity IDs, source references, verification states and cross-database links on peptidesapi.co.`);
+const guide = COLLECTION_GUIDES[collection];
 
 const schema = [
   {
@@ -61,6 +63,10 @@ const schema = [
 
   <section class="section-tight">
     <div class="container">
+      <div class="prose" style="max-width:880px;margin-bottom:1.6rem">
+        <h2>{guide.heading}</h2>
+        {guide.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
       <div class="record-grid">
         {entities.map((entity) => <RecordCard entity={entity} />)}
       </div>

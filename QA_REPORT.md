@@ -28,7 +28,8 @@ Checked:
 - 0 broken internal links or missing referenced SVG assets.
 - 111 sitemap URLs match 111 indexable pages; `/admin/` is `noindex` and excluded; `/404/` is a noindex error page outside the sitemap.
 - Global search index contains 72 entries (64 records + 8 knowledge notes); the public RFQ form posts to `/api/v1/rfqs`.
-- Browser check: 0 horizontal page overflow at 1280px on `/`, `/tech/`, `/data/molecules/MOL-000005/`; 0 overflow at 390px on `/`, `/data/`, `/tech/`, `/data/molecules/MOL-000005/`, `/search/`, `/admin/`.
+- Browser check: 0 horizontal page overflow at 1280px on `/`, `/tech/`, `/data/molecules/MOL-000005/`; 0 overflow at 390px on `/`, `/data/`, `/tech/`, `/data/molecules/MOL-000005/`, `/search/`, `/admin/` and all new trust pages.
+- Collection indexes now include per-collection guides; content depth medians increased across DATA/TECH/RESEARCH/MARKET.
 - Search page at 390px returns 6 result rows for `semaglutide` with no overflow.
 - No CJK characters in the English public HTML build.
 - Admin UI tested against local API on `http://localhost:4321/admin/`: login succeeded, 45 records loaded for user `admin@peptidesapi.co`, creating `MOL-000099` returned "Created" and editing its name returned "Saved" with a revision/audit entry; the test record was removed afterwards.
