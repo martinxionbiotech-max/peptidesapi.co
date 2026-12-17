@@ -12,4 +12,5 @@
 - Built Hono/TypeScript API with scrypt password hashing, opaque session cookies, entity reads, admin PATCH with revision/audit logging, RFQ intake and health check.
 - Verified API health, login/me, entity read, unauthenticated 401 and authenticated PATCH against a local PostgreSQL database.
 - Added `site/scripts/verify.mjs`; current result: 68 pages, 67 indexable, 67 sitemap URLs, 45 search records, 0 errors.
+- Continued with Phase 2 admin slice: `POST /api/v1/entities` creates a draft record; admin UI can edit name/summary/status/review state and create drafts. Tested create 201, duplicate ID 409, and create revision row.
 - No DNS, deployments, credentials or production data were changed.

@@ -42,6 +42,12 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
             <div id="entity-meta" class="small"></div>
           </div>
           <form id="edit-form" class="admin-form">
+            <label>Name
+              <input name="name" type="text" required />
+            </label>
+            <label>Summary
+              <textarea name="summary" rows="4"></textarea>
+            </label>
             <label>Status
               <select name="verification">
                 <option value="sample">sample</option>
@@ -62,6 +68,25 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
             </label>
             <button class="btn" type="submit">Save record</button>
             <p class="small" id="save-status" role="status"></p>
+          </form>
+          <form id="create-form" class="admin-form" style="margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--line)">
+            <h2 style="font-size:1rem">Create a draft record</h2>
+            <label>Entity ID <input name="id" type="text" placeholder="MOL-000007" required /></label>
+            <label>Collection
+              <select name="collection">
+                <option value="molecules">molecules</option><option value="products">products</option>
+                <option value="modifications">modifications</option><option value="regulatory">regulatory</option>
+                <option value="targets">targets</option><option value="publications">publications</option>
+                <option value="trials">trials</option><option value="patents">patents</option>
+                <option value="processes">processes</option><option value="materials">materials</option>
+                <option value="equipment">equipment</option><option value="manufacturers">manufacturers</option>
+                <option value="signals">signals</option>
+              </select>
+            </label>
+            <label>Name <input name="name" type="text" required /></label>
+            <label>Summary <textarea name="summary" rows="4"></textarea></label>
+            <button class="btn" type="submit">Create draft</button>
+            <p class="small" id="create-status" role="status"></p>
           </form>
         </div>
       </div>
@@ -94,6 +119,8 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
     function showSelected() {
       const e = entities.find((item) => item.id === select.value);
       if (!e) return;
+      editForm.name.value = e.name;
+      editForm.summary.value = e.summary || '';
       editForm.verification.value = e.verification;
       editForm.review_state.value = e.review_state;
       meta.textContent = `${e.portal} / ${e.collection} · ${e.entity_type} · updated ${String(e.updated_at).slice(0, 10)}`;
@@ -125,11 +152,28 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
       event.preventDefault();
       status.textContent = 'Saving…';
       try {
-        await api(`/entities/${select.value}`, { method: 'PATCH', body: JSON.stringify({ verification: editForm.verification.value, review_state: editForm.review_state.value }) });
+        await api(`/entities/${select.value}`, { method: 'PATCH', body: JSON.stringify({ name: editForm.name.value, summary: editForm.summary.value, verification: editForm.verification.value, review_state: editForm.review_state.value }) });
         status.textContent = 'Saved. A revision and audit entry were recorded.';
         await loadEntities();
       } catch (error) {
         status.textContent = error.message;
+      }
+    });
+    const createForm = document.getElementById('create-form');
+    createForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const statusEl = document.getElementById('create-status');
+      statusEl.textContent = 'Creating…';
+      try {
+        const payload = await api('/entities', { method: 'POST', body: JSON.stringify({
+          id: createForm.id.value, collection: createForm.collection.value,
+          name: createForm.name.value, summary: createForm.summary.value,
+        }) });
+        statusEl.textContent = `Created ${payload.id} as draft.`;
+        createForm.reset();
+        await loadEntities();
+      } catch (error) {
+        statusEl.textContent = error.message;
       }
     });
     api('/auth/me').then(enter).catch(() => {});

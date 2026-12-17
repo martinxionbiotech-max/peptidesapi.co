@@ -51,6 +51,7 @@ Tested against local PostgreSQL with a temporary local role (not committed):
 - `GET /api/v1/entities?portal=data` → records returned.
 - `PATCH /api/v1/entities/MOL-000001` without cookie → 401.
 - `PATCH /api/v1/entities/MOL-000001` with admin cookie → 200; `data_revisions` row created.
+- `POST /api/v1/entities` with admin cookie → 201 for a test draft; duplicate ID → 409; `data_revisions` row with `change_type=create` written.
 - `npx tsc --noEmit` passes for the API.
 
 ## Known limitations / not yet production

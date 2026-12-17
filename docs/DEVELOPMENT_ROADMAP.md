@@ -27,6 +27,7 @@
 - [ ] Manufacturer/site relations with scope.
 - [ ] Quality and regulatory record ingestion with human review.
 - [ ] Document upload and visibility permissions.
+- [x] Generic draft entity create/edit and revision logging (Phase 1/2 bridge).
 - [ ] Admin CRUD for molecules, products and sources.
 
 ## Phase 3 — TECH

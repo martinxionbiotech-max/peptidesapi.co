@@ -22,6 +22,7 @@
 - [x] PostgreSQL migration (46 tables) and deterministic sample seed.
 - [x] Hono API skeleton: health, login/logout/me, entity reads, admin patch, revisions, RFQs.
 - [x] Admin page for authenticated record status/review changes.
+- [x] Admin create draft endpoint and name/summary editing (`POST /api/v1/entities` + PATCH).
 - [x] Build and verification scripts.
 - [ ] Production DNS, managed PostgreSQL, R2 bucket and secrets (requires owner authorization).
 - [ ] Replace sample records with reviewed public records.

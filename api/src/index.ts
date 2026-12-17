@@ -109,6 +109,59 @@ app.get('/api/v1/auth/me', async (c) => {
   return c.json({ user });
 });
 
+const collectionPortal: Record<string, { portal: string; entityType: string }> = {
+  molecules: { portal: 'data', entityType: 'molecule' },
+  products: { portal: 'data', entityType: 'api_product' },
+  modifications: { portal: 'data', entityType: 'modification' },
+  regulatory: { portal: 'data', entityType: 'regulatory_record' },
+  targets: { portal: 'research', entityType: 'target' },
+  publications: { portal: 'research', entityType: 'publication' },
+  trials: { portal: 'research', entityType: 'clinical_trial' },
+  patents: { portal: 'research', entityType: 'patent' },
+  processes: { portal: 'tech', entityType: 'process' },
+  materials: { portal: 'tech', entityType: 'material' },
+  equipment: { portal: 'tech', entityType: 'equipment' },
+  manufacturers: { portal: 'market', entityType: 'manufacturer' },
+  signals: { portal: 'market', entityType: 'procurement_record' },
+};
+
+app.post('/api/v1/entities', async (c) => {
+  const user = await requireUser(c, ['editor', 'reviewer', 'admin']);
+  if (user instanceof Response) return user;
+  const body = await c.req.json<Record<string, any>>().catch(() => ({} as Record<string, any>));
+  const id = String(body.id ?? '').trim().toUpperCase();
+  const collection = String(body.collection ?? '').trim();
+  const name = String(body.name ?? '').trim();
+  const summary = String(body.summary ?? '').trim();
+  if (!/^[A-Z]{2,6}-[0-9]{6}$/.test(id)) return c.json({ error: 'id must look like MOL-000001' }, 400);
+  const meta = collectionPortal[collection];
+  if (!meta) return c.json({ error: 'unknown collection' }, 400);
+  if (!name || name.length > 200) return c.json({ error: 'name required (max 200 chars)' }, 400);
+  if (summary.length > 2000) return c.json({ error: 'summary too long' }, 400);
+  try {
+    await withTransaction(async (client) => {
+      await client.query(
+        `insert into entities (id, entity_type, portal, collection, slug, name, summary, verification, review_state)
+         values ($1,$2,$3,$4,$5,$6,$7,'sample','draft')`,
+        [id, meta.entityType, meta.portal, collection, id.toLowerCase(), name, summary],
+      );
+      await client.query(
+        `insert into data_revisions (entity_id, revision_no, changed_by, change_type, new_value, note)
+         values ($1,1,$2,'create',$3,'admin create')`,
+        [id, user.id, JSON.stringify({ id, collection, name, summary })],
+      );
+      await client.query(
+        'insert into audit_log (actor_user_id, action, target_type, target_id) values ($1,$2,$3,$4)',
+        [user.id, 'entity.create', 'entity', id],
+      );
+    });
+    return c.json({ ok: true, id }, 201);
+  } catch (error: any) {
+    if (error?.code === '23505') return c.json({ error: 'entity id already exists' }, 409);
+    return c.json({ error: 'create failed' }, 500);
+  }
+});
+
 app.get('/api/v1/entities', async (c) => {
   const portal = c.req.query('portal');
   const collection = c.req.query('collection');
