@@ -126,6 +126,7 @@ const collectionPortal: Record<string, { portal: string; entityType: string }> =
   equipment: { portal: 'tech', entityType: 'equipment' },
   methods: { portal: 'tech', entityType: 'analytical_method' },
   manufacturers: { portal: 'market', entityType: 'manufacturer' },
+  sites: { portal: 'market', entityType: 'site' },
   suppliers: { portal: 'market', entityType: 'supplier' },
   signals: { portal: 'market', entityType: 'procurement_record' },
 };

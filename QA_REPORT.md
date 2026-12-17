@@ -9,10 +9,10 @@ Build: Astro 7.4.14 / Node 22 / PostgreSQL 16.16 / Hono API
 
 ```json
 {
-  "htmlPages": 98,
-  "indexable": 97,
-  "sitemapUrls": 97,
-  "searchRecords": 69,
+  "htmlPages": 102,
+  "indexable": 101,
+  "sitemapUrls": 101,
+  "searchRecords": 72,
   "forms": 4,
   "noindexCount": 1,
   "errors": []
@@ -21,13 +21,13 @@ Build: Astro 7.4.14 / Node 22 / PostgreSQL 16.16 / Hono API
 
 Checked:
 
-- 98 HTML pages built; 61 record pages with stable IDs; 8 knowledge articles + hub.
+- 102 HTML pages built; 64 record pages with stable IDs; 8 knowledge articles + hub.
 - 0 title > 60 characters; 0 description outside 140–155 characters; no duplicate titles/descriptions.
 - One H1 per page; canonical present on every indexable page.
 - JSON-LD parses on every page.
 - 0 broken internal links or missing referenced SVG assets.
-- 97 sitemap URLs match 97 indexable pages; `/admin/` is `noindex` and excluded.
-- Global search index contains 69 entries (61 records + 8 knowledge notes); the public RFQ form posts to `/api/v1/rfqs`.
+- 101 sitemap URLs match 101 indexable pages; `/admin/` is `noindex` and excluded.
+- Global search index contains 72 entries (64 records + 8 knowledge notes); the public RFQ form posts to `/api/v1/rfqs`.
 - Browser check: 0 horizontal page overflow at 1280px on `/`, `/tech/`, `/data/molecules/MOL-000005/`; 0 overflow at 390px on `/`, `/data/`, `/tech/`, `/data/molecules/MOL-000005/`, `/search/`, `/admin/`.
 - Search page at 390px returns 6 result rows for `semaglutide` with no overflow.
 - No CJK characters in the English public HTML build.
@@ -39,7 +39,7 @@ Checked:
 
 - 46 tables created.
 - Migration completed without errors on a fresh database.
-- `database/seed.sql` completed: 61 entities, 131 relationships, 6 molecule rows, 6 API product rows, 5 analytical methods, 3 suppliers, 3 quality records, 2 document metadata rows, 3 publications and 4 clinical trials.
+- `database/seed.sql` completed: 64 entities, 134 relationships, 6 molecule rows, 6 API product rows, 5 analytical methods, 3 suppliers, 3 sites, 3 quality records, 2 document metadata rows, 3 publications and 4 clinical trials.
 
 ## API
 

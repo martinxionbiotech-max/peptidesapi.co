@@ -1604,6 +1604,72 @@ export const ENTITIES: Entity[] = [
       { id: 'TRIAL-000001', label: 'STEP 1 — semaglutide in overweight or obesity' },
     ],
   },
+  {
+    id: 'SITE-000001',
+    collection: 'sites',
+    portal: 'market',
+    name: 'Sample API manufacturing site — Europe A',
+    kicker: 'Manufacturing site / sample record',
+    summary:
+      'A sample manufacturing-site record linked to a sample manufacturer. Site identity, GMP scope and product qualification are separate; this record is not a certificate.',
+    identifiers: [
+      { label: 'Site ID', value: 'SITE-000001' },
+      { label: 'Manufacturer', value: 'MFR-000001' },
+    ],
+    fields: [
+      { label: 'Site type', value: 'API manufacturing site — sample' },
+      { label: 'Country', value: 'Europe — sample entry' },
+      { label: 'GMP scope', value: 'Sample scope; no certificate verified' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-17',
+    sources: [SOURCES.internal],
+    related: [{ id: 'MFR-000001', label: 'Sample API manufacturer — Europe' }],
+  },
+  {
+    id: 'SITE-000002',
+    collection: 'sites',
+    portal: 'market',
+    name: 'Sample API manufacturing site — Europe B',
+    kicker: 'Manufacturing site / sample record',
+    summary:
+      'A second sample site of the same sample manufacturer, showing why a company record and a site record should not be collapsed into one capability badge.',
+    identifiers: [
+      { label: 'Site ID', value: 'SITE-000002' },
+      { label: 'Manufacturer', value: 'MFR-000001' },
+    ],
+    fields: [
+      { label: 'Site type', value: 'API manufacturing site — sample' },
+      { label: 'Country', value: 'Europe — sample entry' },
+      { label: 'GMP scope', value: 'Sample scope; no certificate verified' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-17',
+    sources: [SOURCES.internal],
+    related: [{ id: 'MFR-000001', label: 'Sample API manufacturer — Europe' }],
+  },
+  {
+    id: 'SITE-000003',
+    collection: 'sites',
+    portal: 'market',
+    name: 'Sample peptide site — Asia',
+    kicker: 'Manufacturing site / sample record',
+    summary:
+      'A sample site record linked to an Asia-based sample manufacturer. Product scope and regulatory references must be checked at the site level, not inferred from the company.',
+    identifiers: [
+      { label: 'Site ID', value: 'SITE-000003' },
+      { label: 'Manufacturer', value: 'MFR-000002' },
+    ],
+    fields: [
+      { label: 'Site type', value: 'Peptide manufacturing site — sample' },
+      { label: 'Country', value: 'Asia — sample entry' },
+      { label: 'GMP scope', value: 'Sample scope; no certificate verified' },
+    ],
+    verification: 'sample',
+    updated: '2026-12-17',
+    sources: [SOURCES.internal],
+    related: [{ id: 'MFR-000002', label: 'Sample peptide manufacturer — Asia' }],
+  },
 ];
 
 export const ENTITY_BY_ID = new Map(ENTITIES.map((entity) => [entity.id, entity]));

@@ -11,10 +11,11 @@
 - Verified migration and seed against PostgreSQL 16.
 - Built Hono/TypeScript API with scrypt password hashing, opaque session cookies, entity reads, admin PATCH with revision/audit logging, RFQ intake and health check.
 - Verified API health, login/me, entity read, unauthenticated 401 and authenticated PATCH against a local PostgreSQL database.
-- Added `site/scripts/verify.mjs`; current result after the Phase 2 DATA slice: 98 pages, 97 indexable, 97 sitemap URLs, 69 search records, 4 forms, 0 errors.
+- Added `site/scripts/verify.mjs`; current result after the Phase 2 DATA slice: 102 pages, 101 indexable, 101 sitemap URLs, 72 search records, 4 forms, 0 errors.
 - Added eight editorial knowledge notes (KN-000001–KN-000008) across the four portals, with Article schema, source lists, related-record links and an index at `/knowledge/`; article pages contain roughly 415–565 words of body content.
 - Continued with Phase 2 admin slice: `POST /api/v1/entities` creates a draft record; admin UI can edit name/summary/status/review state and create drafts. Tested create 201, duplicate ID 409, and create revision row.
 - Added Phase 2 DATA records: three sample quality specification records and two document-metadata records; added `quality`/`documents` collections and migration 0002.
 - Added TECH analytical methods (5) and MARKET suppliers (3); migration 0003; duplicate search, revision, relationship and RFQ-review API endpoints; migration 0004.
 - Added real registry/publication records TRIAL-000003 (SELECT), TRIAL-000004 (SUSTAIN-6) and PUB-000003 (STEP 1 publication) from ClinicalTrials.gov and PubMed metadata.
+- Added three sample manufacturing sites linked to manufacturer records.
 - No DNS, deployments, credentials or production data were changed.

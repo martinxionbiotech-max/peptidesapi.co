@@ -101,7 +101,7 @@ export const PORTALS: Record<PortalKey, PortalDefinition> = {
       'Company and site records, capability categories and public procurement signals. Manufacturers, distributors, agents and service providers are distinct categories; public demand is labelled separately from inferred opportunity.',
     metaDescription:
       'Company, site and procurement signal records for the peptide industry; manufacturers, suppliers and inferred opportunities are distinguished.',
-    collections: ['manufacturers', 'suppliers', 'signals'],
+    collections: ['manufacturers', 'sites', 'suppliers', 'signals'],
     illustration: '/assets/illustrations/market/supply-network.svg',
   },
 };
@@ -216,6 +216,13 @@ export const COLLECTIONS: Record<
     singular: 'Company',
     prefix: 'MFR-',
     description: 'Manufacturers, CDMOs, suppliers, service providers and equipment organisations.',
+  },
+  sites: {
+    portal: 'market',
+    label: 'Sites',
+    singular: 'Manufacturing site',
+    prefix: 'SITE-',
+    description: 'Named manufacturing, laboratory or warehouse sites, separated from the legal manufacturer record.',
   },
   suppliers: {
     portal: 'market',
