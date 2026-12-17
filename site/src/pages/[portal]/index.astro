@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+import RecordCard from '../../components/RecordCard.astro';
+import { COLLECTIONS, COLLECTIONS_BY_PORTAL, PORTALS, PORTAL_ORDER, SITE, type PortalKey } from '../../data/site';
+import { entitiesForCollection, entitiesForPortal, portalCount } from '../../data/entities';
+import { fitDescription } from '../../lib/text';
+
+export function getStaticPaths() {
+  return PORTAL_ORDER.map((key) => ({ params: { portal: key }, props: { key } }));
+}
+
+interface Props { key: PortalKey; }
+const { key } = Astro.props as Props;
+const portal = PORTALS[key];
+const collections = COLLECTIONS_BY_PORTAL[key];
+const entities = entitiesForPortal(key);
+const featured = collections.flatMap((collection) => entitiesForCollection(collection).slice(0, 2)).slice(0, 6);
+const primary = entitiesForCollection(collections[0]).slice(0, 3);
+
+const description = fitDescription(`${portal.metaDescription} Sample records illustrate the Phase 1 data model.`);
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${SITE.url}/${key}/#collection`,
+    name: portal.name,
+    description: portal.description,
+    url: `${SITE.url}/${key}/`,
+    hasPart: collections.map((collection) => ({
+      '@type': 'Dataset',
+      name: COLLECTIONS[collection].label,
+      url: `${SITE.url}/${key}/${collection}/`,
+    })),
+  },
+];
+---
+<Base
+  title={`${portal.code} — ${portal.name}`}
+  description={description}
+  path={`/${key}/`}
+  portal={key}
+  schema={schema}
+  image={portal.illustration}
+>
+  <section class="portal-intro">
+    <div class="container">
+      <div class="portal-intro-grid">
+        <div>
+          <p class="eyebrow">{portal.eyebrow} / {portal.host}</p>
+          <h1>{portal.title}</h1>
+          <p class="lede">{portal.description}</p>
+          <div class="hero-meta">
+            <span>{entities.length} sample records</span>
+            <span>{collections.length} collections</span>
+            <span>shared entity model</span>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src={portal.illustration} width="1000" height="600" alt={`${portal.name} illustration`} />
+          <figcaption>{portal.code} — editorial schematic; not a photograph or a site record.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <nav class="portal-subnav" aria-label={`${portal.code} collections`}>
+    <div class="container" style="display:flex;flex-wrap:wrap">
+      {collections.map((collection) => (
+        <a href={`/${key}/${collection}/`}>{COLLECTIONS[collection].label}</a>
+      ))}
+    </div>
+  </nav>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="portal-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+        {collections.map((collection) => (
+          <a class="portal-card" data-portal={key} href={`/${key}/${collection}/`} style="min-height:260px">
+            <span class="portal-code">{collection.toUpperCase()}</span>
+            <h2 style="font-size:1.35rem">{COLLECTIONS[collection].label}</h2>
+            <p>{COLLECTIONS[collection].description}</p>
+            <span class="portal-count">{entitiesForCollection(collection).length} records →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-rule">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">{portal.code} / selected records</p>
+          <h2>Start with the strongest records.</h2>
+        </div>
+        <p>All records are sample entries for the Phase 1 foundation. Each one carries an ID, a verification state and source links.</p>
+      </div>
+      <div class="record-grid">
+        {primary.map((entity) => <RecordCard entity={entity} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-rule">
+    <div class="container">
+      <div class="two-col" style="align-items:start">
+        <div>
+          <p class="eyebrow">How this database is organized</p>
+          <h2>Same identity, different question.</h2>
+          <p class="lede">
+            {key === 'data' && 'Molecule records own chemical identity. API products, modifications and regulatory records reference that identity instead of duplicating it.'}
+            {key === 'research' && 'Research records connect targets, publications, trials and patents to the same molecule IDs used in DATA and TECH.'}
+            {key === 'tech' && 'Process, material and equipment records describe how a molecule can be made and controlled. Material identity is deliberately separate from qualification.'}
+            {key === 'market' && 'Company and signal records describe the industrial ecosystem. A company record is not a supplier recommendation and an inferred opportunity is not a purchase order.'}
+          </p>
+          <ul class="list-clean" style="margin-top:1.4rem">
+            {collections.map((collection) => (
+              <li><a href={`/${key}/${collection}/`}>{COLLECTIONS[collection].label}</a> <span class="muted">— {COLLECTIONS[collection].description}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="note">
+          <strong>Phase 1 sample data.</strong> Records in this build demonstrate the entity model and editorial workflow. Fields that are not supported by a named source are shown as gaps or sample statements, never as verified facts.
+          <br /><a href="/sources/">Read the source policy →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {key === 'tech' && (
+    <section class="section section-rule">
+      <div class="container">
+        <figure class="diagram-block">
+          <img src="/assets/diagrams/manufacturing/api-production-overview.svg" width="1000" height="600" alt="Conceptual peptide API production overview from raw material qualification to release." />
+          <figcaption>
+            <span>API production overview — conceptual sequence; process parameters require product-specific validation.</span>
+            <a href="/assets/diagrams/manufacturing/api-production-overview.svg">Open SVG</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  )}
+
+  <section class="section section-rule">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Selected across collections</p>
+          <h2>Cross-database records.</h2>
+        </div>
+        <a class="btn btn-outline" href={`/${key}/${collections[0]}/`}>Browse {COLLECTIONS[collections[0]].label.toLowerCase()}</a>
+      </div>
+      <div class="record-grid">
+        {featured.map((entity) => <RecordCard entity={entity} />)}
+      </div>
+    </div>
+  </section>
+</Base>

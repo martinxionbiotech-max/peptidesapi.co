@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import SearchForm from '../components/SearchForm.astro';
+import { COLLECTIONS, PORTALS, SITE } from '../data/site';
+import { ENTITIES } from '../data/entities';
+
+const schema = [
+  {
+    '@type': 'WebPage',
+    '@id': `${SITE.url}/search/#webpage`,
+    name: 'Global search',
+    description: 'Search peptide molecules, API products, research records, processes, materials and companies.',
+    url: `${SITE.url}/search/`,
+  },
+];
+---
+<Base
+  title="Global search — Peptides API Intelligence"
+  description="Search across molecules, API products, research records, manufacturing processes, materials, equipment and company records in one evidence-aware index."
+  path="/search/"
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Cross-database search</p>
+      <h1>Find a record.</h1>
+      <p class="lede">Search by name, entity ID, CAS, PubChem CID, UniProt identifier, sequence, process or company. Results show the record type, verification state and the database it belongs to.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <SearchForm action="/search/" query={Astro.url.searchParams.get('q') ?? ''} portal={(Astro.url.searchParams.get('portal') as any) ?? 'all'} />
+      <p class="result-count" id="result-count">{ENTITIES.length} sample records indexed</p>
+      <div class="result-list" id="results" aria-live="polite"></div>
+      <noscript>
+        <div class="note">Search requires JavaScript. You can browse the <a href="/data/">DATA</a>, <a href="/research/">RESEARCH</a>, <a href="/tech/">TECH</a> and <a href="/market/">MARKET</a> indexes without it.</div>
+      </noscript>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (() => {
+    const results = document.getElementById('results');
+    const count = document.getElementById('result-count');
+    const form = document.querySelector('.search-page-form');
+    if (!results || !form) return;
+    const params = new URLSearchParams(location.search);
+    const q = (params.get('q') || '').trim().toLowerCase();
+    const portal = params.get('portal') || 'all';
+    const input = form.querySelector('input[name="q"]');
+    const select = form.querySelector('select[name="portal"]');
+    if (input) input.value = params.get('q') || '';
+    if (select) select.value = portal;
+    const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    fetch('/search-index.json')
+      .then((response) => response.json())
+      .then((data) => {
+        const rows = data.filter((item) => {
+          if (portal !== 'all' && item.portal !== portal) return false;
+          if (!q) return true;
+          const hay = [item.id, item.name, item.summary, item.kicker, item.collection, item.portal, ...(item.identifiers || []).map((i) => `${i.label} ${i.value}`)].join(' ').toLowerCase();
+          return q.split(/\s+/).every((token) => hay.includes(token));
+        });
+        count.textContent = `${rows.length} result${rows.length === 1 ? '' : 's'}${q ? ` for “${params.get('q')}”` : ''}`;
+        results.innerHTML = rows.map((item) => `
+          <a class="result-row" href="${esc(item.href)}">
+            <span class="result-type">${esc(item.portal)} / ${esc(item.collection)}</span>
+            <div><h3>${esc(item.name)}</h3><p>${esc(item.summary)}</p></div>
+            <span class="result-meta">${esc(item.id)}<br>${esc(item.verification)}</span>
+          </a>`).join('') || '<p class="muted">No records match this query.</p>';
+      })
+      .catch(() => { count.textContent = 'Search index is unavailable; browse the database indexes instead.'; });
+  })();
+</script>

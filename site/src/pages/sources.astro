@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { ENTITIES, SOURCES } from '../data/entities';
+---
+<Base
+  title="Sources & methodology — Peptides API Intelligence"
+  description="How records are sourced, verified and reviewed: source types, verification labels and the limits of a database entry on peptidesapi.co. Read the policy."
+  path="/sources/"
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Evidence / source policy</p>
+      <h1>Every record needs a boundary.</h1>
+      <p class="lede">A source link is not a decoration. It identifies what was checked, when it was accessed and what the record does not claim.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="two-col">
+        <div class="prose">
+          <h2>Verification labels</h2>
+          <p><strong>Verified</strong> means the core factual fields were checked against the named source and reviewed. <strong>Partially verified</strong> means some fields are supported and others remain gaps. <strong>Unverified</strong> means the record is held for review and is not a public fact. <strong>Sample</strong> means the record exists to demonstrate structure and must not be used as a commercial or scientific fact.</p>
+          <h2>Source hierarchy</h2>
+          <ol>
+            <li>Official regulatory authority or government database.</li>
+            <li>Official company documentation or manufacturer technical document.</li>
+            <li>Peer-reviewed scientific publication, clinical trial registry or patent database.</li>
+            <li>Recognized scientific database (PubChem, ChEMBL, UniProt, etc.).</li>
+            <li>Independent industry source, then secondary reference.</li>
+          </ol>
+          <h2>What we keep separate</h2>
+          <ul>
+            <li>Chemical identity from commercial availability.</li>
+            <li>Manufacturer specification from a reported batch COA result.</li>
+            <li>Material identity from process qualification.</li>
+            <li>Regulatory filing or guidance from approval.</li>
+            <li>Clinical trial registration from efficacy.</li>
+            <li>Patent publication from legal status or freedom to operate.</li>
+            <li>Public demand from inferred opportunity.</li>
+          </ul>
+        </div>
+        <aside>
+          <div class="side-block">
+            <h2>Source registry</h2>
+            <ul class="source-list">
+              {Object.values(SOURCES).map((source) => (
+                <li>
+                  {source.url ? <a href={source.url} rel="noopener noreferrer">{source.label} ↗</a> : <strong>{source.label}</strong>}
+                  <small>{source.type} · accessed {source.accessed}</small>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="side-block">
+            <h2>Current index</h2>
+            <p class="small">{ENTITIES.length} sample records across four portals. All are labelled for demonstration until replaced by reviewed records.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>

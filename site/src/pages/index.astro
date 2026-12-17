@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import SearchForm from '../components/SearchForm.astro';
+import RecordCard from '../components/RecordCard.astro';
+import { COLLECTIONS, PORTALS, PORTAL_ORDER, SITE } from '../data/site';
+import { ENTITIES, entitiesForCollection, entitiesForPortal, collectionCount } from '../data/entities';
+
+const featured = entitiesForCollection('molecules').slice(0, 4);
+const tech = entitiesForCollection('processes').slice(0, 2);
+const research = entitiesForCollection('publications').slice(0, 2);
+const market = entitiesForCollection('manufacturers').slice(0, 3);
+const latest = [...ENTITIES].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 6);
+
+const schema = [
+  {
+    '@type': 'ItemList',
+    name: 'Peptide intelligence databases',
+    itemListElement: PORTAL_ORDER.map((key, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: PORTALS[key].name,
+      url: `${SITE.url}/${key}/`,
+    })),
+  },
+];
+---
+<Base
+  title="Peptides API Intelligence — Four Connected Databases"
+  description="Independent B2B peptide intelligence: molecule and API records, research evidence, manufacturing technology, materials, equipment and supplier signals."
+  path="/"
+  schema={schema}
+>
+  <section class="home-hero">
+    <div class="container">
+      <div class="home-hero-grid">
+        <div>
+          <p class="eyebrow">Global peptide intelligence / independent platform</p>
+          <h1>Four databases. One molecule identity.</h1>
+          <p class="lede">
+            peptidesapi.co connects chemical identity, scientific evidence, manufacturing technology and the supplier ecosystem
+            through a shared entity model — built for qualified B2B research, not for a catalogue of unverified claims.
+          </p>
+          <div class="hero-meta">
+            <span>DATA</span><span>RESEARCH</span><span>TECH</span><span>MARKET</span>
+            <span>{ENTITIES.length} sample records</span>
+          </div>
+        </div>
+        <aside class="home-index" aria-label="Platform index">
+          <ol>
+            {PORTAL_ORDER.map((key, index) => (
+              <li>
+                <span><strong>{PORTALS[key].code}</strong> {PORTALS[key].name}</span>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+              </li>
+            ))}
+            <li><span>Entity identity</span><span>MOL / API / MAT / PROC</span></li>
+            <li><span>Evidence state</span><span>source-linked</span></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="portal-grid">
+        {PORTAL_ORDER.map((key) => (
+          <a class="portal-card" data-portal={key} href={`/${key}/`}>
+            <span class="portal-code">{PORTALS[key].eyebrow}</span>
+            <h2>{PORTALS[key].name}</h2>
+            <p>{PORTALS[key].description}</p>
+            <span class="portal-count">{entitiesForPortal(key).length} records in this sample database →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="stat-row">
+        <div class="stat"><div class="stat-value">{collectionCount('molecules')}</div><div class="stat-label">Sample molecules</div></div>
+        <div class="stat"><div class="stat-value">{collectionCount('processes')}</div><div class="stat-label">Manufacturing processes</div></div>
+        <div class="stat"><div class="stat-value">{collectionCount('materials')}</div><div class="stat-label">Raw materials</div></div>
+        <div class="stat"><div class="stat-value">{collectionCount('manufacturers')}</div><div class="stat-label">Company records</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section search-band">
+    <div class="container">
+      <p class="eyebrow">Cross-database search</p>
+      <h2>Start with an identifier, a name or a mechanism.</h2>
+      <SearchForm dark />
+      <p class="small" style="margin-top:.8rem;color:rgba(238,241,238,.5)">
+        Search by molecule, CAS, PubChem CID, target, process, material or company.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">DATA / featured molecules</p>
+          <h2>Molecule records anchor the platform.</h2>
+        </div>
+        <p>Each molecule has one identity record; its DATA, RESEARCH, TECH and MARKET views are generated from the same ID.</p>
+      </div>
+      <div class="record-grid">
+        {featured.map((entity) => <RecordCard entity={entity} />)}
+      </div>
+      <p style="margin-top:1.2rem"><a class="btn btn-outline" href="/data/molecules/">Browse all molecules</a></p>
+    </div>
+  </section>
+
+  <section class="section section-rule">
+    <div class="container">
+      <div class="two-col" style="align-items:start">
+        <div>
+          <p class="eyebrow">TECH / process intelligence</p>
+          <h2>Manufacturing is a chain of evidence.</h2>
+          <p class="lede">
+            Process pages connect synthesis, materials, equipment and analytical controls without pretending that a conceptual
+            workflow is a validated manufacturing instruction.
+          </p>
+          <ul class="list-clean" style="margin-top:1.4rem">
+            {tech.map((entity) => (
+              <li>
+                <a href={`/tech/processes/${entity.id}/`}><strong>{entity.name}</strong></a>
+                <span class="mono"> {entity.id}</span>
+              </li>
+            ))}
+          </ul>
+          <p style="margin-top:1.4rem"><a class="btn" href="/tech/">Enter TECH database</a></p>
+        </div>
+        <figure class="diagram-block">
+          <img src="/assets/diagrams/manufacturing/spps-overview.svg" width="1000" height="600" alt="Conceptual solid-phase peptide synthesis workflow from resin loading to cleavage and purification." />
+          <figcaption>
+            <span>SPPS overview — conceptual workflow, not a manufacturing instruction.</span>
+            <a href="/assets/diagrams/manufacturing/spps-overview.svg">Open SVG</a>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-rule">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">RESEARCH / evidence layer</p>
+          <h2>What the scientific record can — and cannot — settle.</h2>
+        </div>
+        <p>Publication, trial and target records are connected to molecules, with registry status kept separate from clinical claims.</p>
+      </div>
+      <div class="record-grid">
+        {research.map((entity) => <RecordCard entity={entity} />)}
+      </div>
+      <p style="margin-top:1.2rem"><a class="btn btn-outline" href="/research/">Enter RESEARCH database</a></p>
+    </div>
+  </section>
+
+  <section class="section section-rule">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">MARKET / industrial ecosystem</p>
+          <h2>Companies, capabilities and public signals.</h2>
+        </div>
+        <p>Manufacturers, CDMOs, equipment suppliers and procurement signals are separate categories; a supplier record is not a recommendation.</p>
+      </div>
+      <div class="record-grid">
+        {market.map((entity) => <RecordCard entity={entity} />)}
+      </div>
+      <p style="margin-top:1.2rem"><a class="btn btn-outline" href="/market/">Enter MARKET database</a></p>
+    </div>
+  </section>
+
+  <section class="section section-rule">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Latest record updates</p>
+          <h2>Recently edited records.</h2>
+        </div>
+        <p>Every record carries a verification state, last-updated date and source links.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>Public sample records by latest update</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">Record</th><th scope="col">Database</th><th scope="col">State</th><th scope="col">Updated</th></tr></thead>
+          <tbody>
+            {latest.map((entity) => (
+              <tr>
+                <td class="mono">{entity.id}</td>
+                <td><a href={`/${entity.portal}/${entity.collection}/${entity.id}/`}><strong>{entity.name}</strong></a></td>
+                <td>{PORTALS[entity.portal].code} / {entity.collection}</td>
+                <td><span class="badge badge-sample">{entity.verification}</span></td>
+                <td class="mono">{entity.updated}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-rule">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <p class="eyebrow">For suppliers and research teams</p>
+          <h2>Build the record on evidence, not adjectives.</h2>
+          <p class="lede">If you have a molecule, process, material or company record with a public source, send the identifier and the claim you want reviewed. The editorial workflow separates submission, review and publication.</p>
+        </div>
+        <div class="note">
+          <strong>No automatic supply promise.</strong> A database record is not a quotation, approval, GMP certificate or purchase order.
+          Commercial inquiries are qualified before any introduction. <a href="/contact/">Contact the platform →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

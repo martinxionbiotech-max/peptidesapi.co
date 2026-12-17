@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Molecule record illustration</title>
+  <desc id="desc">An editorial schematic of a peptide identity record with a chain of linked nodes representing a sequence, and an identifier card. Not a chemical structure.</desc>
+  <rect width="900" height="600" fill="#0b1b2a"/>
+  <g stroke="#234357" stroke-width="1">
+    <path d="M0 120H900M0 300H900M0 480H900"/>
+    <path d="M150 0V600M450 0V600M750 0V600"/>
+  </g>
+  <text x="52" y="58" font-family="IBM Plex Mono, Consolas, monospace" font-size="16" letter-spacing="2" fill="#7bb5c9">DATA / MOLECULE IDENTITY</text>
+  <text x="52" y="96" font-family="Georgia, serif" font-size="36" fill="#eef1ee">One molecule. One record.</text>
+
+  <g fill="none" stroke="#7bb5c9" stroke-width="2.2">
+    <path d="M90 300C150 210 210 390 270 300S390 210 450 300S570 390 630 300S750 210 810 300"/>
+  </g>
+  <g fill="#eef1ee">
+    <circle cx="90" cy="300" r="8"/><circle cx="270" cy="300" r="7"/><circle cx="450" cy="300" r="8"/><circle cx="630" cy="300" r="7"/><circle cx="810" cy="300" r="8"/>
+  </g>
+  <g fill="#eef1ee" font-family="IBM Plex Mono, Consolas, monospace" font-size="14">
+    <text x="76" y="338">N-term</text><text x="424" y="338">sequence</text><text x="768" y="338">C-term</text>
+  </g>
+  <g fill="#0b1b2a" stroke="#2a4f65" stroke-width="1.5">
+    <rect x="52" y="392" width="340" height="148"/>
+    <rect x="412" y="392" width="436" height="148"/>
+  </g>
+  <g font-family="IBM Plex Mono, Consolas, monospace" font-size="14" fill="#7bb5c9">
+    <text x="76" y="424">RECORD / MOL-000000</text>
+    <text x="436" y="424">EVIDENCE / SOURCE-LINKED</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#eef1ee">
+    <text x="76" y="458">Identity fields</text><text x="76" y="486">CAS · formula · sequence</text><text x="76" y="514">PubChem · ChEMBL · DrugBank</text>
+    <text x="436" y="458">Four database views</text><text x="436" y="486">DATA → RESEARCH → TECH → MARKET</text><text x="436" y="514">same ID, different question</text>
+  </g>
+  <text x="52" y="574" font-family="Inter, Arial, sans-serif" font-size="14" fill="#8fa8b4">Editorial schematic — not a chemical structure or a batch record.</text>
+</svg>

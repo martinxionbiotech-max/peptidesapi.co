@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+
+const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
+---
+<Base
+  title="Admin — Peptides API Intelligence"
+  description="Internal editorial administration for peptide records, verification states and review workflow; not indexed and not a public database view page."
+  path="/admin/"
+  noindex={true}
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Internal / editorial administration</p>
+      <h1>Record administration.</h1>
+      <p class="lede">This interface is for authorized editors and reviewers. It calls the separate API service and is excluded from search indexing.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container" style="max-width:900px">
+      <div class="side-block" id="login-panel">
+        <h2>Sign in</h2>
+        <form id="login-form" class="admin-form">
+          <label>Email <input name="email" type="email" autocomplete="username" required /></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+          <button class="btn" type="submit">Sign in</button>
+        </form>
+        <p class="small" id="login-error" role="alert"></p>
+      </div>
+
+      <div class="side-block" id="editor-panel" hidden>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center">
+          <div><h2 style="margin-bottom:.2rem">Record editor</h2><p class="small" id="whoami">Signed in</p></div>
+          <button class="btn btn-outline" id="logout" type="button">Sign out</button>
+        </div>
+        <div class="admin-grid">
+          <div>
+            <label>Record
+              <select id="entity-select"></select>
+            </label>
+            <div id="entity-meta" class="small"></div>
+          </div>
+          <form id="edit-form" class="admin-form">
+            <label>Status
+              <select name="verification">
+                <option value="sample">sample</option>
+                <option value="unverified">unverified</option>
+                <option value="partially_verified">partially_verified</option>
+                <option value="verified">verified</option>
+              </select>
+            </label>
+            <label>Review state
+              <select name="review_state">
+                <option value="draft">draft</option>
+                <option value="ai_processed">ai_processed</option>
+                <option value="pending_review">pending_review</option>
+                <option value="verified">verified</option>
+                <option value="published">published</option>
+                <option value="archived">archived</option>
+              </select>
+            </label>
+            <button class="btn" type="submit">Save record</button>
+            <p class="small" id="save-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ apiBase }}>
+  (() => {
+    const loginPanel = document.getElementById('login-panel');
+    const editorPanel = document.getElementById('editor-panel');
+    const loginForm = document.getElementById('login-form');
+    const editForm = document.getElementById('edit-form');
+    const select = document.getElementById('entity-select');
+    const meta = document.getElementById('entity-meta');
+    const status = document.getElementById('save-status');
+    let entities = [];
+    async function api(path, options = {}) {
+      const response = await fetch(apiBase + path, { credentials: 'include', ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}) } });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || `HTTP ${response.status}`);
+      return payload;
+    }
+    async function loadEntities() {
+      const payload = await api('/entities?limit=100');
+      entities = payload.items || [];
+      select.innerHTML = entities.map((e) => `<option value="${e.id}">${e.id} — ${e.name.replace(/[<>&]/g, '')}</option>`).join('');
+      showSelected();
+    }
+    function showSelected() {
+      const e = entities.find((item) => item.id === select.value);
+      if (!e) return;
+      editForm.verification.value = e.verification;
+      editForm.review_state.value = e.review_state;
+      meta.textContent = `${e.portal} / ${e.collection} · ${e.entity_type} · updated ${String(e.updated_at).slice(0, 10)}`;
+    }
+    async function enter() {
+      loginPanel.hidden = true;
+      editorPanel.hidden = false;
+      const me = await api('/auth/me');
+      document.getElementById('whoami').textContent = `${me.user.email} · ${me.user.roles.join(', ')}`;
+      await loadEntities();
+    }
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      document.getElementById('login-error').textContent = '';
+      try {
+        await api('/auth/login', { method: 'POST', body: JSON.stringify({ email: loginForm.email.value, password: loginForm.password.value }) });
+        await enter();
+      } catch (error) {
+        document.getElementById('login-error').textContent = error.message;
+      }
+    });
+    document.getElementById('logout').addEventListener('click', async () => {
+      await api('/auth/logout', { method: 'POST' });
+      editorPanel.hidden = true;
+      loginPanel.hidden = false;
+    });
+    select.addEventListener('change', showSelected);
+    editForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = 'Saving…';
+      try {
+        await api(`/entities/${select.value}`, { method: 'PATCH', body: JSON.stringify({ verification: editForm.verification.value, review_state: editForm.review_state.value }) });
+        status.textContent = 'Saved. A revision and audit entry were recorded.';
+        await loadEntities();
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+    api('/auth/me').then(enter).catch(() => {});
+  })();
+</script>

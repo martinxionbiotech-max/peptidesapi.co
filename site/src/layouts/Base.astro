@@ -1,0 +1,169 @@
+---
+import '../styles/global.css';
+import { PORTALS, PORTAL_ORDER, SITE, type PortalKey } from '../data/site';
+import { ENTITIES } from '../data/entities';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  portal?: PortalKey;
+  schema?: Record<string, any>[];
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description, path, portal, schema = [], image, noindex = false } = Astro.props;
+const canonical = new URL(path, SITE.url).toString();
+const fullTitle = title.length <= 60 ? title : title.slice(0, 57).trimEnd() + '...';
+const graph = [
+  {
+    '@type': 'Organization',
+    '@id': `${SITE.url}/#organization`,
+    name: 'Peptides API Intelligence',
+    url: SITE.url,
+    description: SITE.description,
+    email: SITE.email,
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    url: SITE.url,
+    name: SITE.name,
+    description: SITE.description,
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: fullTitle,
+    description,
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    about: portal ? { '@id': `${SITE.url}/#organization` } : undefined,
+  },
+  ...schema,
+];
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+const portalData = portal ? PORTALS[portal] : null;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={new URL(image, SITE.url).toString()} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0b1b2a" />
+    <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+  </head>
+  <body data-portal={portal ?? 'root'}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="container masthead-inner">
+          <a class="brand" href="/" aria-label="Peptides API Intelligence home">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M6 25.5C8.8 14.8 16.6 8.5 26 6.5C24 15.5 18.2 23 9 26.5" stroke="currentColor" stroke-width="1.5" />
+              <path d="M9 26.5C12.8 19.5 17.5 14.4 23.2 10.8" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="6.5" cy="25.5" r="1.8" fill="currentColor" />
+              <circle cx="25.5" cy="6.5" r="1.8" fill="currentColor" />
+            </svg>
+            <span>peptidesapi.co<small>Global peptide intelligence</small></span>
+          </a>
+          <nav class="masthead-links" aria-label="Platform">
+            <a href="/about/">About</a>
+            <a href="/sources/">Sources</a>
+            <a href="/contact/">Contact</a>
+            <a href="/search/">Search</a>
+          </nav>
+          <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+        </div>
+      </div>
+      <div class="container">
+        <nav class="portal-tabs" aria-label="Databases">
+          <a class="portal-tab" href="/" aria-current={!portal ? 'page' : undefined}>Platform</a>
+          {PORTAL_ORDER.map((key) => (
+            <a
+              class="portal-tab"
+              data-portal={key}
+              href={`/${key}/`}
+              aria-current={portal === key ? 'page' : undefined}
+            >
+              {PORTALS[key].code} <small>{PORTALS[key].name.split(' ')[0]}</small>
+            </a>
+          ))}
+        </nav>
+        <div class="mobile-panel" id="mobile-menu" aria-hidden="true">
+          <a href="/">Platform</a>
+          {PORTAL_ORDER.map((key) => (
+            <a href={`/${key}/`} aria-current={portal === key ? 'page' : undefined}>{PORTALS[key].code} — {PORTALS[key].name}</a>
+          ))}
+          <a href="/search/">Global search</a>
+          <a href="/about/">About</a>
+          <a href="/sources/">Sources &amp; methodology</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-brand">peptidesapi.co</p>
+            <p>An independent B2B intelligence platform for peptide molecules, research, manufacturing technology and the supplier ecosystem.</p>
+            <p class="mono">DATA · RESEARCH · TECH · MARKET</p>
+          </div>
+          <div>
+            <h2>Databases</h2>
+            {PORTAL_ORDER.map((key) => <a href={`/${key}/`}>{PORTALS[key].code} — {PORTALS[key].name}</a>)}
+          </div>
+          <div>
+            <h2>Platform</h2>
+            <a href="/search/">Global search</a>
+            <a href="/about/">About</a>
+            <a href="/sources/">Sources &amp; methodology</a>
+            <a href="/contact/">Contact</a>
+          </div>
+          <div>
+            <h2>Data policy</h2>
+            <a href="/sources/">Evidence and verification</a>
+            <a href="/about/#boundaries">Scope and boundaries</a>
+            <p class="mono">Updated {SITE.updated}</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 peptidesapi.co — sample records marked for demonstration.</span>
+          <span>{ENTITIES.length} records in the public index</span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const toggle = document.querySelector('.mobile-toggle');
+      const panel = document.getElementById('mobile-menu');
+      if (toggle && panel) {
+        toggle.addEventListener('click', () => {
+          const open = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!open));
+          panel.setAttribute('aria-hidden', String(open));
+        });
+      }
+    </script>
+  </body>
+</html>

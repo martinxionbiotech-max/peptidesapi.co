@@ -1,0 +1,62 @@
+# QA Report — peptidesapi.co Phase 1
+
+Date: 2026-12-15  
+Build: Astro 7.4.14 / Node 22 / PostgreSQL 16.16 / Hono API
+
+## Public site
+
+`cd site && npm run build && npm run verify`
+
+```json
+{
+  "htmlPages": 68,
+  "indexable": 67,
+  "sitemapUrls": 67,
+  "searchRecords": 45,
+  "forms": 3,
+  "noindexCount": 1,
+  "errors": []
+}
+```
+
+Checked:
+
+- 68 HTML pages built; 45 record pages with stable IDs.
+- 0 title > 60 characters; 0 description outside 140–155 characters; no duplicate titles/descriptions.
+- One H1 per page; canonical present on every indexable page.
+- JSON-LD parses on every page.
+- 0 broken internal links or missing referenced SVG assets.
+- 67 sitemap URLs match 67 indexable pages; `/admin/` is `noindex` and excluded.
+- Global search index contains 45 records; searching `semaglutide` returns 6 records.
+- Browser check: 0 horizontal page overflow at 1280px on `/`, `/tech/`, `/data/molecules/MOL-000005/`; 0 overflow at 390px on `/`, `/data/`, `/tech/`, `/data/molecules/MOL-000005/`, `/search/`, `/admin/`.
+- Search page at 390px returns 6 result rows for `semaglutide` with no overflow.
+- No CJK characters in the English public HTML build.
+- Admin UI tested against local API on `http://localhost:4321/admin/`: login succeeded, 45 records loaded into the entity selector and the signed-in role was `admin`.
+
+## Database
+
+`psql -v ON_ERROR_STOP=1 -f database/migrations/0001_init.sql` on PostgreSQL 16.16:
+
+- 46 tables created.
+- Migration completed without errors on a fresh database.
+- `database/seed.sql` completed: 45 entities, 103 relationships, 6 molecule rows, 6 API product rows.
+
+## API
+
+Tested against local PostgreSQL with a temporary local role (not committed):
+
+- `GET /api/v1/health` → 200 `{ ok: true, service: "peptidesapi-api", version: "0.1.0" }`.
+- `POST /api/v1/auth/login` with test admin → 200 + HttpOnly `peptides_session` cookie.
+- `GET /api/v1/auth/me` → admin user and roles.
+- `GET /api/v1/entities?portal=data` → records returned.
+- `PATCH /api/v1/entities/MOL-000001` without cookie → 401.
+- `PATCH /api/v1/entities/MOL-000001` with admin cookie → 200; `data_revisions` row created.
+- `npx tsc --noEmit` passes for the API.
+
+## Known limitations / not yet production
+
+- Sample records are not verified commercial/regulatory facts.
+- No live DNS, managed PostgreSQL, R2 bucket or production secrets configured.
+- Admin page requires `PUBLIC_API_URL` to point at the deployed API; local preview without that variable shows a sign-in form that cannot reach the API.
+- Document upload/visibility UI, full CRUD forms, rate limiting and duplicate detection are Phase 2+ work.
+- Subdomain host rewrite is implemented in `site/functions/_middleware.js`; production custom-domain binding must be tested after deployment.

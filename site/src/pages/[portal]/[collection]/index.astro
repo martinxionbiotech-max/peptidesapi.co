@@ -1,0 +1,93 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import RecordCard from '../../../components/RecordCard.astro';
+import { COLLECTIONS, COLLECTIONS_BY_PORTAL, PORTALS, PORTAL_ORDER, collectionPath, type CollectionKey, type PortalKey } from '../../../data/site';
+import { entitiesForCollection } from '../../../data/entities';
+import { fitDescription } from '../../../lib/text';
+
+export function getStaticPaths() {
+  return PORTAL_ORDER.flatMap((portal) =>
+    COLLECTIONS_BY_PORTAL[portal].map((collection) => ({
+      params: { portal, collection },
+      props: { portal, collection },
+    })),
+  );
+}
+
+interface Props { portal: PortalKey; collection: CollectionKey; }
+const { portal: portalKey, collection } = Astro.props as Props;
+const portal = PORTALS[portalKey];
+const meta = COLLECTIONS[collection];
+const entities = entitiesForCollection(collection);
+const description = fitDescription(`${meta.description} Browse sample records with entity IDs, source references, verification states and cross-database links on peptidesapi.co.`);
+
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `https://${portal.host}/${collection}/#collection`,
+    name: `${meta.label} — ${portal.code}`,
+    description: meta.description,
+    url: `https://${portal.host}/${collection}/`,
+    hasPart: entities.map((entity) => ({
+      '@type': 'DefinedTerm',
+      name: entity.name,
+      termCode: entity.id,
+      url: `https://${portal.host}/${collection}/${entity.id}/`,
+    })),
+  },
+];
+---
+<Base
+  title={`${meta.label} — ${portal.code}`}
+  description={description}
+  path={`/${portalKey}/${collection}/`}
+  portal={portalKey}
+  schema={schema}
+>
+  <section class="page-head">
+    <div class="container">
+      <Breadcrumbs items={[
+        { label: 'Platform', href: '/' },
+        { label: portal.code, href: `/${portalKey}/` },
+        { label: meta.label },
+      ]} />
+      <p class="eyebrow">{portal.eyebrow} / {meta.prefix} records</p>
+      <h1>{meta.label}</h1>
+      <p class="lede" style="max-width:64ch">{meta.description}</p>
+      <p class="mono" style="margin-top:1.4rem">{entities.length} records · {portal.host}/{collection}/</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="record-grid">
+        {entities.map((entity) => <RecordCard entity={entity} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-rule">
+    <div class="container">
+      <div class="table-scroll">
+        <table>
+          <caption>{meta.label} — index of sample records</caption>
+          <thead>
+            <tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Verification</th><th scope="col">Updated</th></tr>
+          </thead>
+          <tbody>
+            {entities.map((entity) => (
+              <tr>
+                <td class="mono">{entity.id}</td>
+                <td><a href={`/${entity.portal}/${entity.collection}/${entity.id}/`}><strong>{entity.name}</strong></a></td>
+                <td><span class="badge badge-sample">{entity.verification}</span></td>
+                <td class="mono">{entity.updated}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1.2rem"><a class="btn btn-outline" href={`/${portalKey}/`}>Back to {portal.code}</a></p>
+    </div>
+  </section>
+</Base>

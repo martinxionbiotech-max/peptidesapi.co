@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Peptide supply network illustration</title>
+  <desc id="desc">An abstract network of nodes representing molecule suppliers, manufacturers, equipment, analytical services and markets. Not a geographic map.</desc>
+  <rect width="900" height="600" fill="#0b1b2a"/>
+  <g stroke="#234357" stroke-width="1">
+    <path d="M0 150H900M0 300H900M0 450H900M225 0V600M450 0V600M675 0V600"/>
+  </g>
+  <text x="52" y="58" font-family="IBM Plex Mono, Consolas, monospace" font-size="16" letter-spacing="2" fill="#9ec49f">MARKET / INDUSTRIAL ECOSYSTEM</text>
+  <text x="52" y="96" font-family="Georgia, serif" font-size="36" fill="#eef1ee">The map is a set of relationships.</text>
+
+  <g stroke="#5d8a66" stroke-width="1.6" fill="none">
+    <path d="M190 240L450 180L710 250L640 430L330 460L180 380Z"/>
+    <path d="M190 240L330 460M450 180L640 430M710 250L330 460M190 240L710 250"/>
+  </g>
+  <g fill="#eef1ee">
+    <circle cx="190" cy="240" r="9"/><circle cx="450" cy="180" r="9"/><circle cx="710" cy="250" r="9"/><circle cx="640" cy="430" r="9"/><circle cx="330" cy="460" r="9"/><circle cx="180" cy="380" r="9"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="17" fill="#eef1ee">
+    <text x="90" y="210">API manufacturer</text>
+    <text x="450" y="150" text-anchor="middle">Materials</text>
+    <text x="730" y="242">Equipment</text>
+    <text x="660" y="470">Analytical</text>
+    <text x="300" y="510">CDMO</text>
+    <text x="60" y="400">Market</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="15" fill="#9ec49f">
+    <text x="52" y="556">Manufacturers, suppliers, agents and service providers are distinct roles; a network edge is not an endorsement.</text>
+  </g>
+</svg>

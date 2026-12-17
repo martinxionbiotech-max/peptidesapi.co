@@ -1,0 +1,34 @@
+---
+import type { Entity, Verification } from '../data/entities';
+import { recordPath } from '../data/site';
+
+interface Props {
+  entity: Entity;
+  compact?: boolean;
+}
+const { entity, compact = false } = Astro.props;
+const labels: Record<Verification, string> = {
+  verified: 'Verified',
+  partially_verified: 'Partially verified',
+  unverified: 'Unverified',
+  sample: 'Sample',
+};
+const badgeClass: Record<Verification, string> = {
+  verified: 'badge-verified',
+  partially_verified: 'badge-partial',
+  unverified: 'badge-unverified',
+  sample: 'badge-sample',
+};
+---
+<a class:list={['record-card', { compact }]} href={recordPath(entity.portal, entity.collection, entity.id)}>
+  <div style="display:flex;justify-content:space-between;gap:.5rem;align-items:start">
+    <span class="record-id">{entity.id}</span>
+    <span class:list={['badge', badgeClass[entity.verification]]}>{labels[entity.verification]}</span>
+  </div>
+  <h3>{entity.name}</h3>
+  <p>{entity.summary}</p>
+  <div class="record-footer">
+    <span>{entity.collection}</span>
+    <span>{entity.updated}</span>
+  </div>
+</a>

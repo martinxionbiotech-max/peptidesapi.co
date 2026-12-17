@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base
+  title="Contact — Peptides API Intelligence"
+  description="Submit a source correction, propose a peptide record, or discuss a qualified B2B research question with the peptidesapi.co platform team by email."
+  path="/contact/"
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Contact / record review</p>
+      <h1>Bring an identifier and a source.</h1>
+      <p class="lede">For record corrections, propose the entity ID, the field that is wrong and a public source. For commercial inquiries, describe the molecule, specification, quantity range and destination market; we will tell you whether the inquiry can be routed.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="two-col">
+        <div class="prose">
+          <h2>What to send</h2>
+          <ul>
+            <li><strong>Correction:</strong> record ID, field, proposed value and source URL.</li>
+            <li><strong>New record:</strong> entity type, identifier, one-paragraph description and source.</li>
+            <li><strong>B2B inquiry:</strong> molecule or product, specification, quantity range, application, destination and required documents.</li>
+            <li><strong>Partnership:</strong> organisation, role and the public record you want reviewed.</li>
+          </ul>
+          <h2>What not to send</h2>
+          <p>Do not send confidential customer documents, unpublished batch records, credentials or personal data through a public email link. We will ask for a controlled channel if restricted documents are needed.</p>
+          <div class="note">
+            <strong>No automatic supply promise.</strong> A record or inquiry is not a quotation, approval or purchase order. Availability, regulatory scope and product suitability require separate confirmation.
+          </div>
+        </div>
+        <aside>
+          <div class="side-block">
+            <h2>Email</h2>
+            <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+            <p class="small">Replace this address with the production mailbox before launch.</p>
+          </div>
+          <div class="side-block">
+            <h2>Platform</h2>
+            <p class="small">peptidesapi.co<br />Independent peptide intelligence platform<br />Phase 1 foundation</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>

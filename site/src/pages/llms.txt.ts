@@ -1,0 +1,25 @@
+import type { APIRoute } from 'astro';
+import { COLLECTIONS_BY_PORTAL, PORTALS, PORTAL_ORDER, SITE } from '../data/site';
+import { ENTITIES } from '../data/entities';
+
+export const GET: APIRoute = () => {
+  const lines: string[] = [
+    '# peptidesapi.co',
+    '',
+    '> Independent B2B peptide intelligence platform with four connected databases: DATA, RESEARCH, TECH and MARKET.',
+    '',
+    '## Databases',
+    ...PORTAL_ORDER.map((key) => `- ${PORTALS[key].name}: ${SITE.url}/${key}/`),
+    '',
+    '## Collections',
+    ...PORTAL_ORDER.flatMap((key) => COLLECTIONS_BY_PORTAL[key].map((collection) => `- ${PORTALS[key].code} / ${collection}: ${SITE.url}/${key}/${collection}/`)),
+    '',
+    '## Sample records',
+    ...ENTITIES.map((entity) => `- ${entity.id} — ${entity.name}: ${SITE.url}/${entity.portal}/${entity.collection}/${entity.id}/`),
+    '',
+    '## Editorial policy',
+    '- Sample records are demonstration records and must not be treated as verified commercial or regulatory facts.',
+    `- Source policy: ${SITE.url}/sources/`,
+  ];
+  return new Response(lines.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

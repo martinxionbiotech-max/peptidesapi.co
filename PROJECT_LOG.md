@@ -1,0 +1,15 @@
+# Project Log — peptidesapi.co
+
+## 2026-12-15 — Phase 1 foundation
+
+- Initialized the repository from the master development brief; no previous site/database assumed.
+- Created the ten required design, architecture, taxonomy, SEO, security, roadmap and deployment documents.
+- Built the Astro 7 public foundation with 68 HTML pages: root, four portal homepages, 13 collection indexes, 45 record pages, search, about, sources, contact and internal admin.
+- Added 45 sample entities with stable IDs, verification states, source references and cross-database relationships.
+- Added original SVG diagram and illustration assets; no stock photography or fabricated molecular structures.
+- Created PostgreSQL migration `0001_init.sql` (46 tables) and `seed.sql` (45 entities, 103 relationships, core satellite rows).
+- Verified migration and seed against PostgreSQL 16.
+- Built Hono/TypeScript API with scrypt password hashing, opaque session cookies, entity reads, admin PATCH with revision/audit logging, RFQ intake and health check.
+- Verified API health, login/me, entity read, unauthenticated 401 and authenticated PATCH against a local PostgreSQL database.
+- Added `site/scripts/verify.mjs`; current result: 68 pages, 67 indexable, 67 sitemap URLs, 45 search records, 0 errors.
+- No DNS, deployments, credentials or production data were changed.

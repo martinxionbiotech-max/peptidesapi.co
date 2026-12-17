@@ -1,0 +1,147 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { COLLECTIONS, PORTALS, SITE, type CollectionKey, type PortalKey } from '../../../data/site';
+import { ENTITIES, relatedEntities, type Entity } from '../../../data/entities';
+import { fitDescription, fitTitle } from '../../../lib/text';
+
+export function getStaticPaths() {
+  return ENTITIES.map((entity) => ({
+    params: { portal: entity.portal, collection: entity.collection, id: entity.id },
+    props: { entity },
+  }));
+}
+
+interface Props { entity: Entity; }
+const { entity } = Astro.props as Props;
+const portal = PORTALS[entity.portal as PortalKey];
+const collection = COLLECTIONS[entity.collection as CollectionKey];
+const related = relatedEntities(entity);
+const title = fitTitle(`${entity.name} (${entity.id})`, 60);
+const description = fitDescription(entity.summary + ' Sample record with entity IDs, source references, verification state and cross-database links; verify before publication.');
+const path = `/${entity.portal}/${entity.collection}/${entity.id}/`;
+
+const schema = [
+  {
+    '@type': 'DefinedTerm',
+    '@id': `${SITE.url}${path}#term`,
+    name: entity.name,
+    termCode: entity.id,
+    description: entity.summary,
+    inDefinedTermSet: `${SITE.url}/${entity.portal}/${entity.collection}/`,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Platform', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: portal.code, item: `${SITE.url}/${entity.portal}/` },
+      { '@type': 'ListItem', position: 3, name: collection.label, item: `${SITE.url}/${entity.portal}/${entity.collection}/` },
+      { '@type': 'ListItem', position: 4, name: entity.name, item: `${SITE.url}${path}` },
+    ],
+  },
+];
+const badgeClass = entity.verification === 'verified' ? 'badge-verified' : entity.verification === 'partially_verified' ? 'badge-partial' : entity.verification === 'unverified' ? 'badge-unverified' : 'badge-sample';
+const showDiagram = entity.collection === 'processes' ? '/assets/diagrams/manufacturing/spps-overview.svg' : entity.collection === 'products' ? '/assets/diagrams/manufacturing/api-production-overview.svg' : null;
+---
+<Base
+  title={title}
+  description={description}
+  path={path}
+  portal={entity.portal as PortalKey}
+  schema={schema}
+>
+  <section class="page-head">
+    <div class="container">
+      <Breadcrumbs items={[
+        { label: 'Platform', href: '/' },
+        { label: portal.code, href: `/${entity.portal}/` },
+        { label: collection.label, href: `/${entity.portal}/${entity.collection}/` },
+        { label: entity.id },
+      ]} />
+      <div class="record-header">
+        <span class="record-id">{entity.id}</span>
+        <span class:list={['badge', badgeClass]}>{entity.verification.replace('_', ' ')}</span>
+        <span class="mono">updated {entity.updated}</span>
+      </div>
+      <h1>{entity.name}</h1>
+      {entity.kicker && <p class="eyebrow" style="margin-top:.8rem">{entity.kicker}</p>}
+      <p class="lede record-summary">{entity.summary}</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container record-layout">
+      <div>
+        <h2 style="font-size:1.6rem">Key identifiers</h2>
+        <dl class="fact-list">
+          {entity.identifiers.map((item) => (
+            <div class="fact-row"><dt>{item.label}</dt><dd>{item.value}</dd></div>
+          ))}
+        </dl>
+
+        <h2 style="font-size:1.6rem;margin-top:2.4rem">Record fields</h2>
+        <dl class="fact-list">
+          {entity.fields.map((item) => (
+            <div class="fact-row"><dt>{item.label}</dt><dd>{item.value}</dd></div>
+          ))}
+        </dl>
+
+        {showDiagram && (
+          <figure class="diagram-block" style="margin-top:2rem">
+            <img src={showDiagram} width="1000" height="600" alt="Conceptual peptide process diagram." />
+            <figcaption>
+              <span>Conceptual diagram — not a validated manufacturing instruction.</span>
+              <a href={showDiagram}>Open SVG</a>
+            </figcaption>
+          </figure>
+        )}
+
+        <div class="record-nav">
+          <a class="btn btn-outline" href={`/${entity.portal}/${entity.collection}/`}>All {collection.label.toLowerCase()}</a>
+          <a class="btn" href="/contact/">Discuss a record</a>
+        </div>
+      </div>
+
+      <aside>
+        <div class="side-block">
+          <h2>Verification</h2>
+          <p class="small"><span class:list={['badge', badgeClass]}>{entity.verification.replace('_', ' ')}</span></p>
+          <p class="small">A verification state describes the editorial evidence status of this record. It is not a regulatory approval, a GMP certificate or a supplier recommendation.</p>
+        </div>
+
+        <div class="side-block">
+          <h2>Sources</h2>
+          <ul class="source-list">
+            {entity.sources.length === 0 && <li>No source attached.</li>}
+            {entity.sources.map((source) => (
+              <li>
+                {source.url ? <a href={source.url} rel="noopener noreferrer">{source.label} ↗</a> : <strong>{source.label}</strong>}
+                <small>{source.type} · accessed {source.accessed}</small>
+                {source.note && <small>{source.note}</small>}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="side-block">
+          <h2>Related records</h2>
+          <ul class="related-list">
+            {related.length === 0 && <li>No related record in this sample.</li>}
+            {related.map((item) => (
+              <li>
+                {item.href ? <a href={item.href}>{item.label} <span class="mono">↗</span></a> : <span>{item.label}</span>}
+                <small>{item.id} · {item.entity ? `${PORTALS[item.entity.portal].code} / ${item.entity.collection}` : 'record not in index'}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="side-block">
+          <h2>Record boundary</h2>
+          <p class="small">Sample records demonstrate structure, links and review state. They must not be treated as verified commercial, clinical or regulatory facts.</p>
+          <p class="small"><a href="/sources/">Read the source policy →</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>

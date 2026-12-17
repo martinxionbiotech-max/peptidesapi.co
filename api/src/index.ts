@@ -1,0 +1,237 @@
+import 'dotenv/config';
+import { serve } from '@hono/node-server';
+import { Hono } from 'hono';
+import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
+import { cors } from 'hono/cors';
+import { pool, query, withTransaction } from './db.js';
+import { hashPassword, hashToken, newSessionToken, verifyPassword } from './auth.js';
+
+const app = new Hono();
+const PORT = Number(process.env.PORT ?? 8787);
+const COOKIE_NAME = 'peptides_session';
+const SESSION_DAYS = 7;
+const allowedOrigins = (process.env.CORS_ORIGINS ?? '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use('*', cors({
+  origin: (origin) => (allowedOrigins.includes(origin) ? origin : ''),
+  allowHeaders: ['Content-Type'],
+  allowMethods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
+  credentials: true,
+}));
+
+type User = { id: string; email: string; display_name: string | null; roles: string[] };
+
+async function currentUser(c: any): Promise<User | null> {
+  const token = getCookie(c, COOKIE_NAME);
+  if (!token) return null;
+  const rows = await query<User>(
+    `select u.id, u.email, u.display_name,
+            coalesce(array_agg(r.code) filter (where r.code is not null), '{}') as roles
+       from sessions s
+       join users u on u.id = s.user_id
+       left join user_roles ur on ur.user_id = u.id
+       left join roles r on r.id = ur.role_id
+      where s.token_hash = $1 and s.revoked_at is null and s.expires_at > now() and u.is_active
+      group by u.id, u.email, u.display_name`,
+    [hashToken(token)],
+  );
+  return rows[0] ?? null;
+}
+
+async function requireUser(c: any, roles?: string[]): Promise<User | Response> {
+  const user = await currentUser(c);
+  if (!user) return c.json({ error: 'authentication required' }, 401);
+  if (roles && !user.roles.some((role) => roles.includes(role))) {
+    return c.json({ error: 'insufficient permissions' }, 403);
+  }
+  return user;
+}
+
+const allowedFields = ['name', 'summary', 'verification', 'review_state', 'metadata'] as const;
+
+app.get('/api/v1/health', async (c) => {
+  await pool.query('select 1');
+  return c.json({ ok: true, service: 'peptidesapi-api', version: '0.1.0' });
+});
+
+app.post('/api/v1/auth/login', async (c) => {
+  const body = await c.req.json<{ email?: string; password?: string }>().catch(() => ({} as { email?: string; password?: string }));
+  const email = String(body.email ?? '').trim().toLowerCase();
+  const password = String(body.password ?? '');
+  if (!email || !password) return c.json({ error: 'email and password required' }, 400);
+
+  const rows = await query<{ id: string; password_hash: string; is_active: boolean }>(
+    'select id, password_hash, is_active from users where email = $1',
+    [email],
+  );
+  const user = rows[0];
+  if (!user || !user.is_active || !verifyPassword(password, user.password_hash)) {
+    return c.json({ error: 'invalid credentials' }, 401);
+  }
+
+  const token = newSessionToken();
+  const expires = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
+  await query(
+    'insert into sessions (user_id, token_hash, expires_at, ip, user_agent) values ($1,$2,$3,$4,$5)',
+    [user.id, hashToken(token), expires, c.req.header('cf-connecting-ip') ?? null, c.req.header('user-agent') ?? null],
+  );
+  await query('update users set last_login_at = now() where id = $1', [user.id]);
+  await query(
+    'insert into audit_log (actor_user_id, action, target_type, target_id) values ($1,$2,$3,$4)',
+    [user.id, 'auth.login', 'user', user.id],
+  );
+
+  setCookie(c, COOKIE_NAME, token, {
+    httpOnly: true,
+    sameSite: 'Lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    maxAge: SESSION_DAYS * 24 * 60 * 60,
+  });
+  return c.json({ ok: true });
+});
+
+app.post('/api/v1/auth/logout', async (c) => {
+  const token = getCookie(c, COOKIE_NAME);
+  if (token) {
+    await query('update sessions set revoked_at = now() where token_hash = $1', [hashToken(token)]);
+  }
+  deleteCookie(c, COOKIE_NAME, { path: '/' });
+  return c.json({ ok: true });
+});
+
+app.get('/api/v1/auth/me', async (c) => {
+  const user = await requireUser(c);
+  if (user instanceof Response) return user;
+  return c.json({ user });
+});
+
+app.get('/api/v1/entities', async (c) => {
+  const portal = c.req.query('portal');
+  const collection = c.req.query('collection');
+  const q = c.req.query('q')?.trim();
+  const limit = Math.min(Math.max(Number(c.req.query('limit') ?? 50), 1), 100);
+  const conditions: string[] = [];
+  const values: unknown[] = [];
+  if (portal) {
+    values.push(portal);
+    conditions.push(`portal = $${values.length}`);
+  }
+  if (collection) {
+    values.push(collection);
+    conditions.push(`collection = $${values.length}`);
+  }
+  if (q) {
+    values.push(q);
+    conditions.push(`search_vector @@ plainto_tsquery('english', $${values.length})`);
+  }
+  values.push(limit);
+  const rows = await query(
+    `select id, entity_type, portal, collection, name, summary, verification, review_state, updated_at
+       from entities
+      ${conditions.length ? `where ${conditions.join(' and ')}` : ''}
+      order by updated_at desc, id asc
+      limit $${values.length}`,
+    values,
+  );
+  return c.json({ count: rows.length, items: rows });
+});
+
+app.get('/api/v1/entities/:id', async (c) => {
+  const id = c.req.param('id');
+  const rows = await query('select * from entities where id = $1', [id]);
+  if (!rows[0]) return c.json({ error: 'not found' }, 404);
+  const [identifiers, sources, relationships] = await Promise.all([
+    query('select scheme, value, is_primary from entity_identifiers where entity_id = $1 order by scheme', [id]),
+    query(
+      `select s.name, s.url, s.source_type, es.locator, es.note
+         from entity_sources es join evidence_sources s on s.id = es.source_id
+        where es.entity_id = $1 order by s.name`,
+      [id],
+    ),
+    query(
+      `select r.id, r.from_id, r.to_id, r.relation, r.confidence, e.name as target_name, e.portal as target_portal, e.collection as target_collection
+         from entity_relationships r left join entities e on e.id = r.to_id
+        where r.from_id = $1 order by r.relation, r.to_id`,
+      [id],
+    ),
+  ]);
+  return c.json({ entity: rows[0], identifiers, sources, relationships });
+});
+
+app.patch('/api/v1/entities/:id', async (c) => {
+  const user = await requireUser(c, ['editor', 'reviewer', 'admin']);
+  if (user instanceof Response) return user;
+  const id = c.req.param('id');
+  const body = await c.req.json<Record<string, unknown>>().catch(() => ({}));
+  const updates = Object.entries(body).filter(([key]) => (allowedFields as readonly string[]).includes(key));
+  if (!updates.length) return c.json({ error: 'no allowed fields' }, 400);
+
+  const existing = await query<Record<string, unknown>>('select * from entities where id = $1', [id]);
+  if (!existing[0]) return c.json({ error: 'not found' }, 404);
+  const oldValues = Object.fromEntries(updates.map(([key]) => [key, existing[0][key] ?? null]));
+
+  try {
+    const result = await withTransaction(async (client) => {
+      const setClauses: string[] = [];
+      const values: unknown[] = [];
+      for (const [key, value] of updates) {
+        values.push(value);
+        setClauses.push(`${key} = $${values.length}`);
+      }
+      values.push(id);
+      const updated = await client.query(
+        `update entities set ${setClauses.join(', ')}, updated_at = now() where id = $${values.length} returning *`,
+        values,
+      );
+      const revision = await client.query<{ next: number }>(
+        'select coalesce(max(revision_no),0)+1 as next from data_revisions where entity_id = $1',
+        [id],
+      );
+      await client.query(
+        `insert into data_revisions (entity_id, revision_no, changed_by, change_type, field_name, old_value, new_value, note)
+         values ($1,$2,$3,'update',$4,$5,$6,'admin patch')`,
+        [id, revision.rows[0].next, user.id, updates.map(([key]) => key).join(','),
+          JSON.stringify(oldValues), JSON.stringify(body)],
+      );
+      await client.query(
+        'insert into audit_log (actor_user_id, action, target_type, target_id, metadata) values ($1,$2,$3,$4,$5)',
+        [user.id, 'entity.update', 'entity', id, JSON.stringify({ fields: updates.map(([key]) => key) })],
+      );
+      return updated.rows[0];
+    });
+    return c.json({ entity: result });
+  } catch (error) {
+    return c.json({ error: 'update failed' }, 500);
+  }
+});
+
+app.post('/api/v1/rfqs', async (c) => {
+  const body = await c.req.json<Record<string, any>>().catch(() => ({} as Record<string, any>));
+  const email = String(body.contact_email ?? '').trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return c.json({ error: 'valid contact_email required' }, 400);
+  if (!body.molecule && !body.product && !body.item_description) return c.json({ error: 'item required' }, 400);
+  if (body.website) return c.json({ ok: true }, 202); // honeypot: do not store
+
+  const rows = await query<{ id: string; reference: string }>(
+    `insert into rfqs (reference, molecule_id, product_id, required_specification, quantity_range, intended_application, destination_market, required_documents, target_delivery, company_name, contact_name, contact_email)
+     values ('RFQ-' || to_char(now(),'YYYYMMDD') || '-' || substr(md5(random()::text),1,6), $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+     returning id, reference`,
+    [body.molecule ?? null, body.product ?? null, body.required_specification ?? null, body.quantity_range ?? null,
+      body.intended_application ?? null, body.destination_market ?? null, body.required_documents ?? null,
+      body.target_delivery ?? null, body.company_name ?? null, body.contact_name ?? null, email],
+  );
+  await query('insert into audit_log (action, target_type, target_id) values ($1,$2,$3)', ['rfq.create', 'rfq', rows[0].id]);
+  return c.json({ ok: true, reference: rows[0].reference, status: 'new' }, 201);
+});
+
+app.onError((error, c) => {
+  console.error(error);
+  return c.json({ error: 'internal error' }, 500);
+});
+
+serve({ fetch: app.fetch, port: PORT });
+console.log(`peptidesapi-api listening on :${PORT}`);

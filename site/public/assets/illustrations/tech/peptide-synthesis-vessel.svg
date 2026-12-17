@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Peptide synthesis vessel illustration</title>
+  <desc id="desc">A schematic industrial reactor vessel with a jacketed body, stirrer, feed lines and process labels. Generic equipment, not a vendor model.</desc>
+  <rect width="900" height="600" fill="#f7f8f4"/>
+  <g stroke="#e1d9ce" stroke-width="1">
+    <path d="M0 120H900M0 240H900M0 360H900M0 480H900M180 0V600M360 0V600M540 0V600M720 0V600"/>
+  </g>
+  <text x="52" y="58" font-family="IBM Plex Mono, Consolas, monospace" font-size="16" letter-spacing="2" fill="#9b5b22">TECH / EQUIPMENT SCHEMATIC</text>
+  <text x="52" y="96" font-family="Georgia, serif" font-size="36" fill="#101c29">The vessel is one control point.</text>
+
+  <g fill="none" stroke="#101c29" stroke-width="2">
+    <path d="M330 170H570V380C570 445 520 480 450 480C380 480 330 445 330 380Z"/>
+    <path d="M300 200H330M570 200H600"/>
+    <path d="M300 200V420H330M600 200V420H570"/>
+    <path d="M450 130V420"/>
+    <path d="M410 420H490"/>
+    <path d="M450 130H520"/>
+    <path d="M520 130V180"/>
+  </g>
+  <g fill="#9b5b22">
+    <rect x="440" y="112" width="20" height="18"/>
+    <circle cx="450" cy="128" r="4"/>
+    <path d="M410 430H490V438H410Z"/>
+  </g>
+  <g stroke="#9b5b22" stroke-width="1.6" fill="none">
+    <path d="M600 200H660M600 420H660"/>
+    <path d="M660 200V420"/>
+    <path d="M520 130H650"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="17" fill="#485762">
+    <text x="684" y="210">Jacket / thermal control</text>
+    <text x="684" y="430">Bottom outlet / transfer</text>
+    <text x="550" y="110">Feed line</text>
+    <text x="330" y="146">Agitator</text>
+    <text x="330" y="520">Reaction vessel — generic schematic</text>
+  </g>
+  <g font-family="IBM Plex Mono, Consolas, monospace" font-size="14" fill="#71808a">
+    <text x="52" y="556">MIXING / TEMPERATURE / ADDITION RATE / CLEANABILITY</text>
+    <text x="52" y="578">Not a vendor model or a validated equipment specification.</text>
+  </g>
+</svg>

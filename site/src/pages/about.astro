@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base
+  title="About the platform — Peptides API Intelligence"
+  description="Why peptidesapi.co links molecules, research, manufacturing technology and supplier records through one evidence-aware entity model and clear limits."
+  path="/about/"
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">About / platform design</p>
+      <h1>A reference layer, not a supplier catalogue.</h1>
+      <p class="lede">peptidesapi.co is an independent B2B intelligence platform for the peptide industry. It organizes information into four connected databases and keeps identity, specification, evidence and commercial claims separate.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="two-col">
+        <div class="prose">
+          <h2>Why four databases?</h2>
+          <p>Peptide work asks four different questions: what the molecule is, what the scientific record says, how it is manufactured and who can provide it. Most industry websites collapse these into a product page. That makes the product easy to market and hard to verify.</p>
+          <p>We use one molecule record and four views. DATA holds identity and API products. RESEARCH holds targets, trials, publications and patents. TECH holds processes, materials, equipment and analytical methods. MARKET holds companies, sites and procurement signals.</p>
+          <h2 id="boundaries">What the platform will not do</h2>
+          <ul>
+            <li>It will not present a catalogue value as a batch COA result.</li>
+            <li>It will not describe a DMF filing as an approval or a GMP certificate as applying to every product from a site.</li>
+            <li>It will not treat a clinical trial registration as proof of efficacy or regulatory approval.</li>
+            <li>It will not publish an inferred opportunity as a purchase order.</li>
+            <li>It will not invent CAS numbers, sequences, molecular structures, certificates or supplier capabilities.</li>
+          </ul>
+        </div>
+        <aside>
+          <div class="side-block">
+            <h2>Phase 1 status</h2>
+            <p class="small">This build establishes the public information architecture, the shared entity model, sample records and the database schema. Sample records are explicitly marked.</p>
+          </div>
+          <div class="side-block">
+            <h2>Editorial workflow</h2>
+            <p class="small">Draft → AI processed → pending review → verified → published. High-risk fields require human approval before publication.</p>
+          </div>
+          <div class="side-block">
+            <h2>Contact</h2>
+            <p class="small"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>

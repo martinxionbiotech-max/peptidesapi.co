@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+  <title id="title">Conceptual preparative reverse-phase HPLC purification workflow</title>
+  <desc id="desc">A conceptual peptide purification workflow: crude peptide, sample preparation, chromatographic separation, fraction collection, analytical evaluation, pooling, concentration and final characterization.</desc>
+  <rect width="1000" height="600" fill="#f7f8f4"/>
+  <text x="52" y="55" font-family="IBM Plex Mono, Consolas, monospace" font-size="17" letter-spacing="2" fill="#9b5b22">TECH / PURIFICATION</text>
+  <text x="52" y="84" font-family="Georgia, serif" font-size="30" fill="#101c29">Preparative reverse-phase HPLC — workflow</text>
+
+  <g font-family="Inter, Arial, sans-serif" font-size="20" fill="#101c29">
+    <g fill="#f7f8f4" stroke="#9b5b22" stroke-width="1.5">
+      <rect x="52" y="150" width="180" height="90"/>
+      <rect x="292" y="150" width="180" height="90"/>
+      <rect x="532" y="150" width="180" height="90"/>
+      <rect x="772" y="150" width="176" height="90"/>
+      <rect x="772" y="330" width="176" height="90"/>
+      <rect x="532" y="330" width="180" height="90"/>
+      <rect x="292" y="330" width="180" height="90"/>
+      <rect x="52" y="330" width="180" height="90"/>
+    </g>
+    <text x="142" y="190" text-anchor="middle">Crude</text>
+    <text x="142" y="216" text-anchor="middle">peptide</text>
+    <text x="382" y="190" text-anchor="middle">Sample</text>
+    <text x="382" y="216" text-anchor="middle">preparation</text>
+    <text x="622" y="190" text-anchor="middle">Chromatographic</text>
+    <text x="622" y="216" text-anchor="middle">separation</text>
+    <text x="860" y="190" text-anchor="middle">Fraction</text>
+    <text x="860" y="216" text-anchor="middle">collection</text>
+    <text x="860" y="370" text-anchor="middle">Analytical</text>
+    <text x="860" y="396" text-anchor="middle">evaluation</text>
+    <text x="622" y="370" text-anchor="middle">Pooling</text>
+    <text x="622" y="396" text-anchor="middle">decision</text>
+    <text x="382" y="370" text-anchor="middle">Concentration</text>
+    <text x="382" y="396" text-anchor="middle">&amp; isolation</text>
+    <text x="142" y="370" text-anchor="middle">Final</text>
+    <text x="142" y="396" text-anchor="middle">characterisation</text>
+  </g>
+  <g stroke="#9b5b22" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M232 195H280"/>
+    <path d="M472 195H520"/>
+    <path d="M712 195H760"/>
+    <path d="M860 240V318"/>
+    <path d="M772 375H724"/>
+    <path d="M532 375H484"/>
+    <path d="M292 375H244"/>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#9b5b22"/>
+    </marker>
+  </defs>
+  <text x="52" y="494" font-family="Inter, Arial, sans-serif" font-size="17" fill="#485762">Fractions are pooled against analytical criteria; the diagram does not specify column chemistry, gradient, load or acceptance limits.</text>
+  <text x="52" y="548" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" fill="#71808a">ANALYTICAL CONTROL / IN-PROCESS</text>
+</svg>

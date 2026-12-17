@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Research target landscape illustration</title>
+  <desc id="desc">An editorial network diagram connecting a molecule to a target, clinical trials, publications and patents. Conceptual, not a pathway map.</desc>
+  <rect width="900" height="600" fill="#f2f6f3"/>
+  <g stroke="#d4dfda" stroke-width="1">
+    <path d="M0 150H900M0 300H900M0 450H900M225 0V600M450 0V600M675 0V600"/>
+  </g>
+  <text x="52" y="58" font-family="IBM Plex Mono, Consolas, monospace" font-size="16" letter-spacing="2" fill="#0f6b64">RESEARCH / EVIDENCE MAP</text>
+  <text x="52" y="96" font-family="Georgia, serif" font-size="36" fill="#101c29">From molecule to evidence.</text>
+
+  <g stroke="#0f6b64" stroke-width="1.6" fill="none">
+    <path d="M450 330L210 180M450 330L330 460M450 330L610 190M450 330L710 430M450 330L250 300"/>
+  </g>
+  <g fill="#0f6b64" stroke="#f2f6f3" stroke-width="5">
+    <circle cx="450" cy="330" r="10"/>
+  </g>
+  <g fill="#f2f6f3" stroke="#0f6b64" stroke-width="1.5">
+    <circle cx="210" cy="180" r="48"/><circle cx="330" cy="460" r="48"/><circle cx="610" cy="190" r="48"/><circle cx="710" cy="430" r="48"/><circle cx="250" cy="300" r="38"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#101c29" text-anchor="middle">
+    <text x="450" y="336" dy="36" font-family="IBM Plex Mono, Consolas, monospace" font-size="13" fill="#0f6b64">MOLECULE</text>
+    <text x="210" y="184">TARGET</text><text x="330" y="464">TRIAL</text><text x="610" y="194">PUBLICATION</text><text x="710" y="434">PATENT</text><text x="250" y="304">MECHANISM</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="15" fill="#485762">
+    <text x="52" y="548">Evidence links are directional and source-dependent; a trial record is not proof of efficacy, and a patent is not a legal-status conclusion.</text>
+  </g>
+</svg>

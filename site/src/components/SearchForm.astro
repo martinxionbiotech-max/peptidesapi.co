@@ -1,0 +1,30 @@
+---
+import { COLLECTIONS, PORTALS, PORTAL_ORDER, type PortalKey } from '../data/site';
+
+interface Props {
+  action?: string;
+  query?: string;
+  portal?: PortalKey | 'all';
+  dark?: boolean;
+}
+const { action = '/search/', query = '', portal = 'all', dark = false } = Astro.props;
+---
+<form class:list={[dark ? 'search-form' : 'search-page-form']} action={action} method="get" role="search">
+  <label class="sr-only" for="site-search">Search peptide records</label>
+  <input
+    id="site-search"
+    name="q"
+    type="search"
+    value={query}
+    placeholder="Search molecules, CAS, targets, processes, companies…"
+    autocomplete="off"
+  />
+  <label class="sr-only" for="site-portal">Database</label>
+  <select id="site-portal" name="portal">
+    <option value="all" selected={portal === 'all'}>All databases</option>
+    {PORTAL_ORDER.map((key) => (
+      <option value={key} selected={portal === key}>{PORTALS[key].code} — {PORTALS[key].name}</option>
+    ))}
+  </select>
+  <button type="submit">Search</button>
+</form>

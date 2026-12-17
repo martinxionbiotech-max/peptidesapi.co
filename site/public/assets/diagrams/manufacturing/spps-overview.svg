@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+  <title id="title">Conceptual SPPS workflow</title>
+  <desc id="desc">A conceptual solid-phase peptide synthesis workflow: resin loading, Fmoc deprotection, amino acid coupling, washing, repeated elongation, cleavage, crude peptide and purification.</desc>
+  <rect width="1000" height="600" fill="#f7f8f4"/>
+  <g stroke="#d6ddd9" stroke-width="1">
+    <path d="M52 92H948M52 512H948"/>
+    <path d="M52 92V512M948 92V512"/>
+  </g>
+  <text x="52" y="58" font-family="IBM Plex Mono, Consolas, monospace" font-size="17" letter-spacing="2" fill="#9b5b22">TECH / CONCEPTUAL WORKFLOW</text>
+  <text x="52" y="86" font-family="Georgia, serif" font-size="30" fill="#101c29">Solid-phase peptide synthesis (SPPS)</text>
+  <text x="948" y="58" text-anchor="end" font-family="IBM Plex Mono, Consolas, monospace" font-size="15" fill="#71808a">PROC-000001 / schematic</text>
+
+  <g fill="#f7f8f4" stroke="#9b5b22" stroke-width="1.5">
+    <rect x="82" y="150" width="180" height="102"/>
+    <rect x="322" y="150" width="180" height="102"/>
+    <rect x="562" y="150" width="180" height="102"/>
+    <rect x="802" y="150" width="108" height="102"/>
+    <rect x="82" y="330" width="180" height="102"/>
+    <rect x="322" y="330" width="180" height="102"/>
+    <rect x="562" y="330" width="180" height="102"/>
+    <rect x="802" y="330" width="108" height="102"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="20" fill="#101c29">
+    <text x="172" y="196" text-anchor="middle">Resin selection</text>
+    <text x="172" y="222" text-anchor="middle">&amp; loading</text>
+    <text x="412" y="196" text-anchor="middle">Fmoc</text>
+    <text x="412" y="222" text-anchor="middle">deprotection</text>
+    <text x="652" y="196" text-anchor="middle">Amino acid</text>
+    <text x="652" y="222" text-anchor="middle">coupling</text>
+    <text x="856" y="196" text-anchor="middle">Washing</text>
+    <text x="172" y="376" text-anchor="middle">Repeated</text>
+    <text x="172" y="402" text-anchor="middle">chain elongation</text>
+    <text x="412" y="376" text-anchor="middle">Cleavage &amp;</text>
+    <text x="412" y="402" text-anchor="middle">deprotection</text>
+    <text x="652" y="376" text-anchor="middle">Crude</text>
+    <text x="652" y="402" text-anchor="middle">peptide</text>
+    <text x="856" y="376" text-anchor="middle">Purification</text>
+  </g>
+  <g stroke="#9b5b22" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M262 201H310"/>
+    <path d="M502 201H550"/>
+    <path d="M742 201H790"/>
+    <path d="M856 252V318"/>
+    <path d="M802 381H754"/>
+    <path d="M562 381H514"/>
+    <path d="M322 381H274"/>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#9b5b22"/>
+    </marker>
+  </defs>
+  <text x="82" y="486" font-family="Inter, Arial, sans-serif" font-size="17" fill="#485762">Conceptual sequence only. Actual reagents, coupling conditions, APIs and acceptance criteria require sequence-specific development.</text>
+  <text x="82" y="548" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" fill="#71808a">STEP / 01 → 08</text>
+</svg>
