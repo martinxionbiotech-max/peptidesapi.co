@@ -2,11 +2,11 @@
 
 ## Scope
 
-This round added 34 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
+This round added 43 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
 
 ## New molecule records
 
-Added 34 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
+Added 43 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
 
 - `MOL-000007` Octreotide — CAS 83150-76-9 — PubChem CID 448601
 - `MOL-000008` Goserelin — CAS 65807-02-5 — CID 5311128
@@ -46,9 +46,19 @@ They are marked `partially_verified`: identity identifiers are supported by the 
 - `MOL-000039` Ipamorelin — CAS 170851-70-4 — CID 9831659
 - `MOL-000040` GHRP-2 — CAS 158861-67-7 — CID 6918245
 
+- `MOL-000041` Pramlintide — CAS 151126-32-8 — CID 70691388
+- `MOL-000042` Teduglutide — CAS 197922-42-2 — CID 16139605
+- `MOL-000043` Setmelanotide — CAS 920014-72-8 — CID 11993702
+- `MOL-000044` Enfuvirtide — CAS 159519-65-0 — CID 16130199
+- `MOL-000045` Ziconotide — CAS 107452-89-1 — CID 16135415
+- `MOL-000046` Tetracosactide — CAS 16960-16-0 — CID 16129617
+- `MOL-000047` Corticorelin — CAS 9015-71-8 — CID 16186200
+- `MOL-000048` Afamelanotide — CAS 75921-69-6 — CID 16197727
+- `MOL-000049` CJC-1295 — CAS 446262-90-4 — CID 91971820
+
 ## Target records
 
-Added 12 targets with UniProt links: GNRHR, SSTR2, AVPR2, CALCR, GCGR, GIPR, F2, BDKRB2, AGTR1, GHRHR, GHSR and MC4R. They connect the new molecules to receptor/protease context; all are `partially_verified` identity records, not clinical claims.
+Added 12 targets with UniProt links: GNRHR, SSTR2, AVPR2, CALCR, GCGR, GIPR, F2, BDKRB2, AGTR1, GHRHR, GHSR, MC4R, GLP2R, MC1R, CACNA1B, CRHR1 and MC2R. They connect the new molecules to receptor/protease context; all are `partially_verified` identity records, not clinical claims.
 
 ## New Chinese-source article
 
