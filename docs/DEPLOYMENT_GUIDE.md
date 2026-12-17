@@ -28,14 +28,16 @@ The static build is `site/dist`. Local preview uses path routes (`/data/`, `/res
 
 ### Cloudflare Pages
 
-- Root directory: `site`
+- Preferred Root directory: `site` — keeps `site/functions/_middleware.js` next to the Pages project.
 - Build command: `npm run build`
 - Output directory: `dist`
 - Node version: 22.23.4 (`.nvmrc`, `.node-version` and `engines.node` in `site/package.json`)
 - Add `peptidesapi.co`, `www.peptidesapi.co` and the four subdomains as custom domains on the same Pages project. The Pages Function rewrites subdomain requests; do not create four separate Pages projects unless the architecture changes.
 - Verify `www` redirects to the bare domain (middleware handles this).
 
-**Build fails with `/opt/buildhome/repo/package.json` ENOENT:** the Cloudflare project is building from the repository root instead of `site/`. Set Root directory to `site` (not `/site` and not blank), keep Build command `npm run build`, and keep Output directory `dist`. The repo root intentionally has no `package.json`; adding one would hide the misconfiguration and would also prevent `site/functions/_middleware.js` from being picked up.
+**Build fails with `/opt/buildhome/repo/package.json` ENOENT:** the Cloudflare project is building from the repository root instead of `site/`. Set Root directory to `site` (not `/site` and not blank), keep Build command `npm run build`, and keep Output directory `dist`.
+
+If the platform project is fixed to the repository root and the Root directory field cannot be changed, the repository now has a fallback: root `package.json` runs `site` install/build and copies `site/dist` to root `dist`; root `functions/_middleware.js` mirrors `site/functions/_middleware.js`. Both build modes must keep the two middleware files in sync. Do not create a root `package.json` that only runs `astro build` without the copy step — Cloudflare would look for a root `dist` that does not exist.
 
 ## 3. Database
 

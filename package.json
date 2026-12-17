@@ -1,0 +1,12 @@
+{
+  "name": "peptidesapi-deploy-root",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cloudflare build wrapper: the Astro app lives in site/.",
+  "scripts": {
+    "build": "npm --prefix site ci --registry=https://registry.npmjs.org/ && npm --prefix site run build && rm -rf dist && cp -a site/dist dist"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}
