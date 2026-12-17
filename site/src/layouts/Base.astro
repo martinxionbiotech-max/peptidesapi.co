@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { COLLECTIONS, PORTALS, PORTAL_ORDER, SITE, type PortalKey } from '../data/site';
+import { COLLECTIONS, CONTACT_EMAILS, PORTALS, PORTAL_ORDER, SITE, type PortalKey } from '../data/site';
 import { ENTITIES } from '../data/entities';
 
 interface Props {
@@ -57,6 +57,12 @@ const graph = [
     url: SITE.url,
     description: SITE.description,
     email: SITE.email,
+    contactPoint: CONTACT_EMAILS.map((contact) => ({
+      '@type': 'ContactPoint',
+      contactType: contact.contactType,
+      email: contact.address,
+      availableLanguage: ['en', 'zh'],
+    })),
     sameAs: ['https://chinapeptidesapi.com/', SITE.verificationUrl],
     foundingDate: String(SITE.founded),
     identifier: {
@@ -212,6 +218,12 @@ const portalData = portal ? PORTALS[portal] : null;
             <a href="/corrections/">Corrections</a>
             <a href="/rfq/">RFQ</a>
             <a href="/contact/">Contact</a>
+          </div>
+          <div>
+            <h2>Contact</h2>
+            {CONTACT_EMAILS.map((contact) => (
+              <p class="small"><a href={`mailto:${contact.address}`}>{contact.address}</a><br /><span>{contact.role}</span></p>
+            ))}
           </div>
           <div>
             <h2>Data policy</h2>

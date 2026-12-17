@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../data/site';
+import { CONTACT_EMAILS, SITE } from '../data/site';
 ---
 <Base
   title="Contact — Peptides API Intelligence"
@@ -39,9 +39,11 @@ import { SITE } from '../data/site';
         </div>
         <aside>
           <div class="side-block">
-            <h2>Email</h2>
-            <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-            <p class="small">Use the <a href="/rfq/">structured RFQ form</a> for a reviewable inquiry.</p>
+            <h2>Contact roles</h2>
+            {CONTACT_EMAILS.map((contact) => (
+              <p class="small"><strong>{contact.role}</strong><br /><a href={`mailto:${contact.address}`}>{contact.address}</a><br />{contact.scope}</p>
+            ))}
+            <p class="small">Use the <a href="/rfq/">structured RFQ form</a> for a reviewable sales inquiry.</p>
           </div>
           <div class="side-block">
             <h2>Platform</h2>

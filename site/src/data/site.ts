@@ -4,7 +4,7 @@ export const SITE = {
   description:
     'A B2B intelligence platform for peptide molecules, research, manufacturing technology and the global supplier ecosystem, operated by Sichuan Jisheng Biopharmaceutical Co., Ltd.',
   url: 'https://peptidesapi.co',
-  email: 'hello@peptidesapi.co',
+  email: 'info@peptidesapi.co',
   legalName: 'Sichuan Jisheng Biopharmaceutical Co., Ltd.',
   legalNameZh: '四川吉晟生物医药有限公司',
   uscc: '91511100337840136D',
@@ -14,6 +14,27 @@ export const SITE = {
   verificationUrl: 'https://chinapeptidesapi.com/company-verification/',
   updated: '2026-12-15',
 };
+
+export const CONTACT_EMAILS = [
+  {
+    address: 'info@peptidesapi.co',
+    role: 'General information',
+    scope: 'Editorial questions, sources, record corrections, partnerships and general enquiries.',
+    contactType: 'general information',
+  },
+  {
+    address: 'sales@peptidesapi.co',
+    role: 'Commercial & RFQ',
+    scope: 'Quotations, product specifications, quantity ranges and destination-market routing.',
+    contactType: 'sales',
+  },
+  {
+    address: 'admin@peptidesapi.co',
+    role: 'Administration, privacy & legal',
+    scope: 'Privacy requests, legal notices, accessibility reports and platform administration.',
+    contactType: 'administrative',
+  },
+];
 
 export type PortalKey = 'data' | 'research' | 'tech' | 'market';
 
