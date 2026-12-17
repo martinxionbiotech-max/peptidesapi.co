@@ -230,6 +230,30 @@ app.get('/api/v1/sources', async (c) => {
   return c.json({ count: rows.length, items: rows });
 });
 
+app.post('/api/v1/sources', async (c) => {
+  const user = await requireUser(c, ['editor', 'reviewer', 'admin']);
+  if (user instanceof Response) return user;
+  const body = await c.req.json<Record<string, any>>().catch(() => ({} as Record<string, any>));
+  const name = String(body.name ?? '').trim();
+  const sourceType = String(body.source_type ?? '').trim();
+  const allowed = ['official_regulator','official_company','scientific_publication','patent_database','clinical_trial_registry','manufacturer_document','independent_industry','secondary_reference','internal_editorial'];
+  if (!name) return c.json({ error: 'name required' }, 400);
+  if (!allowed.includes(sourceType)) return c.json({ error: 'invalid source_type' }, 400);
+  const sourceKey = String(body.source_key ?? '').trim() || `SRC-${Date.now().toString(36).toUpperCase()}`;
+  try {
+    const rows = await query(
+      `insert into evidence_sources (source_key, name, url, source_type, publication_date, notes)
+       values ($1,$2,$3,$4,$5,$6) returning id, source_key`,
+      [sourceKey, name, body.url ?? null, sourceType, body.publication_date ?? null, body.notes ?? null],
+    );
+    await query('insert into audit_log (actor_user_id, action, target_type, target_id) values ($1,$2,$3,$4)', [user.id, 'source.create', 'source', sourceKey]);
+    return c.json({ ok: true, source: rows[0] }, 201);
+  } catch (error: any) {
+    if (error?.code === '23505') return c.json({ error: 'source_key already exists' }, 409);
+    return c.json({ error: 'source create failed' }, 500);
+  }
+});
+
 app.get('/api/v1/entities/:id/sources', async (c) => {
   const rows = await query(
     `select s.id, s.source_key, s.name, s.url, s.source_type, es.locator, es.note
