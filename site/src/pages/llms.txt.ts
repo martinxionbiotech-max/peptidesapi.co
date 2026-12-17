@@ -16,7 +16,7 @@ export const GET: APIRoute = () => {
     ...PORTAL_ORDER.flatMap((key) => COLLECTIONS_BY_PORTAL[key].map((collection) => `- ${PORTALS[key].code} / ${collection}: ${SITE.url}/${key}/${collection}/`)),
     '',
     '## Site pages',
-    ...['/', '/about/', '/sources/', '/contact/', '/search/', '/rfq/', '/knowledge/', '/privacy/', '/terms/', '/cookies/', '/accessibility/', '/disclaimer/', '/compliance/', '/declarations/'].map((path) => `- ${SITE.url}${path}`),
+    ...['/', '/about/', '/sources/', '/contact/', '/search/', '/rfq/', '/knowledge/', '/methodology/', '/company-verification/', '/corrections/', '/privacy/', '/terms/', '/cookies/', '/accessibility/', '/disclaimer/', '/compliance/', '/declarations/'].map((path) => `- ${SITE.url}${path}`),
     '',
     '## Knowledge notes',
     ...ARTICLES.map((article) => `- ${article.title}: ${SITE.url}/knowledge/${article.slug}/`),

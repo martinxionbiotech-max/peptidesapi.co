@@ -19,7 +19,7 @@ const featured = collections.flatMap((collection) => entitiesForCollection(colle
 const primary = entitiesForCollection(collections[0]).slice(0, 3);
 const portalArticles = articlesForPortal(key);
 
-const description = fitDescription(`${portal.metaDescription} Sample records illustrate the Phase 1 data model.`);
+const description = fitDescription(`${portal.metaDescription} Sample records illustrate the shared data model.`);
 const schema = [
   {
     '@type': 'CollectionPage',
@@ -94,7 +94,7 @@ const schema = [
           <p class="eyebrow">{portal.code} / selected records</p>
           <h2>Start with the strongest records.</h2>
         </div>
-        <p>All records are sample entries for the Phase 1 foundation. Each one carries an ID, a verification state and source links.</p>
+        <p>All records shown here are sample entries that demonstrate the shared data model. Each one carries an ID, a verification state and source links.</p>
       </div>
       <div class="record-grid">
         {primary.map((entity) => <RecordCard entity={entity} />)}
@@ -121,7 +121,7 @@ const schema = [
           </ul>
         </div>
         <div class="note">
-          <strong>Phase 1 sample data.</strong> Records in this build demonstrate the entity model and editorial workflow. Fields that are not supported by a named source are shown as gaps or sample statements, never as verified facts.
+          <strong>Sample data.</strong> Records in this build demonstrate the entity model and editorial workflow. Fields that are not supported by a named source are shown as gaps or sample statements, never as verified facts.
           <br /><a href="/sources/">Read the source policy →</a>
         </div>
       </div>

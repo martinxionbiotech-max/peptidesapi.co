@@ -1,0 +1,27 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+---
+<LegalPage
+  title="Corrections policy"
+  description="How peptidesapi.co records corrections, clarifications, updates and withdrawals, and how to submit a source-backed correction or clarification request."
+  path="/corrections/"
+  intro="A reference platform is only trustworthy if it can show how it handles being wrong. This page records the correction route and the types of change we distinguish."
+>
+  <h2>1. What to send</h2>
+  <p>Send the record ID, the field that is wrong, the proposed value and a public source to <a href="mailto:hello@peptidesapi.co">hello@peptidesapi.co</a>. If the issue is a broken source link, send the record ID and the URL; if the issue is a missing boundary, explain what a reader could wrongly infer. Do not send confidential batch records or personal data through a public email link.</p>
+
+  <h2>2. What counts as a correction</h2>
+  <ul>
+    <li><strong>Correction:</strong> a factual field is wrong or materially incomplete.</li>
+    <li><strong>Clarification:</strong> the fact is defensible but the wording invites a wrong inference.</li>
+    <li><strong>Update:</strong> a status, source, date or classification has changed.</li>
+    <li><strong>Withdrawal:</strong> a record should no longer be public, for example because its source cannot be verified or the entity is not a valid record.</li>
+  </ul>
+
+  <h2>3. How we handle it</h2>
+  <p>We check the source and the record history, then either correct the field, narrow the claim, mark the record for review or withdraw it. The editorial workflow records a revision and an audit entry where the change is made through the administration system. We do not silently overwrite a previously published value.</p>
+  <p>This page does not promise a fixed response time. It does promise that a source-backed report will be reviewed and that the outcome will be recorded in the revision history.</p>
+
+  <h2>4. No correction log is published yet</h2>
+  <p>The platform is still in its sample-data phase. No public correction log is asserted on this page until the first production records are reviewed. The sample records are marked <code>sample</code> and must not be treated as verified facts.</p>
+</LegalPage>

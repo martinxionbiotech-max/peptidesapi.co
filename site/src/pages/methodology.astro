@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Methodology — how peptide records are built"
+  description="How peptidesapi.co separates identity, specification, batch evidence and commercial claims, and how readers can check, use or challenge a record."
+  path="/methodology/"
+  schema={[
+    {
+      '@type': 'TechArticle',
+      headline: 'Methodology — how peptide records are built',
+      description: 'The evidence model behind peptidesapi.co records, source hierarchy, verification states and correction process.',
+      inLanguage: 'en',
+      author: { '@type': 'Organization', name: 'Peptides API Intelligence' },
+    },
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">E-E-A-T / methodology</p>
+      <h1>How a record earns its boundary.</h1>
+      <p class="lede">The platform is built around distinctions that are easy to blur: a requirement is not a result, a company is not a site, a filing is not an approval and a trial registration is not proof of efficacy.</p>
+      <p class="mono">Last reviewed: 2026-12-17 · Maintained by Peptides API Intelligence</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container" style="max-width:860px">
+      <div class="prose">
+        <h2>1. What the database is for</h2>
+        <p>The platform is a reference layer for B2B peptide work. It connects a molecule to its API product records, quality metadata, research targets, publications, trials, manufacturing technology and market records. It does not replace a supplier's technical file, a batch certificate of analysis, a regulatory register or a qualified person's release decision.</p>
+        <p>Each public record carries an ID, a verification state and at least one source entry. A source entry tells the reader where a field came from or where an unmet claim should be checked. A source link does not convert an unverified record into a verified fact; it makes the gap visible.</p>
+
+        <h2>2. Three kinds of numbers</h2>
+        <table>
+          <caption>What a number can mean</caption>
+          <thead><tr><th>Kind</th><th>What it is</th><th>What it cannot establish</th></tr></thead>
+          <tbody>
+            <tr><td>Standard or guidance limit</td><td>A public requirement or reference value from a regulator, pharmacopoeia or guidance document.</td><td>That a particular product or lot meets it.</td></tr>
+            <tr><td>Manufacturer specification</td><td>A target profile, acceptance criterion or testing plan for a defined product.</td><td>That a lot was tested, passed or released.</td></tr>
+            <tr><td>Batch COA result</td><td>A measured value for one lot, with a method, sample and date.</td><td>That a future lot, another site or another product will meet the same result.</td></tr>
+          </tbody>
+        </table>
+        <p>The same three-way separation is used for regulatory records, trial records, patents and procurement signals. A guidance document is not an approval; a trial registration is not an efficacy finding; a patent publication is not a legal-status opinion; an inferred opportunity is not a purchase order.</p>
+
+        <h2>3. Source hierarchy</h2>
+        <ol>
+          <li>Official regulatory authority, government register or court/patent office record.</li>
+          <li>Official company documentation, manufacturer technical document or controlled certificate.</li>
+          <li>Peer-reviewed publication, clinical-trial registry or patent database.</li>
+          <li>Recognised scientific database such as PubChem, ChEMBL, UniProt or DrugBank.</li>
+          <li>Independent industry source, then secondary reference.</li>
+        </ol>
+        <p>A lower-tier source can help locate a fact, but it does not override a higher-tier source. When sources conflict, the record should show both readings or state that the field is unresolved; the platform does not silently choose the more convenient number.</p>
+
+        <h2>4. Verification states</h2>
+        <ul>
+          <li><strong>Verified</strong> — the core fields were checked against the named source and reviewed. A verified label is never used for an untested batch or an implied approval.</li>
+          <li><strong>Partially verified</strong> — some fields are supported and others remain gaps. The record should show which is which.</li>
+          <li><strong>Unverified</strong> — held for review and not presented as a public fact.</li>
+          <li><strong>Sample</strong> — a demonstration record that tests the data model. It must not be used as a commercial, scientific or regulatory statement.</li>
+        </ul>
+        <p>Current sample labels are intentional. Before production publication, records must be replaced or excluded from the indexable set. The presence of a CAS number, a sequence or a source link does not by itself make a sample record verified.</p>
+
+        <h2>5. How to check a record</h2>
+        <ol>
+          <li>Read the record ID, collection, verification state and date.</li>
+          <li>Open the source link and confirm that the page title and content actually support the field.</li>
+          <li>Look for a record-specific identifier (CID, ChEMBL, PMID, NCT, UniProt, permit or licence reference). A generic home-page link is weaker than a record-level link.</li>
+          <li>Compare the record with the controlled document or official register before using it in a quality, regulatory or commercial decision.</li>
+          <li>If the record is wrong, send the ID, field and source to <a href="mailto:hello@peptidesapi.co">hello@peptidesapi.co</a>. Corrections are recorded as revisions rather than silent edits.</li>
+        </ol>
+
+        <h2>6. What the platform does not claim</h2>
+        <p>It does not claim that a product is approved, that a site is GMP-certified, that a supplier is qualified, that a trial succeeded, that a patent is enforceable or that a sample batch meets a specification. It does not provide medical, legal, customs, pharmacovigilance or quality-release advice. Those conclusions belong to the responsible regulator, clinician, quality function or legal adviser with the full documentation.</p>
+        <p>Because the operator is a peptide manufacturer, readers should consider the operator relationship when weighing commercial information. The operator is disclosed on every legal page, in the footer and in the Organization schema; the platform does not present itself as an independent ranking or a certification body.</p>
+
+        <h2>7. Review cadence and corrections</h2>
+        <p>Records are reviewed when a source changes, when a reader reports a correction or when a scheduled editorial review reaches the page. The reviewed date at the top of this page and the updated date on records show the most recent review known to the platform. A stale link is not proof that the underlying fact is false; it is a reason to recheck the source.</p>
+        <p>Corrections, clarifications and updates are logged through the editorial workflow. The public source policy is at <a href="/sources/">Sources &amp; methodology</a>; company-level verification is at <a href="/company-verification/">Company verification</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

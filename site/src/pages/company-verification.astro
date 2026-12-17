@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { COMPANY, COMPANY_SOURCES } from '../data/company';
+---
+<Base
+  title="Company verification — Peptides API Intelligence"
+  description="The legal entity, USCC, Leshan address and public company-level records behind peptidesapi.co, with links to primary government and industry sources."
+  path="/company-verification/"
+  schema={[
+    {
+      '@type': 'AboutPage',
+      name: 'Company verification',
+      description: 'Legal entity and company-level public records for the operator of peptidesapi.co.',
+    },
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">E-E-A-T / operator identity</p>
+      <h1>The company behind the platform.</h1>
+      <p class="lede">peptidesapi.co is operated by {COMPANY.legalName}. This page records the legal identity and the company-level public references that connect the operator to Leshan, Sichuan.</p>
+      <p class="mono">Last reviewed: 2026-12-17 · Maintained by {COMPANY.legalName}</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="two-col">
+        <div class="prose">
+          <h2>Legal entity</h2>
+          <p><strong>{COMPANY.legalName}</strong> ({COMPANY.legalNameZh}) is a peptide API manufacturer based in Leshan, Sichuan, China. Its Unified Social Credit Code is <strong>{COMPANY.uscc}</strong>. The registered address used for this platform is {COMPANY.address}.</p>
+          <p>The company operates <a href="https://chinapeptidesapi.com/" rel="noopener noreferrer">chinapeptidesapi.com</a>, its public peptide API catalogue and technical site. This platform, peptidesapi.co, is a separate intelligence product: it links molecules, research records, manufacturing technology and market records. The operator relationship is disclosed here, in the footer of every page, in the Organization schema and in the legal pages.</p>
+          <p>Company-level records below support the entity identity and the recognitions listed. They do not turn a product record into an approved product, a site into a certified site or a specification into a batch result. Product-specific status, GMP scope, documentation and availability must be confirmed in the quotation and batch documents.</p>
+
+          <h2>Company-level records</h2>
+          <div class="table-scroll">
+            <table>
+              <caption>Public references for the operator</caption>
+              <thead><tr><th>Record</th><th>Publisher / date</th><th>What it supports</th></tr></thead>
+              <tbody>
+                {COMPANY_SOURCES.map((source) => (
+                  <tr>
+                    <td><a href={source.url} rel="noopener noreferrer">{source.label} ↗</a><br /><span class="mono">{source.type}</span></td>
+                    <td>{source.publisher}<br />{source.date}</td>
+                    <td>{source.supports}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="small">Government lists and releases can be updated or removed by the publisher. This page records the title, publisher, date and URL that were checked for this review; a broken or changed link should be reported so the record can be rechecked.</p>
+
+          <h2>What the company says about itself</h2>
+          <p>The company's own verification page at <a href={COMPANY.verificationUrl} rel="noopener noreferrer">chinapeptidesapi.com/company-verification/</a> collects the same company-level references with additional company context. It is an operator-controlled page. The external government and industry links above are the primary route for checking a claim.</p>
+          <p>Where a company publication and a government record differ in date or wording, the platform does not silently reconcile them. Dates and source types are shown so a reader can judge which record applies.</p>
+
+          <h2>Scope and contact</h2>
+          <p>Companies, sites and products are different records. A company-level recognition does not establish that every site or product is covered. For a correction, send the record ID and the public source to <a href="mailto:hello@peptidesapi.co">hello@peptidesapi.co</a>; corrections are handled through the editorial workflow and recorded as revisions.</p>
+        </div>
+        <aside>
+          <div class="side-block">
+            <h2>Operator</h2>
+            <p class="small"><strong>{COMPANY.legalName}</strong><br />{COMPANY.legalNameZh}<br />USCC {COMPANY.uscc}<br />{COMPANY.address}<br />Founded {COMPANY.founded}</p>
+          </div>
+          <div class="side-block">
+            <h2>Related company pages</h2>
+            <ul class="source-list">
+              <li><a href="https://chinapeptidesapi.com/" rel="noopener noreferrer">chinapeptidesapi.com ↗</a></li>
+              <li><a href={COMPANY.verificationUrl} rel="noopener noreferrer">Company verification ↗</a></li>
+            </ul>
+          </div>
+          <div class="side-block">
+            <h2>Editorial boundary</h2>
+            <p class="small">A company record is not a product approval, a GMP certificate for a site or a release specification for a batch. See <a href="/disclaimer/">Disclaimer</a> and <a href="/declarations/">Declarations</a>.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>

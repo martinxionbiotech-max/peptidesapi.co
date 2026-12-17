@@ -30,6 +30,15 @@ import { SITE } from '../data/site';
             <li>It will not publish an inferred opportunity as a purchase order.</li>
             <li>It will not invent CAS numbers, sequences, molecular structures, certificates or supplier capabilities.</li>
           </ul>
+          <h2>Who operates this platform</h2>
+          <p>peptidesapi.co is operated by {SITE.legalName}, a peptide API manufacturer based in Leshan, Sichuan, China. The operator relationship is disclosed because it matters when a reader weighs commercial information: this is not an independent ranking, a certification body or a marketplace. The company's legal name, USCC, address and company-level public references are recorded on the <a href="/company-verification/">company verification page</a>.</p>
+          <p>The platform is a reference product, not the company's product catalogue. A molecule or product record here does not mean the operator sells that product, and a supplier record does not mean the operator recommends that supplier.</p>
+          <h2>How a record is reviewed</h2>
+          <p>Every record carries an ID, a verification state and at least one source entry. We separate a molecule's identity from an API product, a product specification from a batch COA, a regulatory guidance document from an approval and a trial registration from an efficacy finding. The <a href="/methodology/">methodology page</a> explains the source hierarchy, how to challenge a record and what the verification labels mean.</p>
+          <p>Records are reviewed when a source changes, when a reader sends a correction or when a scheduled review reaches the page. A <code>sample</code> label means the record demonstrates the data model and must not be used as a commercial, scientific or regulatory fact. Replacement with reviewed records is the main precondition for production publication.</p>
+          <h2>What a buyer should verify</h2>
+          <p>Before a quality or sourcing decision, ask for the current specification, a lot-specific COA, the manufacturing site, the quality agreement and the applicable regulatory or export documentation. Check that the company name, site and document all belong to the same entity. If a document is missing, record the gap rather than filling it with a catalogue value.</p>
+          <p>Corrections and source proposals are welcome at <a href="mailto:hello@peptidesapi.co">hello@peptidesapi.co</a>; the <a href="/corrections/">corrections policy</a> explains what happens to a report.</p>
         </div>
         <aside>
           <div class="side-block">
@@ -43,7 +52,7 @@ import { SITE } from '../data/site';
           <div class="side-block">
             <h2>Company</h2>
             <p class="small"><strong>{SITE.legalName}</strong><br />USCC {SITE.uscc}<br />{SITE.address}<br />Founded {SITE.founded} · Leshan, Sichuan, China</p>
-            <p class="small"><a href={SITE.verificationUrl} rel="noopener noreferrer">Company verification record ↗</a></p>
+            <p class="small"><a href="/company-verification/">Company verification</a> · <a href="/methodology/">Methodology</a></p>
           </div>
           <div class="side-block">
             <h2>Contact</h2>

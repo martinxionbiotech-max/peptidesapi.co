@@ -35,7 +35,8 @@ const schema = [
     datePublished: article.date,
     dateModified: article.date,
     inLanguage: 'en',
-    author: { '@type': 'Organization', name: 'Peptides API Intelligence' },
+    author: { '@type': 'Organization', name: 'Peptides API Intelligence', parentOrganization: { '@id': `${SITE.url}/#organization` } },
+    reviewedBy: { '@type': 'Organization', name: 'Sichuan Jisheng Technical Team' },
     publisher: { '@id': `${SITE.url}/#organization` },
     mainEntityOfPage: `${SITE.url}${path}`,
     about: { '@type': 'Thing', name: portal.name },
@@ -70,7 +71,7 @@ const schema = [
       <p class="eyebrow">{portal.code} / editorial note / {article.readingTime}</p>
       <h1>{article.title}</h1>
       <p class="lede record-summary">{article.summary}</p>
-      <p class="mono" style="margin-top:1.2rem">{article.id} · {article.date}</p>
+      <p class="mono" style="margin-top:1.2rem">{article.id} · {article.date} · Reviewed by Sichuan Jisheng Technical Team</p>
     </div>
   </section>
 
