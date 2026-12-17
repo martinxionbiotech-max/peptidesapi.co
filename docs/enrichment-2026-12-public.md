@@ -2,11 +2,11 @@
 
 ## Scope
 
-This round added 61 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
+This round added 73 public-data molecule records to DATA and one Chinese-source market note. It does not claim to be an exhaustive census of every peptide, supplier or product.
 
 ## New molecule records
 
-Added 61 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
+Added 73 molecules with identity fields from PubChem (CAS, molecular formula, molecular weight, PubChem CID, InChIKey) and record-level PubChem links:
 
 - `MOL-000007` Octreotide — CAS 83150-76-9 — PubChem CID 448601
 - `MOL-000008` Goserelin — CAS 65807-02-5 — CID 5311128
@@ -76,9 +76,22 @@ They are marked `partially_verified`: identity identifiers are supported by the 
 - `MOL-000066` Apelin — CAS 372170-33-7 — CID 56841713
 - `MOL-000067` Kisspeptin — CAS 388138-21-4 — CID 71306396
 
+- `MOL-000068` Lixisenatide — CAS 320367-13-3 — CID 90472060
+- `MOL-000069` Nesiritide — CAS 124584-08-3 — CID 71308561
+- `MOL-000070` Felypressin — CAS 56-59-7 — CID 14257662
+- `MOL-000071` Lypressin — CAS 50-57-7 — CID 644076
+- `MOL-000072` Ornipressin — CAS 3397-23-7 — CID 14257660
+- `MOL-000073` Vapreotide — CAS 103222-11-3 — CID 6918026
+- `MOL-000074` Desirudin — CAS 120993-53-5 — CID 16129703
+- `MOL-000075` Lepirudin — CAS 138068-37-8 — CID 118856773
+- `MOL-000076` Corticotropin — CAS 9002-60-2 — CID 16132265
+- `MOL-000077` Secretin — CAS 1393-25-5 — CID 16129665
+- `MOL-000078` Sincalide — CAS 25126-32-3 — CID 9833444
+- `MOL-000079` Ghrelin — CAS 304853-26-7 — CID 16133832
+
 ## Target records
 
-Added 20 targets with UniProt links: GNRHR, SSTR2, AVPR2, CALCR, GCGR, GIPR, F2, BDKRB2, AGTR1, GHRHR, GHSR, MC4R, GLP2R, MC1R, CACNA1B, CRHR1, MC2R, KLKB1, INSR and APLNR. They connect the new molecules to receptor/protease context; all are `partially_verified` identity records, not clinical claims.
+Added 23 targets with UniProt links: GNRHR, SSTR2, AVPR2, CALCR, GCGR, GIPR, F2, BDKRB2, AGTR1, GHRHR, GHSR, MC4R, GLP2R, MC1R, CACNA1B, CRHR1, MC2R, KLKB1, INSR, APLNR, SCTR, NPR1 and AVPR1A. They connect the new molecules to receptor/protease context; all are `partially_verified` identity records, not clinical claims.
 
 ## New Chinese-source article
 
