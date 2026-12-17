@@ -31,7 +31,7 @@
 ## Next phase (Phase 2 — DATA)
 
 - [ ] Expand reviewed molecule records and link validated PubChem/ChEMBL identifiers.
-- [ ] Add product/specification and quality record admin CRUD.
-- [ ] Add document upload and visibility rules.
-- [ ] Add source ingestion and duplicate detection workflow.
+- [~] Add product/specification and quality record admin CRUD (generic create/patch + metadata JSON edit + source/relationship API; no hard delete).
+- [~] Add document metadata/visibility fields; file upload and R2 signing require owner credentials.
+- [~] Add source ingestion and duplicate detection workflow (source-link API and trigram candidate API; merge approval pending).
 - [ ] Split sitemaps by portal once record count grows.

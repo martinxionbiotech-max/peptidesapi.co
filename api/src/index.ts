@@ -187,7 +187,7 @@ app.get('/api/v1/entities', async (c) => {
   }
   values.push(limit);
   const rows = await query(
-    `select id, entity_type, portal, collection, name, summary, verification, review_state, updated_at
+    `select id, entity_type, portal, collection, name, summary, verification, review_state, metadata, updated_at
        from entities
       ${conditions.length ? `where ${conditions.join(' and ')}` : ''}
       order by updated_at desc, id asc

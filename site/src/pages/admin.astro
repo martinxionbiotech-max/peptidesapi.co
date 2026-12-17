@@ -56,6 +56,9 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
                 <option value="verified">verified</option>
               </select>
             </label>
+            <label>Metadata JSON (fields, identifiers)
+              <textarea name="metadata" rows="6" spellcheck="false"></textarea>
+            </label>
             <label>Review state
               <select name="review_state">
                 <option value="draft">draft</option>
@@ -130,6 +133,7 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
       field(editForm, 'summary').value = e.summary || '';
       field(editForm, 'verification').value = e.verification;
       field(editForm, 'review_state').value = e.review_state;
+      field(editForm, 'metadata').value = JSON.stringify(e.metadata ?? {}, null, 2);
       meta.textContent = `${e.portal} / ${e.collection} · ${e.entity_type} · updated ${String(e.updated_at).slice(0, 10)}`;
     }
     async function enter() {
@@ -161,7 +165,7 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
       event.preventDefault();
       status.textContent = 'Saving…';
       try {
-        await api(`/entities/${select.value}`, { method: 'PATCH', body: JSON.stringify({ name: field(editForm, 'name').value, summary: field(editForm, 'summary').value, verification: field(editForm, 'verification').value, review_state: field(editForm, 'review_state').value }) });
+        await api(`/entities/${select.value}`, { method: 'PATCH', body: JSON.stringify({ name: field(editForm, 'name').value, summary: field(editForm, 'summary').value, verification: field(editForm, 'verification').value, review_state: field(editForm, 'review_state').value, metadata: JSON.parse(field(editForm, 'metadata').value || '{}') }) });
         status.textContent = 'Saved. A revision and audit entry were recorded.';
         await loadEntities();
       } catch (error) {
