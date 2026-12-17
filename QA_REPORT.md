@@ -64,5 +64,5 @@ Tested against local PostgreSQL with a temporary local role (not committed):
 - Sample records are not verified commercial/regulatory facts.
 - No live DNS, managed PostgreSQL, R2 bucket or production secrets configured.
 - Admin page requires `PUBLIC_API_URL` to point at the deployed API; local preview without that variable shows a sign-in form that cannot reach the API.
-- Document upload/visibility UI, full CRUD forms, rate limiting and duplicate detection are Phase 2+ work.
+- Document upload/visibility UI, source/relationship forms and duplicate candidate checks are implemented; live R2 credentials, rate limiting and full merge approval remain production/Phase 6 work.
 - Subdomain host rewrite is implemented in `site/functions/_middleware.js`; production custom-domain binding must be tested after deployment.
