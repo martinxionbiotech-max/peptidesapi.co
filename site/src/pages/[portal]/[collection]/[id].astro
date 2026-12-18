@@ -18,6 +18,18 @@ const { entity } = Astro.props as Props;
 const portal = PORTALS[entity.portal as PortalKey];
 const collection = COLLECTIONS[entity.collection as CollectionKey];
 const related = relatedEntities(entity);
+const sourceForIdentifier = (label: string) => {
+  const key = label.toLowerCase();
+  const match = (needle: string) => entity.sources.find((source) => source.id.toLowerCase().includes(needle) || (source.url ?? '').toLowerCase().includes(needle));
+  if (key === 'gene' || key.includes('uniprot')) return match('uniprot');
+  if (key.includes('chembl')) return match('chembl');
+  if (key.includes('drugbank')) return match('drugbank');
+  if (key === 'doi' || key === 'pmid') return match('pubmed');
+  if (key.includes('nct') || key.includes('clinicaltrials')) return match('clinicaltrials');
+  if (key.includes('cas') || key.includes('molecular formula') || key.includes('molecular weight') || key.includes('pubchem') || key.includes('inchikey')) return match('pubchem');
+  return undefined;
+};
+const identifierRows = entity.identifiers.map((item) => ({ ...item, source: sourceForIdentifier(item.label) }));
 const title = fitTitle(`${entity.name} (${entity.id})`, 60);
 const metaState: Record<Verification, string> = {
   verified: 'Verified record with named public source references.',
@@ -30,16 +42,49 @@ const metaSummary = fitDescription(entity.summary, 155 - metaSuffix.length - 1, 
 const description = fitDescription(`${metaSummary} ${metaSuffix}`);
 const path = `/${entity.portal}/${entity.collection}/${entity.id}/`;
 
-const schema = [
-  {
-    '@type': 'DefinedTerm',
-    '@id': `${SITE.url}${path}#term`,
-    url: `${SITE.url}${path}`,
-    name: entity.name,
-    termCode: entity.id,
-    description: entity.summary,
-    inDefinedTermSet: `${SITE.url}/${entity.portal}/${entity.collection}/`,
+const schemaTypeByCollection: Record<string, string> = {
+  molecules: 'ChemicalSubstance',
+  targets: 'Protein',
+  products: 'Product',
+  materials: 'ChemicalSubstance',
+  equipment: 'Product',
+  publications: 'ScholarlyArticle',
+  trials: 'MedicalTrial',
+  manufacturers: 'Organization',
+  suppliers: 'Organization',
+  sites: 'Place',
+  patents: 'CreativeWork',
+  processes: 'DefinedTerm',
+  methods: 'DefinedTerm',
+  modifications: 'DefinedTerm',
+  quality: 'DefinedTerm',
+  regulatory: 'CreativeWork',
+  documents: 'DigitalDocument',
+  signals: 'CreativeWork',
+};
+const schemaType = schemaTypeByCollection[entity.collection] ?? 'DefinedTerm';
+const formula = entity.identifiers.find((item) => item.label === 'Molecular formula')?.value;
+const entitySchema: Record<string, any> = {
+  '@type': schemaType,
+  '@id': `${SITE.url}${path}#record`,
+  url: `${SITE.url}${path}`,
+  name: entity.name,
+  description: entity.summary,
+  identifier: [
+    { '@type': 'PropertyValue', propertyID: 'recordId', value: entity.id },
+    ...entity.identifiers.map((item) => ({ '@type': 'PropertyValue', name: item.label, value: item.value })),
+  ],
+  isPartOf: {
+    '@type': 'Dataset',
+    name: collection.label,
+    url: `${SITE.url}/${entity.portal}/${entity.collection}/`,
   },
+};
+if (formula) entitySchema.chemicalFormula = formula;
+if (entity.collection === 'products' || entity.collection === 'equipment') entitySchema.sku = entity.id;
+if (entity.collection === 'molecules' || entity.collection === 'materials') entitySchema.termCode = entity.id;
+const schema = [
+  entitySchema,
   {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -84,10 +129,11 @@ const showDiagram = entity.collection === 'processes' ? '/assets/diagrams/manufa
       <div>
         <h2 style="font-size:1.6rem">Key identifiers</h2>
         <dl class="fact-list">
-          {entity.identifiers.map((item) => (
-            <div class="fact-row"><dt>{item.label}</dt><dd>{item.value}</dd></div>
+          {identifierRows.map((item) => (
+            <div class="fact-row"><dt>{item.label}</dt><dd>{item.value}{item.source?.url && <a class="field-source" href={item.source.url} rel="noopener noreferrer"> {item.source.label} ↗</a>}</dd></div>
           ))}
         </dl>
+        <p class="small" style="margin-top:.5rem">Each identifier links to the source record that carries that field. Fields without a named source stay unlinked.</p>
 
         <h2 style="font-size:1.6rem;margin-top:2.4rem">Record fields</h2>
         <dl class="fact-list">
@@ -108,6 +154,7 @@ const showDiagram = entity.collection === 'processes' ? '/assets/diagrams/manufa
 
         <div class="record-nav">
           <a class="btn btn-outline" href={`/${entity.portal}/${entity.collection}/`}>All {collection.label.toLowerCase()}</a>
+          {entity.verification !== 'sample' && <a class="btn" href={`/rfq/?molecule=${entity.id}`}>Request a quote for this record</a>}
           <a class="btn" href="/contact/">Discuss a record</a>
         </div>
       </div>
