@@ -66,6 +66,7 @@ export interface PortalDefinition {
   accent: string;
   eyebrow: string;
   title: string;
+  seoTitle: string;
   description: string;
   metaDescription: string;
   collections: CollectionKey[];
@@ -80,11 +81,12 @@ export const PORTALS: Record<PortalKey, PortalDefinition> = {
     host: 'data.peptidesapi.co',
     accent: '#155e9c',
     eyebrow: '01 / DATA',
-    title: 'Molecule identity, API products and regulatory records.',
+    seoTitle: 'DATA — Peptide Molecule & API Database (CAS/Sequence)',
+    title: 'Peptide molecule identity, API products and regulatory records.',
     description:
       'A structured reference layer for peptide molecules, commercial API entries, quality attributes and public regulatory signals. Identity is separated from specification, and specification from batch evidence.',
     metaDescription:
-      'Molecule identity, API product records, modifications and regulatory references — separated from specifications and batch evidence.',
+      'Peptide molecule identity, API product records, modifications, quality attributes and regulatory records.',
     collections: ['molecules', 'products', 'modifications', 'quality', 'documents', 'regulatory'],
     illustration: '/assets/illustrations/data/molecular-record.svg',
   },
@@ -95,11 +97,12 @@ export const PORTALS: Record<PortalKey, PortalDefinition> = {
     host: 'research.peptidesapi.co',
     accent: '#0f6b64',
     eyebrow: '02 / RESEARCH',
-    title: 'Targets, trials, publications and the scientific record.',
+    seoTitle: 'RESEARCH — Peptide Targets, Trials & Publications',
+    title: 'Peptide research: targets, trials, publications and patents.',
     description:
       'Research context for peptide programs: biological targets, registry-level clinical development, publication metadata and patents with explicit evidence boundaries.',
     metaDescription:
-      'Targets, clinical trials, publication metadata and patents for peptide research, with registry status kept separate from clinical claims.',
+      'Peptide research records: targets, clinical trials, publications and patents, with registry status separated.',
     collections: ['targets', 'publications', 'trials', 'patents'],
     illustration: '/assets/illustrations/research/target-landscape.svg',
   },
@@ -110,11 +113,12 @@ export const PORTALS: Record<PortalKey, PortalDefinition> = {
     host: 'tech.peptidesapi.co',
     accent: '#9b5b22',
     eyebrow: '03 / TECH',
-    title: 'How peptides are made, analysed and controlled.',
+    seoTitle: 'TECH — Peptide Manufacturing: Process, Materials, Equipment',
+    title: 'Peptide manufacturing: how peptides are made and controlled.',
     description:
       'Manufacturing processes, raw materials, equipment and analytical technologies. Material identity is kept separate from process qualification; conceptual workflows are not manufacturing instructions.',
     metaDescription:
-      'Peptide manufacturing processes, raw materials, equipment and analytical technologies, with material identity separated from qualification.',
+      'Peptide manufacturing processes, raw materials, equipment and analytical methods, with qualification limits.',
     collections: ['processes', 'materials', 'equipment', 'methods'],
     illustration: '/assets/illustrations/tech/peptide-synthesis-vessel.svg',
   },
@@ -125,11 +129,12 @@ export const PORTALS: Record<PortalKey, PortalDefinition> = {
     host: 'market.peptidesapi.co',
     accent: '#3d6b46',
     eyebrow: '04 / MARKET',
-    title: 'The organisations and signals behind the peptide economy.',
+    seoTitle: 'MARKET — Peptide Manufacturers, CDMOs & Supplier Signals',
+    title: 'Peptide manufacturers, CDMOs and the supplier ecosystem.',
     description:
       'Company and site records, capability categories and public procurement signals. Manufacturers, distributors, agents and service providers are distinct categories; public demand is labelled separately from inferred opportunity.',
     metaDescription:
-      'Company, site and procurement signal records for the peptide industry; manufacturers, suppliers and inferred opportunities are distinguished.',
+      'Peptide manufacturers, CDMO sites, suppliers and procurement signals, with company categories separated.',
     collections: ['manufacturers', 'sites', 'suppliers', 'signals'],
     illustration: '/assets/illustrations/market/supply-network.svg',
   },
