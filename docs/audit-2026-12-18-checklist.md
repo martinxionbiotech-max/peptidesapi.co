@@ -33,18 +33,18 @@ Counts derived from `dist/search-index.json` (source of truth: `ENTITIES`, 210 r
 | --- | --- | --- | --- | --- |
 | DATA | 128 | 108 | 20 | molecules 112, products 6, modifications 3, quality 3, documents 2, regulatory 2 |
 | RESEARCH | 51 | 47 | 4 | targets 43, trials 4, publications 3, patents 1 |
-| TECH | 21 | 5 | 16 | materials 8, methods 5, processes 4, equipment 4 |
+| TECH | 21 | 21 | 0 | materials 8, methods 5, processes 4, equipment 4 |
 | MARKET | 10 | 0 | 10 | manufacturers 3, sites 3, suppliers 3, signals 1 |
-| **Total** | **210** | **160** | **50** | 18 collections |
+| **Total** | **210** | **176** | **34** | 18 collections |
 
 `search-index.json` = 221 entries (210 entities + 11 knowledge notes). Homepage, portal pages, collection pages and meta descriptions read these counts from the data (`verificationCounts()`), so stated numbers match: 210 total, 128 / 51 / 21 / 10 per portal.
 
 ### 3. Sitemap and noindex
 
-- `sitemap.xml`: 212 URLs = indexable pages (263 HTML pages − 51 noindex).
-- noindex pages: 51 = 50 `sample` entity pages + `/admin/`.
+- `sitemap.xml`: 228 URLs = indexable pages (263 HTML pages − 35 noindex).
+- noindex pages: 35 = 34 `sample` entity pages + `/admin/`.
 - `llms.txt` excludes all sample records; sample URLs do not appear in the sitemap.
-- Sample check: 50/50 sample pages carry `noindex`, 0 appear in sitemap, 0 in llms.txt, all show a Sample badge.
+- Sample check: 34/34 sample pages carry `noindex`, 0 appear in sitemap, 0 in llms.txt, all show a Sample badge.
 - `robots.txt` now also disallows `/admin/` and states the AI-crawler policy explicitly.
 
 ### 4. RFQ API — submission and persistence
@@ -66,7 +66,7 @@ Test RFQ row and its audit entry were deleted afterwards.
 
 ### 5. Sample pages review
 
-All 50 sample entity pages: noindex present, excluded from sitemap and llms.txt, labelled “Sample” in the badge and meta description; remaining 160 partially verified pages are indexable and appear in the sitemap. 0 label==id related entries remain.
+All 34 sample entity pages: noindex present, excluded from sitemap and llms.txt, labelled “Sample” in the badge and meta description; the 176 partially verified pages are indexable and appear in the sitemap. 0 label==id related entries remain.
 
 ## Phase 2 — changes made today
 
@@ -77,6 +77,7 @@ All 50 sample entity pages: noindex present, excluded from sitemap and llms.txt,
 - **Research original sources**: added a DOI (publisher record) source next to the PubMed index record for the three publication records; all three DOIs resolve (302 to publisher).
 - **Entity-specific Schema**: entity pages now emit `ChemicalSubstance` (molecules, materials), `Protein` (targets), `Product` (products, equipment), `ScholarlyArticle`, `MedicalTrial`, `Organization` (manufacturers, suppliers), `Place` (sites), `DigitalDocument`, `CreativeWork`, `DefinedTerm`, with record identifier PropertyValues, `chemicalFormula` and `sku` where applicable, plus `isPartOf` dataset.
 - **Field-level source verification**: each identifier row carries a small source link derived from the record's own source list (681 links across 163 record pages; e.g. CAS / formula / PubChem CID → the PubChem record; UniProt / Gene → UniProt; ChEMBL / DrugBank → their records). Rows without a named source stay unlinked, with a page note explaining this.
+- **TECH real data**: the 16 sample TECH records (4 processes, 3 materials, 4 equipment, 5 methods) were rewritten as `partially_verified` with EMA guideline / ICH Q7 / ICH Q3C(R9) / PubChem / PubMed sources; TECH is now 21/21 partially verified, 0 sample (see `docs/tech-real-data-2026-12-18.md`).
 - **Keywords map documented** in `docs/keyword-map.md`.
 
 ## Phase 3 — changes made today
@@ -88,7 +89,7 @@ All 50 sample entity pages: noindex present, excluded from sitemap and llms.txt,
 
 ## Still open (needs decision / owner access)
 
-- **TECH real data** — 16 of 21 TECH records are sample (all 8 materials, 3 of 4 processes, 3 of 4 equipment). Needs a decision on which public sources to use (e.g. EMA peptide guideline, ICH Q7, equipment manuals) before editing records.
+- **TECH real data** — done 2026-12-18: all 16 sample TECH records were rewritten as partially_verified against the EMA peptide guideline, ICH Q7, ICH Q3C(R9) and PubChem/PubMed sources; see `docs/tech-real-data-2026-12-18.md`.
 - **MARKET real company data** — all 10 MARKET records are sample. Needs verified company + source pairs (e.g. listed CDMOs' annual reports, FDA/EMA establishment data) before a factual entry; no company has been asserted.
 - **Inquiry management live** — API and admin page exist and were verified locally; the API is not deployed on the static host (404), so the live form cannot save.
 - **Search Console** — requires the owner's Google account; not accessible from here.

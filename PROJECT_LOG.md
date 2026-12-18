@@ -20,3 +20,12 @@
 - Added three sample manufacturing sites linked to manufacturer records.
 - Added legal/trust suite, 404, OG/logo assets, automatic BreadcrumbList, FAQPage and stance sections, record-level source links, and 8 knowledge markdown sidecars; added API rate limiting and origin checks.
 - No DNS, deployments, credentials or production data were changed.
+
+## 2026-12-18 — checklist review and TECH real-data upgrade
+
+- Reviewed the Phase 1 checklist: company-verification sources, portal counts, sitemap/noindex, RFQ API (local run), sample pages; results in `docs/audit-2026-12-18-checklist.md`.
+- Homepage and portal titles/H1/meta descriptions rebuilt around the four keyword clusters; `docs/keyword-map.md`.
+- Relationship hygiene: 39 molecules linked, 67 ID-only labels fixed, 12 cross-portal links added, edges 272 → 364; schema is entity-type specific; identifier rows carry field-level source links.
+- Added dataset.json, four portal export.json files, 210 record markdown alternates, AI-crawler robots policy, knowledge clusters and RFQ prefill links.
+- Rewrote all 16 sample TECH records as partially_verified with EMA guideline, ICH Q7, ICH Q3C(R9), PubChem and PubMed sources (`docs/tech-real-data-2026-12-18.md`); TECH 21/21 partially verified.
+- Verify: 263 pages, 228 indexable, 228 sitemap URLs, 35 noindex, 221 search records, 0 errors.
