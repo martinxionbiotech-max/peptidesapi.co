@@ -20,6 +20,7 @@ const path = `/knowledge/${article.slug}/`;
 const title = fitTitle(`${article.title} — Knowledge`, 60);
 const description = fitDescription(article.description);
 const related = article.related.map((id) => ({ id, entity: ENTITY_BY_ID.get(id) })).filter((item) => item.entity);
+const clusterNotes = ARTICLES.filter((item) => item.portal === article.portal && item.slug !== article.slug);
 
 const faqSchema = article.faq?.length ? {
   '@type': 'FAQPage',
@@ -107,6 +108,16 @@ const schema = [
       </article>
 
       <aside>
+        <div class="side-block">
+          <h2>{portal.code} knowledge cluster</h2>
+          <p class="small">More notes connected to the {portal.code} database.</p>
+          <ul class="related-list">
+            {clusterNotes.map((item) => (
+              <li><a href={`/knowledge/${item.slug}/`}>{item.title}</a></li>
+            ))}
+          </ul>
+          <p class="small"><a href={`/knowledge/#cluster-${article.portal}`}>All {portal.code} notes →</a></p>
+        </div>
         <div class="side-block">
           <h2>Related records</h2>
           <ul class="related-list">

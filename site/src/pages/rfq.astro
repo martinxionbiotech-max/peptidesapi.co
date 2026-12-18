@@ -55,6 +55,12 @@ const apiBase = import.meta.env.PUBLIC_API_URL ?? '/api/v1';
   (() => {
     const form = document.getElementById('rfq-form');
     const status = document.getElementById('rfq-status');
+    const params = new URLSearchParams(location.search);
+    const prefill = params.get('molecule') || params.get('record');
+    if (prefill) {
+      const input = form.querySelector('input[name="molecule"]');
+      if (input) input.value = prefill.slice(0, 120);
+    }
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       status.textContent = 'Submitting…';

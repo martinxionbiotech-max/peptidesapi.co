@@ -4,6 +4,12 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { ARTICLES } from '../../data/articles';
 import { PORTALS, PORTAL_ORDER, SITE } from '../../data/site';
 
+const clusters = PORTAL_ORDER.map((key) => ({
+  key,
+  portal: PORTALS[key],
+  articles: ARTICLES.filter((article) => article.portal === key),
+})).filter((cluster) => cluster.articles.length > 0);
+
 const schema = [
   {
     '@type': 'CollectionPage',
@@ -11,6 +17,11 @@ const schema = [
     name: 'Peptide intelligence knowledge',
     description: 'Evidence-aware editorial notes on peptide identity, manufacturing, clinical records and supplier evaluation.',
     url: `${SITE.url}/knowledge/`,
+    hasPart: clusters.map((cluster) => ({
+      '@type': 'CollectionPage',
+      name: `${cluster.portal.code} knowledge cluster — ${cluster.portal.name}`,
+      url: `${SITE.url}/knowledge/#cluster-${cluster.key}`,
+    })),
   },
 ];
 ---
@@ -31,19 +42,31 @@ const schema = [
 
   <section class="section-tight">
     <div class="container">
-      <div class="record-grid">
-        {ARTICLES.map((article) => (
-          <a class="record-card" href={`/knowledge/${article.slug}/`}>
-            <div style="display:flex;justify-content:space-between;gap:.5rem">
-              <span class="record-id">{article.id}</span>
-              <span class="mono">{article.readingTime}</span>
-            </div>
-            <h3>{article.title}</h3>
-            <p>{article.summary}</p>
-            <div class="record-footer"><span>{PORTALS[article.portal].code}</span><span>{article.date}</span></div>
-          </a>
+      <nav aria-label="Knowledge clusters" style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2rem">
+        {clusters.map((cluster) => (
+          <a class="btn btn-outline" href={`#cluster-${cluster.key}`}>{cluster.portal.code} cluster · {cluster.articles.length} notes</a>
         ))}
-      </div>
+      </nav>
+      {clusters.map((cluster) => (
+        <div id={`cluster-${cluster.key}`} style="margin-bottom:2.6rem">
+          <p class="eyebrow">{cluster.portal.code} / topic cluster</p>
+          <h2 style="font-size:1.5rem">{cluster.portal.name} notes</h2>
+          <p class="small" style="margin:.4rem 0 1.2rem">Editorial notes connected to the {cluster.portal.code} database. Each note links to the records and public sources it interprets.</p>
+          <div class="record-grid">
+            {cluster.articles.map((article) => (
+              <a class="record-card" href={`/knowledge/${article.slug}/`}>
+                <div style="display:flex;justify-content:space-between;gap:.5rem">
+                  <span class="record-id">{article.id}</span>
+                  <span class="mono">{article.readingTime}</span>
+                </div>
+                <h3>{article.title}</h3>
+                <p>{article.summary}</p>
+                <div class="record-footer"><span>{PORTALS[article.portal].code}</span><span>{article.date}</span></div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 
